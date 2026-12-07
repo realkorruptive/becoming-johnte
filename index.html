@@ -170,7 +170,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small" id="fTip" style="margin:10px 0 0"></p>
   </div>
   <div class="card"><h3>Log from Claude</h3><p class="small mut" style="margin:0 0 8px">Send Claude a photo of your plate. Copy the code it gives you, paste it here, check the preview, tap Add.</p>
-    <textarea id="impCode" rows="2" placeholder="Paste code (starts with JT1:)" style="font-size:15px"></textarea>
+    <textarea id="impCode" rows="2" placeholder="Paste the line that starts with LOG" style="font-size:15px" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
     <div id="impPrev" class="small" style="margin-top:8px"></div></div>
   <div id="meals2"></div>
   <div class="row" style="margin-bottom:14px"><button class="btn" id="copyY">Copy yesterday's food</button></div>
@@ -702,12 +702,18 @@ $("ckBox").addEventListener("click",e=>{if(e.target.id!=="ckApply")return;const 
 
 /* ---- LOG FROM CLAUDE ---- */
 let impData=null;
-function decodeImp(t){t=t.trim().replace(/\s+/g,"");const m=t.match(/JT1:([A-Za-z0-9_\-]+)/);if(!m)return null;
-  try{let b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const j=JSON.parse(decodeURIComponent(escape(atob(b))));return j&&Array.isArray(j.i)?j:null}catch(e){return null}}
+function decodeImp(t){t=String(t).replace(/[​-‍﻿ ]/g," ").replace(/[“”]/g,'"');
+  // simple format:  LOG lunch: pork 1.5, olive 0.5, beans 2
+  const sm=t.match(/LOG\s+(breakfast|lunch|dinner|snack|snacks)?\s*:?\s*(.+)/i);
+  if(sm){const mm={breakfast:"b",lunch:"l",dinner:"d",snack:"s",snacks:"s"}[(sm[1]||"").toLowerCase()];const i=[];
+    sm[2].split(/[,;\n]+/).forEach(x=>{const m=x.trim().match(/^([a-z0-9]+)\s*[x×*]?\s*([0-9]*\.?[0-9]+)?$/i);if(m)i.push([m[1].toLowerCase(),m[2]?parseFloat(m[2]):1])});
+    return i.length?{m:mm,i}:null}
+  const m=t.match(/JT1\s*:\s*([A-Za-z0-9_\-+\/=\s]+)/);if(!m)return null;
+  try{let b=m[1].replace(/[^A-Za-z0-9_\-+\/]/g,"").replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const j=JSON.parse(decodeURIComponent(escape(atob(b))));return j&&Array.isArray(j.i)?j:null}catch(e){return null}}
 function impItems(d){const all=allFoods(),out=[];(d.i||[]).forEach(([k,q])=>{const f=all.find(x=>x.key===k);if(f&&q>0)out.push({key:f.key,n:f.n,s:f.s,q:+q,k:f.k,p:f.p,c:f.c,f:f.f})});
   (d.c||[]).forEach(([n,sv,k,p,c,f,q])=>{if(n&&k>=0)out.push({key:"x"+Date.now().toString(36),n:String(n).slice(0,60),s:String(sv||"1 serving").slice(0,40),q:+q||1,k:+k||0,p:+p||0,c:+c||0,f:+f||0})});return out}
 function renderImp(){const box=$("impPrev"),v=$("impCode").value;if(!v.trim()){box.innerHTML="";impData=null;return}
-  const d=decodeImp(v);if(!d){box.innerHTML='<span style="color:var(--coral)">That code doesn\'t look right. Copy the whole line starting with JT1:</span>';impData=null;return}
+  const d=decodeImp(v);if(!d){box.innerHTML='<span style="color:var(--coral)">That code doesn\'t look right. Copy the whole line starting with LOG</span>';impData=null;return}
   const items=impItems(d);impData={m:["b","l","d","s"].includes(d.m)?d.m:defMeal(),items};const mealN=MEALK.find(x=>x[0]===impData.m)[1];
   const k=items.reduce((s,i)=>s+i.k*i.q,0),p=items.reduce((s,i)=>s+i.p*i.q,0);
   box.innerHTML=`<b>${esc(mealN)}${d.t?": "+esc(d.t):""}</b><ul style="margin:6px 0;padding-left:18px">${items.map(i=>`<li>${esc(i.n)} × ${i.q}</li>`).join("")}</ul><b>${Math.round(k).toLocaleString()} kcal · ${Math.round(p)} g protein</b>
