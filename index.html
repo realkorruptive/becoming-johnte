@@ -55,7 +55,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 .streaks>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .streaks .num{display:block;font-size:30px}.streaks .small{display:block;line-height:1.2}
 .wstep{display:flex;align-items:center;gap:8px}.wstep button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:20px}
-.wstep .num{font-size:24px;min-width:2.2ch;text-align:center}
+.wstep .num{font-size:24px;min-width:2.6ch;text-align:center}
 .intro ol{margin:6px 0 10px;padding-left:20px}.intro li{margin:4px 0}
 </style>
 <header class="top"><div><div class="mut small" id="hdrDay"></div><h1>Becoming John'te</h1></div>
@@ -80,7 +80,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <div class="two" style="margin-top:12px"><div><label for="wIn">Morning weight (lb)</label><input id="wIn" type="number" step="0.1" inputmode="decimal" placeholder="178.2"></div>
     <div><label for="bfIn">Body fat % (optional)</label><input id="bfIn" type="number" step="0.1" inputmode="decimal" placeholder="14.5"></div></div>
     <div class="two" style="margin-top:10px"><div><label for="slIn">Sleep last night (h)</label><input id="slIn" type="number" step="0.25" inputmode="decimal" placeholder="7.5"></div>
-    <div><label>Water (L)</label><div class="wstep"><button id="wm" aria-label="Less water">−</button><span class="num" id="wv">0</span><button id="wp" aria-label="More water">+</button></div></div></div>
+    <div><label>Water (oz) · goal 100</label><div class="wstep"><button id="wm" aria-label="Less water">−</button><span class="num" id="wv">0</span><button id="wp" aria-label="More water">+</button></div></div></div>
     <div id="checks"></div>
     <div class="prog"><i id="dayBar"></i></div><div class="small mut" id="dayCount" style="margin-top:6px"></div>
   </div>
@@ -237,7 +237,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 <section class="view" id="v-guide">
   <div class="card"><h2>Your numbers</h2>
     <div class="stats"><div><div class="num">3,365</div><div class="small mut">kcal a day to start</div></div><div><div class="num">170 g+</div><div class="small mut">protein a day</div></div>
-    <div><div class="num">7–9 h</div><div class="small mut">sleep</div></div><div><div class="num">3 L</div><div class="small mut">water</div></div></div>
+    <div><div class="num">7–9 h</div><div class="small mut">sleep</div></div><div><div class="num">100 oz</div><div class="small mut">water</div></div></div>
     <p class="small mut" style="margin:10px 0 0">Adjust calories by 150–200 based on the Progress tab, never by feel.</p></div>
   <div class="card"><h2>A day of eating</h2><p class="small mut" style="margin-top:-4px">Sample day, about 3,350 kcal and 200 g protein. Swap foods freely; keep the protein at each meal.</p>
     <div id="meals"></div>
@@ -556,7 +556,7 @@ function lastDate(obj){const ks=Object.keys(obj||{}).sort();return ks.length?ks[
 function dueInfo(last){if(!last)return {due:true,txt:"Due now"};const n=addD(parse(last),28),left=dd(today(),n);return left<=0?{due:true,txt:"Due now"}:{due:false,txt:"Next in "+left+" days"}}
 function renderExtras(){
   const st=streaks();$("stCur").textContent=st.cur;$("stBest").textContent=st.best;$("stWk").textContent=weekStats(curWeek()).tr+"/5";
-  const L=state.logs[ymd(sel)]||{};$("slIn").value=L.sl??"";$("wv").textContent=L.wa||0;
+  const L=state.logs[ymd(sel)]||{};$("slIn").value=L.sl??"";if(L.wa&&!L.oz){L.oz=Math.round(L.wa*33.8);delete L.wa}$("wv").textContent=L.oz||0;$("wv").style.color=(L.oz||0)>=100?"var(--ok)":"";
   const mi=dueInfo(lastDate(state.meas)),pi=dueInfo(lastDate(state.photos));
   const items=[];if(mi.due)items.push("measurements");if(pi.due)items.push("progress photos");
   $("due").hidden=!items.length;$("due").innerHTML=items.length?`<b>Check-in due:</b> ${items.join(" and ")}. Do it in the morning before eating, then log it on <a href="#progress">Progress</a>.`:"";
@@ -571,8 +571,8 @@ function renderExtras(){
   const lp=lastDate(state.photos);$("phLast").textContent=lp?"Last photos: "+parse(lp).toLocaleDateString(undefined,{month:"long",day:"numeric"})+". Compare side by side in your camera roll.":"No photos logged yet.";
 }
 $("slIn").addEventListener("change",e=>{const L=log(ymd(sel)),v=parseFloat(e.target.value);if(v>0&&v<16)L.sl=v;else delete L.sl;renderWeek();queue()});
-const water=d=>{const L=log(ymd(sel));L.wa=Math.max(0,Math.min(6,(L.wa||0)+d));$("wv").textContent=L.wa;queue()};
-$("wm").onclick=()=>water(-0.5);$("wp").onclick=()=>water(0.5);
+const water=d=>{const L=log(ymd(sel));L.oz=Math.max(0,Math.min(300,(L.oz||0)+d));$("wv").textContent=L.oz;$("wv").style.color=L.oz>=100?"var(--ok)":"";queue()};
+$("wm").onclick=()=>water(-8);$("wp").onclick=()=>water(8);
 $("mSave").onclick=()=>{const m={};MKEYS.forEach(([k])=>{const v=parseFloat($("m_"+k).value);if(v>0&&v<100)m[k]=v});if(!Object.keys(m).length){$("mRead").textContent="Enter at least one measurement.";return}
   state.meas=state.meas||{};state.meas[ymd(today())]=m;MKEYS.forEach(([k])=>$("m_"+k).value="");save();renderExtras()};
 $("phDone").onclick=()=>{state.photos=state.photos||{};state.photos[ymd(today())]=true;save();renderExtras();$("phDone").textContent="Logged ✓";setTimeout(()=>$("phDone").textContent="I took my photos today",1500)};
