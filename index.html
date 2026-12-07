@@ -72,6 +72,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <li><b>Stuck?</b> Guide has your meal plan, form cues and what to focus on each month.</li></ol>
     <button class="btn pri" id="introOk">Got it</button></div>
   <div class="card due" id="due" hidden></div>
+  <div class="card due" id="ckToday" hidden></div>
   <div class="streaks"><div><span class="num" id="stCur">0</span><span class="small mut">day perfect streak</span></div><div><span class="num" id="stBest">0</span><span class="small mut">best streak</span></div><div><span class="num" id="stWk">0/5</span><span class="small mut">workouts this week</span></div></div>
   <div class="card focus"><div class="mut small" id="fWhen"></div><h3 id="fTitle"></h3><p style="margin:4px 0 0" id="fBody"></p></div>
   <div class="card">
@@ -94,7 +95,10 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 .ex .last{font-size:13px;color:var(--mut);margin:4px 0}
 .ex .adv{font-size:14px;border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--blue-s)}
 .ex .adv.up{background:var(--ok-s)}.ex .adv.stall,.ex .adv.down{background:var(--coral-s)}
-.ex .adv .tgt{font-size:16px}.sets input::placeholder{color:var(--mut);opacity:.55}
+.ex .adv .tgt{font-size:16px}
+.fst{border-top:2px solid var(--coral);margin-top:6px;padding-top:12px}.fst h4{margin:0;font-size:17px;color:var(--coral)}
+.fdots{display:flex;gap:6px;flex-wrap:wrap}.fd{width:42px;height:42px;border-radius:50%;border:2px solid var(--coral);background:none;font-weight:700;color:var(--coral)}
+.fd.on{background:var(--coral);color:#fff}.sets input::placeholder{color:var(--mut);opacity:.55}
 .sets{display:grid;grid-template-columns:2.4em minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center;margin-top:8px}
 .sets .h{font-size:12px;color:var(--mut)}
 .sets input{min-height:42px;text-align:center}
@@ -151,6 +155,8 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 .qty .num{font-size:28px;min-width:2.4ch;text-align:center}
 .cf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .cf label{font-size:13px;color:var(--mut)}.cf .full{grid-column:1/-1}
+.smeals{display:grid;gap:6px}.sm{display:grid;grid-template-columns:minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.sm button{border:0;background:none;text-align:left;padding:8px 12px;min-height:44px}.sm button span{display:block;font-size:13px;color:var(--mut)}.sm .x{text-align:center;font-size:20px;color:var(--mut)}
 .recent{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
 .recent button{flex:none;min-height:38px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);font-size:14px}
 </style>
@@ -158,7 +164,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 <section class="view" id="v-food">
   <div class="card">
     <div class="fhead"><div><h2 style="margin:0" id="fdTitle">Today</h2><div class="mut small" id="fdDate"></div></div><div class="dnav"><button id="fprev" aria-label="Previous day">‹</button><button id="fnext" aria-label="Next day">›</button></div></div>
-    <div class="macro"><div class="lab"><span>Calories</span><span><b id="kNow">0</b> / 3,365</span></div><div class="mbar" id="kBar"><i></i></div></div>
+    <div class="macro"><div class="lab"><span>Calories</span><span><b id="kNow">0</b> / <span class="kcalT">3,365</span></span></div><div class="mbar" id="kBar"><i></i></div></div>
     <div class="macro"><div class="lab"><span>Protein</span><span><b id="pNow">0</b> / 170 g</span></div><div class="mbar p" id="pBar"><i></i></div></div>
     <div class="mini"><div>Carbs <b id="cNow">0</b> g <span class="mut small">/ ~460</span></div><div>Fat <b id="fNow">0</b> g <span class="mut small">/ ~95</span></div></div>
     <p class="small" id="fTip" style="margin:10px 0 0"></p>
@@ -171,7 +177,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
   <div class="row" style="justify-content:space-between"><h2 style="margin:0">Add food</h2><button class="btn" id="shClose">Done</button></div>
   <div class="seg" id="seg"></div>
   <input type="text" id="q" placeholder="Search foods (chicken, rice, eggs…)" autocomplete="off">
-  <div class="small mut" style="margin:10px 0 4px" id="recLab">Recent</div><div class="recent" id="recent"></div>
+  <div id="saved"></div><div class="small mut" style="margin:10px 0 4px" id="recLab">Recent</div><div class="recent" id="recent"></div>
   <div class="res" id="res"></div>
   <details style="margin-top:14px" id="cfBox"><summary>Create a custom food</summary>
     <div class="cf" style="margin-top:10px">
@@ -198,6 +204,8 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 </style>
 <!-- PROGRESS -->
 <section class="view" id="v-progress">
+  <div class="card"><h2>Calorie check-in</h2><p class="small mut" style="margin-top:-4px">Every 2 weeks the app reads your weight trend and tells you: add 200, cut 200 or hold. CBum's rule: add calories slowly and see how your body responds.</p>
+    <p style="margin:0 0 10px">Current target: <b class="num" style="font-size:26px" id="ckK">3,365</b> kcal</p><div id="ckBox"></div><ul class="small mut" id="ckHist" style="margin:10px 0 0;padding-left:20px"></ul></div>
   <div class="card"><h2>On pace for 195?</h2>
     <div class="legend"><span><i style="background:var(--coral)"></i>Goal path</span><span><i style="background:var(--blue)"></i>7-day average</span><span><i style="background:var(--mut);height:6px;width:6px;border-radius:50%"></i>Weigh-ins</span></div>
     <div class="fig"><svg id="chart" role="img" aria-label="Weight trend against goal path"></svg></div>
@@ -241,12 +249,24 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 <!-- GUIDE -->
 <section class="view" id="v-guide">
   <div class="card"><h2>Your numbers</h2>
-    <div class="stats"><div><div class="num">3,365</div><div class="small mut">kcal a day to start</div></div><div><div class="num">170 g+</div><div class="small mut">protein a day</div></div>
-    <div><div class="num">7–9 h</div><div class="small mut">sleep</div></div><div><div class="num">100 oz</div><div class="small mut">water</div></div></div>
+    <div class="stats"><div><div class="num kcalT">3,365</div><div class="small mut">kcal a day (current target)</div></div><div><div class="num">170 g+</div><div class="small mut">protein a day</div></div>
+    <div><div class="num">8 h+</div><div class="small mut">sleep</div></div><div><div class="num">100 oz</div><div class="small mut">water</div></div></div>
     <p class="small mut" style="margin:10px 0 0">Adjust calories by 150–200 based on the Progress tab, never by feel.</p></div>
   <div class="card"><h2>A day of eating</h2><p class="small mut" style="margin-top:-4px">Sample day, about 3,350 kcal and 200 g protein. Swap foods freely; keep the protein at each meal.</p>
     <div id="meals"></div>
     <details style="margin-top:8px"><summary>Can't eat enough?</summary><ul class="small" style="padding-left:20px"><li>Drink calories: whole milk, smoothies with oats and peanut butter.</li><li>Add olive oil, nuts, rice and granola: dense calories, small volume.</li><li>Eat on a schedule, every 3–4 hours, even when you're not hungry.</li></ul></details></div>
+  <div class="card guide"><h2>CBum's playbook</h2><p class="small mut" style="margin-top:-4px">What Chris Bumstead and his coaches teach, adapted to your machine and dumbbell plan.</p>
+    <ul><li><b>Control the weight.</b> Lower for 3 seconds, feel the target muscle, full range of motion.</li>
+    <li><b>Form before weight.</b> Hany Rambod: time under tension and mind-muscle connection, not throwing heavy weight around.</li>
+    <li><b>Partials and pauses</b> at the end of a set when full reps run out (you already do this on your last sets).</li>
+    <li><b>Two rest days a week and 8 hours of sleep minimum.</b> CBum ranks these at the top of his priorities.</li>
+    <li><b>Bulk slowly.</b> Track what you eat, add 200–300 kcal, see how your body responds. The calorie check-in does this for you.</li>
+    <li><b>Eat the same meals.</b> Consistency beats variety. Save your go-to meals on the Food tab.</li>
+    <li><b>Don't overcomplicate it.</b> Show up, push hard, recover.</li></ul>
+    <details style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><summary>Watch</summary><ul>
+    <li><a href="https://www.youtube.com/watch?v=Bior7yCmzIE">CBum off-season full day of eating (2023)</a></li>
+    <li><a href="https://youtu.be/v4PSN726YKU">CBum Olympia bulk full day of eating</a></li>
+    <li><a href="https://barbend.com/FST7/">FST-7 explained</a></li></ul></details></div>
   <div class="card"><h2>The roadmap</h2><div id="phases"></div></div>
   <div class="card guide"><h2>Coaching notes</h2>
     <details><summary>Mind: getting smarter</summary><ul><li>Block 2 fixed study sessions a week on your calendar. Treat them like client sessions.</li><li>Email professors as soon as something is unclear, not the night before.</li><li>Pick one career skill (SQL, Power BI or Python) and give it 2 hours a week. Target: Director of Analytics.</li><li>Read 10 pages a day. Alternate a business book with a mindset book.</li><li>Write down one thing you learned from a client each week.</li></ul></details>
@@ -312,7 +332,7 @@ const CHECKS=[
  ["weigh","Morning weigh-in","After the bathroom, before food or water","Same time and conditions every day so the trend is real."],
  ["train","Train or walk","Today's session, or a 30-minute walk on rest days","Open the Train tab and log every set."],
  ["protein","Hit 170 g protein","Checks itself when you log food","Front-load it: a big protein breakfast makes the rest easy."],
- ["cal","Hit calories","About 3,365 kcal · checks itself from the Food tab","Close the gap with your shake if you're short at night."],
+ ["cal","Hit calories","Your calorie target · checks itself from the Food tab","Close the gap with your shake if you're short at night."],
  ["read","Read 10 pages","Business book or mindset book","Do it right after training or before bed with the phone away."],
  ["social","One social rep","See today's prompt below","Small counts. One real conversation is a win."],
  ["phone","Plan tomorrow, phone away","Top 3 tasks for tomorrow, then lights out","Write them down so your morning starts decided."],
@@ -444,7 +464,7 @@ function renderTrain(){
   const t=today();if(trainDow==null)trainDow=SPLIT[t.getDay()]?t.getDay():[1,2,4,5,6].find(d=>d>t.getDay())||1;
   $("daypick").innerHTML=[1,2,4,5,6].map(d=>`<button class="${d===trainDow?"on":""}" data-d="${d}">${DAYN[d]} · ${SPLIT[d].name}</button>`).join("");
   const s=SPLIT[trainDow],isToday=t.getDay()===trainDow,k=ymd(t),L=state.logs[k]||{};
-  let h=`<h2>${s.name} day</h2><p class="small mut" style="margin-top:-4px">${isToday?"Logging for today, "+t.toLocaleDateString(undefined,{month:"short",day:"numeric"})+".":"Preview. Logging opens on "+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][trainDow]+"."} Warm up first, then work down the list. Dumbbell weights are per hand. Gray numbers in the boxes are your targets.</p>`;
+  let h=`<h2>${s.name} day</h2><p class="small mut" style="margin-top:-4px">${isToday?"Logging for today, "+t.toLocaleDateString(undefined,{month:"short",day:"numeric"})+".":"Preview. Logging opens on "+["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][trainDow]+"."} Warm up first, then work down the list. Dumbbell weights are per hand. Gray numbers in the boxes are your targets. Lower every rep for 3 seconds and feel the muscle work.</p>`;
   s.ex.forEach((e,i)=>{const last=lastFor(e.n,k),P=plan(e,k),tr=trendText(e,k),cur=(L.lifts&&L.lifts[e.n])||[];
     h+=`<div class="ex"><h4>${i+1}. ${esc(e.n)}</h4><div class="scheme">${e.sets} sets × ${e.lo}–${e.hi} reps${e.note?" · "+e.note:""}</div>`;
     h+=`<div class="last">${last?"Last time ("+parse(last.k).toLocaleDateString(undefined,{month:"short",day:"numeric"})+"): "+last.sets.map(x=>x[0]+"×"+x[1]).join(", "):"No history yet"}</div>`;
@@ -453,6 +473,7 @@ function renderTrain(){
       for(let j=0;j<e.sets;j++){const v=cur[j]||[];h+=`<span>${j+1}</span><input type="number" inputmode="decimal" data-e="${esc(e.n)}" data-s="${j}" data-f="0" value="${v[0]??""}" placeholder="${P.w??""}" aria-label="${esc(e.n)} set ${j+1} weight"><input type="number" inputmode="numeric" data-e="${esc(e.n)}" data-s="${j}" data-f="1" value="${v[1]??""}" placeholder="${P.reps[j]??""}" aria-label="${esc(e.n)} set ${j+1} reps">`}
       h+=`</div>`}
     h+=`<details class="cue"><summary>Form cue</summary>${esc(EX[e.n]||"")}</details></div>`});
+  h+=fstHTML(trainDow,isToday);
   if(isToday)h+=`<button class="btn pri" id="doneTrain" style="width:100%;margin-top:6px">${(state.logs[k]&&state.logs[k].c.train)?"Session logged ✓":"Finish session"}</button>`;
   $("session").innerHTML=h;
   const on=$("daypick").querySelector(".on");if(on)$("daypick").scrollLeft=on.offsetLeft-14;
@@ -516,7 +537,7 @@ function renderWeek(){
   $("miles").innerHTML=MILES.map(([id,t,d])=>`<button class="ms${state.miles[id]?" on":""}" data-m="${id}"><i></i><span><small>${d}</small>${t}</span></button>`).join("");
 }
 
-function renderAll(){renderFood();renderToday();renderExtras();renderLift();renderTrain();renderProgress();renderGuide();renderWeek()}
+function renderAll(){renderCheckin();renderFood();renderToday();renderExtras();renderLift();renderTrain();renderProgress();renderGuide();renderWeek()}
 
 /* ---- FOOD ---- */
 const FOODS=[["egg","Eggs","1 large",72,6.3,0.4,4.8],["eggw","Egg whites","½ cup",63,13,1,0],["oats","Oats (dry)","½ cup",150,5,27,3],["wmilk","Whole milk","1 cup",150,8,12,8],["milk2","2% milk","1 cup",122,8,12,5],["banana","Banana","1 medium",105,1.3,27,0.4],["whey","Whey protein","1 scoop",120,24,3,1.5],["pb","Peanut butter","2 tbsp",190,7,7,16],["chick","Chicken breast (cooked)","4 oz",187,35,0,4],["rice","White rice (cooked)","1 cup",205,4.3,45,0.4],["brice","Brown rice (cooked)","1 cup",218,5,46,1.6],["beef90","Ground beef 90/10 (cooked)","4 oz",245,28,0,14],["turkey","Ground turkey 93/7 (cooked)","4 oz",200,28,0,10],["steak","Sirloin steak (cooked)","4 oz",230,34,0,9],["salmon","Salmon (cooked)","4 oz",236,25,0,14],["shrimp","Shrimp (cooked)","4 oz",112,27,0,1],["tuna","Tuna in water","1 can/pouch",120,26,0,1],["potato","Potato (baked)","1 medium",161,4.3,37,0.2],["sweet","Sweet potato","1 medium",103,2.3,24,0.2],["pasta","Pasta (cooked)","1 cup",220,8,43,1.3],["bread","Whole wheat bread","1 slice",80,4,14,1],["bagel","Bagel","1 bagel",280,11,55,1.5],["tort","Flour tortilla","1 (8 in)",140,4,24,3.5],["greek","Greek yogurt (nonfat)","1 cup",130,23,8,0.7],["cott","Cottage cheese (2%)","1 cup",183,24,10,5],["gran","Granola","½ cup",300,7,40,12],["cheese","Cheddar cheese","1 oz",115,7,0.4,9.5],["olive","Olive oil","1 tbsp",119,0,0,13.5],["butter","Butter","1 tbsp",102,0,0,11.5],["avo","Avocado","½ fruit",120,1.5,6,11],["almond","Almonds","1 oz (23)",164,6,6,14],["apple","Apple","1 medium",95,0.5,25,0.3],["oj","Orange juice","1 cup",110,2,26,0],["veg","Vegetables","1 cup",50,2,10,0],["broc","Broccoli","1 cup",30,2.5,6,0.3],["beans","Black beans","½ cup",114,7.6,20,0.5],["bacon","Bacon","2 slices",90,6,0,7],["bar","Protein bar","1 bar",200,20,22,7],["honey","Honey","1 tbsp",64,0,17,0],["chip","Chipotle chicken bowl","rice, beans, salsa, cheese",750,50,80,22],["shake","Your shake (whey, 2 cups milk, PB)","1 shake",610,47,34,33]].map(a=>({key:a[0],n:a[1],s:a[2],k:a[3],p:a[4],c:a[5],f:a[6]}));
@@ -525,24 +546,25 @@ let fMeal="b",pick=null,qty=1;
 const allFoods=()=>[...(state.custom||[]),...FOODS];
 const r0=x=>Math.round(x),r1=x=>Math.round(x*10)/10;
 function totals(L){const t={k:0,p:0,c:0,f:0};(L&&L.food||[]).forEach(i=>{t.k+=i.k*i.q;t.p+=i.p*i.q;t.c+=i.c*i.q;t.f+=i.f*i.q});return t}
-function syncHabits(L){if(!L||!L.food||!L.food.length)return;const t=totals(L);L.c.protein=t.p>=170;L.c.cal=t.k>=3200}
+function syncHabits(L){if(!L||!L.food||!L.food.length)return;const t=totals(L);L.c.protein=t.p>=170;L.c.cal=t.k>=KCAL()-165}
 function renderFood(){
   const k=ymd(sel),L=state.logs[k]||{c:{}},t=today(),diff=dd(t,sel),T=totals(L);
   $("fdTitle").textContent=diff===0?"Today":diff===-1?"Yesterday":sel.toLocaleDateString(undefined,{weekday:"long"});
   $("fdDate").textContent=sel.toLocaleDateString(undefined,{month:"long",day:"numeric"});$("fnext").disabled=diff>=0;
   $("kNow").textContent=r0(T.k).toLocaleString();$("pNow").textContent=r0(T.p);$("cNow").textContent=r0(T.c);$("fNow").textContent=r0(T.f);
-  $("kBar").firstElementChild.style.width=Math.min(100,T.k/3365*100)+"%";$("pBar").firstElementChild.style.width=Math.min(100,T.p/170*100)+"%";
-  $("kBar").classList.toggle("done",T.k>=3200);$("pBar").classList.toggle("done",T.p>=170);
-  const kl=3365-T.k,pl=170-T.p,h=new Date().getHours();
+  $("kBar").firstElementChild.style.width=Math.min(100,T.k/KCAL()*100)+"%";$("pBar").firstElementChild.style.width=Math.min(100,T.p/170*100)+"%";
+  $("kBar").classList.toggle("done",T.k>=KCAL()-165);$("pBar").classList.toggle("done",T.p>=170);
+  const kl=KCAL()-T.k,pl=170-T.p,h=new Date().getHours();
   $("fTip").textContent=!T.k?"Log as you eat. It takes 5 seconds per food.":(kl<=165&&pl<=0)?"Targets hit. Calories and protein are checked off on Today.":
     `${kl>0?r0(kl).toLocaleString()+" kcal":"Calories done"}${pl>0?" and "+r0(pl)+" g protein":""} to go. `+(diff===0&&h>=19&&kl>400?"Closing the gap tonight: your shake is about 610 kcal and 47 g protein.":pl>40?"Make protein the center of your next meal.":"");
   $("meals2").innerHTML=MEALK.map(([m,name])=>{const items=(L.food||[]).filter(i=>i.m===m),mt=items.reduce((s,i)=>s+i.k*i.q,0);
-    return `<div class="card mealc"><h3>${name}<span>${r0(mt)} kcal</span></h3>`+items.map(i=>`<div class="fi"><div><div class="nm">${esc(i.n)}</div><div class="sv">${i.q} × ${esc(i.s)}</div></div><div class="mc">${r0(i.k*i.q)} kcal<br><span class="mut">${r1(i.p*i.q)} g P</span></div><button data-del="${esc(i.id)}" aria-label="Remove ${esc(i.n)}">×</button></div>`).join("")+`<button class="btn addb" data-add="${m}">+ Add to ${name.toLowerCase()}</button></div>`}).join("");
+    return `<div class="card mealc"><h3>${name}<span>${r0(mt)} kcal</span></h3>`+items.map(i=>`<div class="fi"><div><div class="nm">${esc(i.n)}</div><div class="sv">${i.q} × ${esc(i.s)}</div></div><div class="mc">${r0(i.k*i.q)} kcal<br><span class="mut">${r1(i.p*i.q)} g P</span></div><button data-del="${esc(i.id)}" aria-label="Remove ${esc(i.n)}">×</button></div>`).join("")+(items.length?`<button class="btn" data-save="${m}" style="margin-top:8px;font-size:14px;min-height:38px">Save as a meal</button>`:"")+`<button class="btn addb" data-add="${m}">+ Add to ${name.toLowerCase()}</button></div>`}).join("");
 }
 function defMeal(){const h=new Date().getHours();return h<11?"b":h<15?"l":h<21?"d":"s"}
 function openSheet(m){fMeal=m||defMeal();pick=null;qty=1;$("q").value="";$("cfMsg").textContent="";$("cfBox").open=false;renderSheet();$("sheet").classList.add("on");$("sheet").setAttribute("aria-hidden","false")}
 function closeSheet(){$("sheet").classList.remove("on");$("sheet").setAttribute("aria-hidden","true");renderFood();renderToday();renderWeek();renderExtras()}
 function renderSheet(){
+  $("saved").innerHTML=$("q").value.trim()?"":savedHTML();
   $("seg").innerHTML=MEALK.map(([m,n])=>`<button class="${m===fMeal?"on":""}" data-m="${m}">${n}</button>`).join("");
   const q=$("q").value.trim().toLowerCase(),all=allFoods();
   const rec=(state.recent||[]).map(k=>all.find(f=>f.key===k)).filter(Boolean).slice(0,10);
@@ -557,7 +579,7 @@ function addFood(key,q){
   state.recent=[key,...(state.recent||[]).filter(k=>k!==key)].slice(0,12);syncHabits(L);queue();
 }
 $("meals2").addEventListener("click",e=>{const a=e.target.closest("[data-add]"),d=e.target.closest("[data-del]");
-  if(a)openSheet(a.dataset.add);
+  if(a)openSheet(a.dataset.add);const sv=e.target.closest("[data-save]");if(sv){saveMeal(sv.dataset.save);sv.textContent="Saved ✓ (find it under + Add)";sv.disabled=true}
   if(d){const L=log(ymd(sel));L.food=(L.food||[]).filter(i=>i.id!==d.dataset.del);syncHabits(L);if(!L.food.length){L.c.protein=false;L.c.cal=false}queue();renderFood();renderToday();renderWeek()}});
 $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();return}
   const m=e.target.closest("[data-m]"),p=e.target.closest("[data-pick]"),qb=e.target.closest("[data-q]"),af=e.target.closest("[data-addf]"),qk=e.target.closest("[data-quick]");
@@ -565,7 +587,10 @@ $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();r
   else if(p){pick=pick===p.dataset.pick?null:p.dataset.pick;qty=1;renderSheet()}
   else if(qb){qty=Math.max(0.5,Math.min(20,qty+parseFloat(qb.dataset.q)));renderSheet()}
   else if(af){addFood(af.dataset.addf,qty);const n=allFoods().find(x=>x.key===af.dataset.addf);pick=null;renderSheet();renderFood();$("cfMsg").textContent="";flash("Added "+(n?n.n:""))}
-  else if(qk){addFood(qk.dataset.quick,1);renderFood();flash("Added 1 serving")}});
+  else if(qk){addFood(qk.dataset.quick,1);renderFood();flash("Added 1 serving")}
+  const tp=e.target.closest("[data-tpl]"),td=e.target.closest("[data-tdel]");
+  if(tp){addMealTpl(tp.dataset.tpl);renderFood();flash("Added saved meal")}
+  if(td){state.meals=(state.meals||[]).filter(x=>x.id!==td.dataset.tdel);queue();renderSheet()}});
 function flash(t){$("recLab").hidden=false;$("recLab").textContent=t+" ✓";clearTimeout(flash.t);flash.t=setTimeout(()=>{$("recLab").textContent="Recent";renderSheet()},1400)}
 $("q").addEventListener("input",()=>{pick=null;renderSheet()});
 $("shClose").onclick=closeSheet;
@@ -633,11 +658,49 @@ function renderLift(){
 }
 $("liftSel").addEventListener("change",e=>{liftPick=e.target.value;renderLift()});
 new ResizeObserver(renderLift).observe($("liftChart"));
+/* ---- FST-7, SAVED MEALS, CALORIE CHECK-INS ---- */
+const FST={1:"Rope pushdown",2:"Leg extension",4:"Machine lateral raise",5:"Cable curl",6:"Seated calf raise"};
+function fstHTML(dow,isToday){const n=FST[dow];if(!n)return "";const L=state.logs[ymd(today())]||{},done=(L.fst&&L.fst[n])||0;
+  return `<div class="fst"><h4>FST-7 finisher (optional): ${esc(n)}</h4><p class="small mut" style="margin:4px 0 8px">7 sets × 8–12 reps, 30 seconds rest. Use about 70% of your working weight, squeeze every rep, and stretch the muscle between sets. Hany Rambod's finisher for weak points. Skip it on days you're beat up.</p>`+
+  (isToday?`<div class="fdots">${[1,2,3,4,5,6,7].map(i=>`<button class="fd${i<=done?" on":""}" data-fst="${esc(n)}" data-i="${i}" aria-label="Set ${i}">${i}</button>`).join("")}</div><p class="small mut" style="margin:6px 0 0">${done>=7?"All 7 done. That's the pump.":"Tap each set when done. The 30-second timer starts on its own."}</p>`:"")+`</div>`}
+$("session").addEventListener("click",e=>{const b=e.target.closest("[data-fst]");if(!b)return;const L=log(ymd(today()));L.fst=L.fst||{};const i=+b.dataset.i,cur=L.fst[b.dataset.fst]||0;
+  L.fst[b.dataset.fst]=cur>=i?i-1:i;queue();renderTrain();if(L.fst[b.dataset.fst]>=i&&i<7)startTimer(30)});
+/* saved meals */
+function saveMeal(m){const L=state.logs[ymd(sel)];const items=(L&&L.food||[]).filter(i=>i.m===m);if(!items.length)return;
+  const nm=(MEALK.find(x=>x[0]===m)[1])+": "+items.slice(0,2).map(i=>i.n.split(" (")[0]).join(" + ")+(items.length>2?" +"+(items.length-2):"");
+  state.meals=[{id:"m"+Date.now().toString(36),n:nm,items:items.map(i=>({key:i.key,n:i.n,s:i.s,q:i.q,k:i.k,p:i.p,c:i.c,f:i.f}))},...(state.meals||[])].slice(0,20);queue()}
+function addMealTpl(id){const t=(state.meals||[]).find(x=>x.id===id);if(!t)return;const L=log(ymd(sel));L.food=L.food||[];
+  t.items.forEach(i=>L.food.push(Object.assign({},i,{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),m:fMeal})));syncHabits(L);queue()}
+function savedHTML(){const ms=state.meals||[];if(!ms.length)return "";
+  return `<div class="small mut" style="margin:10px 0 4px">Saved meals</div><div class="smeals">${ms.map(t=>{const k=t.items.reduce((s,i)=>s+i.k*i.q,0),p=t.items.reduce((s,i)=>s+i.p*i.q,0);return `<div class="sm"><button data-tpl="${t.id}"><b>${esc(t.n)}</b><span>${Math.round(k)} kcal · ${Math.round(p)} g P</span></button><button class="x" data-tdel="${t.id}" aria-label="Delete saved meal">×</button></div>`}).join("")}</div>`}
+/* calorie target + check-ins */
+const KCAL=()=>state.kcal||3365;
+function rateOver(days){const t=today(),r=series().pts.filter(p=>dd(p.d,t)<=days);if(r.length<5||dd(r[0].d,r[r.length-1].d)<7)return null;
+  const n=r.length,xs=r.map(p=>dd(START,p.d)),ys=r.map(p=>p.w),mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;return xs.reduce((s,x,i)=>s+(x-mx)*(ys[i]-my),0)/xs.reduce((s,x)=>s+(x-mx)**2,0)*7}
+function checkin(){const t=today(),day=dd(START,t),last=(state.checkins||[]).slice(-1)[0],since=last?dd(parse(last.d),t):day;
+  if(day<14||since<14)return {due:false,next:Math.max(14-day,14-since)};
+  const rate=rateOver(14),{avg}=series(),cur=avg.length?avg[avg.length-1].w:W0,left=Math.max(1,dd(t,GOAL_D)),need=(WG-cur)/(left/7);
+  if(rate==null)return {due:true,rate:null,change:0,txt:"Not enough weigh-ins in the last 2 weeks to judge. Weigh in daily and check back."};
+  let change=0,txt;
+  if(rate>Math.max(1.3,need+0.4)){change=-200;txt=`You gained ${rate.toFixed(2)} lb/week, faster than needed (${need.toFixed(2)}). Cut 200 kcal a day.`}
+  else if(rate<need-0.35){change=200;txt=`You gained ${rate.toFixed(2)} lb/week but need ${need.toFixed(2)}. Add 200 kcal a day.`}
+  else txt=`You gained ${rate.toFixed(2)} lb/week against ${need.toFixed(2)} needed. Right on track: hold calories.`;
+  return {due:true,rate,change,txt}}
+function renderCheckin(){const c=checkin(),el=$("ckBox");
+  $("ckK").textContent=KCAL().toLocaleString();
+  if(!c.due){el.innerHTML=`<p style="margin:0">Next check-in in <b>${c.next}</b> day${c.next===1?"":"s"}. Until then, don't change calories. Just hit ${KCAL().toLocaleString()} daily.</p>`}
+  else el.innerHTML=`<p style="margin:0 0 10px"><b>Check-in due.</b> ${c.txt}</p>`+(c.rate==null?"":`<button class="btn pri" id="ckApply">${c.change?(c.change>0?"Apply +200":"Apply −200")+` → ${(KCAL()+c.change).toLocaleString()} kcal`:"Confirm: hold calories"}</button>`);
+  const h=(state.checkins||[]).slice(-4).reverse();$("ckHist").innerHTML=h.length?h.map(x=>`<li>${parse(x.d).toLocaleDateString(undefined,{month:"short",day:"numeric"})}: ${x.rate==null?"–":(x.rate>=0?"+":"")+x.rate.toFixed(2)+" lb/wk"} → ${x.change?(x.change>0?"+":"")+x.change+" kcal":"hold"} (${x.kcal.toLocaleString()})</li>`).join(""):"";
+  document.querySelectorAll(".kcalT").forEach(n=>n.textContent=KCAL().toLocaleString());
+  const tb=$("ckToday");if(tb){tb.hidden=!c.due;tb.innerHTML=c.due?`<b>Calorie check-in due.</b> See <a href="#progress">Progress</a>.`:""}}
+$("ckBox").addEventListener("click",e=>{if(e.target.id!=="ckApply")return;const c=checkin();if(!c.due||c.rate==null)return;state.kcal=KCAL()+c.change;
+  state.checkins=[...(state.checkins||[]),{d:ymd(today()),rate:c.rate,change:c.change,kcal:state.kcal}];save();renderCheckin();renderFood()});
+
 /* ---- routing ---- */
 function route(){const v=(location.hash||"#today").slice(1);const ok=["today","train","food","progress","guide","week"].includes(v)?v:"today";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+ok));
   document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===ok));
-  if(ok==="progress"){drawChart();renderLift()}if(ok==="food")renderFood();window.scrollTo(0,0)}
+  if(ok==="progress"){drawChart();renderLift();renderCheckin()}if(ok==="food")renderFood();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
 /* ---- events ---- */
