@@ -157,6 +157,8 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 .cf label{font-size:13px;color:var(--mut)}.cf .full{grid-column:1/-1}
 .smeals{display:grid;gap:6px}.sm{display:grid;grid-template-columns:minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .sm button{border:0;background:none;text-align:left;padding:8px 12px;min-height:44px}.sm button span{display:block;font-size:13px;color:var(--mut)}.sm .x{text-align:center;font-size:20px;color:var(--mut)}
+.sug{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.sug .btn{font-size:14px;min-height:40px;padding:6px 12px;white-space:nowrap}
 .recent{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
 .recent button{flex:none;min-height:38px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);font-size:14px}
 </style>
@@ -169,6 +171,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <div class="mini"><div>Carbs <b id="cNow">0</b> g <span class="mut small">/ ~460</span></div><div>Fat <b id="fNow">0</b> g <span class="mut small">/ ~95</span></div></div>
     <p class="small" id="fTip" style="margin:10px 0 0"></p>
   </div>
+  <div class="card" id="sugBox" hidden></div>
   <div class="card"><h3>Log from Claude</h3><p class="small mut" style="margin:0 0 8px">Send Claude a photo of your plate. Copy the code it gives you, paste it here, check the preview, tap Add.</p>
     <textarea id="impCode" rows="2" placeholder="Paste the line that starts with LOG" style="font-size:15px" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
     <div id="impPrev" class="small" style="margin-top:8px"></div></div>
@@ -302,7 +305,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 14 · Dec 7</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 15 · Dec 7</p></div>
 </section>
 
 <style>
@@ -563,6 +566,7 @@ function renderFood(){
     `${kl>0?r0(kl).toLocaleString()+" kcal":"Calories done"}${pl>0?" and "+r0(pl)+" g protein":""} to go. `+(diff===0&&h>=19&&kl>400?"Closing the gap tonight: a yogurt PB smoothie is about 650 kcal and 43 g protein.":pl>40?"Make protein the center of your next meal.":"");
   $("meals2").innerHTML=MEALK.map(([m,name])=>{const items=(L.food||[]).filter(i=>i.m===m),mt=items.reduce((s,i)=>s+i.k*i.q,0);
     return `<div class="card mealc"><h3>${name}<span>${r0(mt)} kcal</span></h3>`+items.map(i=>`<div class="fi"><div><div class="nm">${esc(i.n)}</div><div class="sv">${i.q} × ${esc(i.s)}</div></div><div class="mc">${r0(i.k*i.q)} kcal<br><span class="mut">${r1(i.p*i.q)} g P</span></div><button data-del="${esc(i.id)}" aria-label="Remove ${esc(i.n)}">×</button></div>`).join("")+(items.length?`<button class="btn" data-save="${m}" style="margin-top:8px;font-size:14px;min-height:38px">Save as a meal</button>`:"")+`<button class="btn addb" data-add="${m}">+ Add to ${name.toLowerCase()}</button></div>`}).join("");
+  renderSuggest();
 }
 function defMeal(){const h=new Date().getHours();return h<11?"b":h<15?"l":h<21?"d":"s"}
 function openSheet(m){fMeal=m||defMeal();pick=null;qty=1;$("q").value="";$("cfMsg").textContent="";$("cfBox").open=false;renderSheet();$("sheet").classList.add("on");$("sheet").setAttribute("aria-hidden","false")}
@@ -727,6 +731,56 @@ $("updApp").onclick=async()=>{$("updApp").textContent="Updating…";save();
   try{if("caches" in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}
     if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}
   location.replace(location.pathname+"?v="+Date.now()+"#week")};
+/* ---- WHAT TO EAT NEXT ---- */
+const COMBOS=[
+ ["Chicken, rice and veggies",[["chick",1.5],["rice",1.5],["veg",1],["olive",0.5]],"meal"],
+ ["Beef and potato",[["beef90",1.5],["potato",1.5],["veg",1]],"meal"],
+ ["Salmon and rice",[["salmon",1.5],["rice",1.5],["broc",1]],"meal"],
+ ["Steak and sweet potato",[["steak",1.5],["sweet",1.5],["veg",1]],"meal"],
+ ["Turkey pasta",[["turkey",1.5],["pasta",1.5]],"meal"],
+ ["Rotisserie chicken plate",[["rotis",1.5],["rice",1],["beans",1]],"meal"],
+ ["Pork chop, beans and rice",[["pork",1.5],["beans",2],["rice",1.5]],"meal"],
+ ["Chicken tortillas",[["chick",1.5],["tort",2],["cheese",1],["avo",0.5]],"meal"],
+ ["Spaghetti with meat sauce",[["spag",1],["cheese",0.5]],"meal"],
+ ["Eggs and toast",[["scram",1],["bread",2],["butter",0.5]],"bfast"],
+ ["Pancakes, eggs and sausage",[["pancake",1],["scram",1],["tsaus",1]],"bfast"],
+ ["Breakfast tacos",[["btaco",2]],"bfast"],
+ ["Oatmeal and eggs",[["oatmilk",1],["egg",3]],"bfast"],
+ ["Tuna sandwich",[["tuna",1],["bread",2],["mayo",1]],"small"],
+ ["Turkey sandwich",[["deli",2],["bread",2],["cheese",1]],"small"],
+ ["Greek yogurt bowl",[["greek",1],["gran",0.5],["banana",1]],"snack"],
+ ["Cottage cheese and fruit",[["cott",1],["blue",1]],"snack"],
+ ["Yogurt PB smoothie",[["shake",1]],"snack"],
+ ["PB sandwich + chocolate milk",[["pbj",1],["choc",1]],"snack"],
+ ["Jerky and trail mix",[["jerky",1],["trail",1]],"snack"],
+ ["String cheese, apple, almonds",[["string",2],["apple",1],["almond",1]],"snack"],
+ ["Bulking oatmeal",[["oatbulk",1]],"bfast"]];
+function suggest(L){
+  const all=allFoods(),T=totals(L),h=new Date().getHours(),remK=KCAL()-T.k,remP=170-T.p;
+  if(remK<=150&&remP<=5)return {done:true};
+  const left=Math.max(1,Math.min(h<11?4:h<15?3:h<20?2:1,4-new Set((L.food||[]).map(i=>i.m).filter(m=>m!=="s")).size)),tk=Math.min(1100,Math.max(250,remK/left)),tp=Math.max(0,remP/left),late=h>=21;
+  const eaten=new Set((L.food||[]).map(i=>i.key)),rec=new Set(state.recent||[]),pHeavy=remP*4/Math.max(1,remK)>0.25;
+  const out=[];
+  COMBOS.forEach(([name,items,kind])=>{if(late&&kind!=="snack")return;if(h<11&&kind!=="bfast")return;if(h>=11&&kind==="bfast"&&name!=="Bulking oatmeal")return;if(!late&&tk>600&&kind==="snack")return;
+    const fs=items.map(([k,q])=>[all.find(x=>x.key===k),q]).filter(x=>x[0]);if(fs.length!==items.length)return;
+    const base=fs.reduce((s,[f,q])=>s+f.k*q,0),sc=Math.min(1.6,Math.max(0.5,tk/base));
+    const sized=fs.map(([f,q])=>[f,Math.max(0.5,Math.round(q*sc*2)/2)]);
+    const k=sized.reduce((s,[f,q])=>s+f.k*q,0),p=sized.reduce((s,[f,q])=>s+f.p*q,0);
+    let score=Math.abs(k-tk)/tk+(pHeavy?1.6:0.8)*Math.max(0,tp-p)/Math.max(tp,20)+Math.max(0,k-remK-150)/400;
+    if(fs.some(([f])=>rec.has(f.key)))score-=0.12;if(fs.some(([f])=>eaten.has(f.key)&&f.p>15))score+=0.2;
+    out.push({name,sized,k,p,score})});
+  out.sort((a,b)=>a.score-b.score);
+  return {left,tk,tp,remK,remP,list:out.slice(0,3)}}
+let sugList=[];
+function renderSuggest(){const box=$("sugBox");if(!box)return;const diff=dd(today(),sel);if(diff!==0){box.hidden=true;return}box.hidden=false;
+  const L=state.logs[ymd(sel)]||{c:{}},S=suggest(L);
+  if(S.done){box.innerHTML='<h3>What to eat next</h3><p style="margin:0">Targets hit for today. Nothing else needed. If you\'re hungry before bed, a Greek yogurt or cottage cheese is a good protein snack.</p>';return}
+  sugList=S.list;const mealN=MEALK.find(x=>x[0]===defMeal())[1].toLowerCase();
+  box.innerHTML=`<h3>What to eat next</h3><p class="small" style="margin:0 0 8px">${Math.round(Math.max(0,S.remK)).toLocaleString()} kcal and ${Math.round(Math.max(0,S.remP))} g protein left${S.left>1?` over about ${S.left} meals: aim for <b>~${Math.round(S.tk/10)*10} kcal and ${Math.round(S.tp)} g protein</b> next.`:". Here's how to close it out."}</p>`+
+  S.list.map((c,i)=>`<div class="sug"><div><b>${esc(c.name)}</b><div class="small mut">${c.sized.map(([f,q])=>esc(f.n.split(" (")[0])+" ×"+q).join(" · ")}</div><div class="small">${Math.round(c.k)} kcal · ${Math.round(c.p)} g protein</div></div><button class="btn" data-sug="${i}">Add to ${mealN}</button></div>`).join("");}
+$("sugBox").addEventListener("click",e=>{const b=e.target.closest("[data-sug]");if(!b)return;const c=sugList[+b.dataset.sug];if(!c)return;
+  const L=log(ymd(sel)),m=defMeal();L.food=L.food||[];c.sized.forEach(([f,q])=>L.food.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),m,key:f.key,n:f.n,s:f.s,q,k:f.k,p:f.p,c:f.c,f:f.f}));
+  state.recent=[...c.sized.map(([f])=>f.key),...(state.recent||[])].filter((k,i,a)=>a.indexOf(k)===i).slice(0,12);syncHabits(L);save();renderFood();renderToday();renderWeek();renderExtras()});
 /* ---- routing ---- */
 function route(){const v=(location.hash||"#today").slice(1);const ok=["today","train","food","progress","guide","week"].includes(v)?v:"today";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+ok));
