@@ -115,7 +115,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <ul style="margin:6px 0 0;padding-left:20px;font-size:15px">
     <li><b>Warm-up:</b> 5 min easy cardio, then 2–3 ramp-up sets on your first two lifts (about 50%, 70%, 85% of your working weight).</li>
     <li><b>Effort:</b> stop working sets with 1–2 reps left. Last set of isolation work goes to failure.</li>
-    <li><b>Intensifiers:</b> last set only: half reps, partials or a 25% drop set after full reps fail. Never on squats or barbell presses.</li>
+    <li><b>Intensifiers:</b> last set only: half reps, partials or a 25% drop set after full reps fail. Skip them on hack squats, RDLs and heavy dumbbell presses.</li>
     <li><b>Rest:</b> 2–3 min on big lifts, 60–90 s on isolation.</li>
     <li><b>Progression:</b> top of the rep range on every set means more weight next time (+5 lb upper, +10 lb lower).</li>
     <li><b>Deload:</b> every 6–8 weeks, or if lifts drop two sessions in a row: one week at half the sets.</li></ul></div>
@@ -315,6 +315,17 @@ const CHECKS=[
 const CORE=["weigh","train","protein","cal","read","social","phone"];
 
 const EX={
+ "Dumbbell bench press":"Flat bench, shoulder blades pinched, lower the dumbbells to mid-chest with elbows about 45°, press up and slightly in.",
+ "Chest-supported machine row":"Chest on the pad, pull elbows back past your torso, squeeze 1 second, full stretch forward.",
+ "Dumbbell RDL":"Soft knees, push hips back, dumbbells slide down your thighs, stop at a full hamstring stretch, squeeze glutes to stand.",
+ "Hack squat":"Feet mid-platform, back flat on the pad, go deep under control, drive through the whole foot.",
+ "Standing calf raise machine":"Full stretch at the bottom with a 1-second pause, then all the way up.",
+ "Chest-supported DB row":"Chest on an incline bench, pull the dumbbells to your hips, squeeze, full stretch at the bottom.",
+ "Reverse fly machine":"Push out with the side of your hands, arms long, path in line with the rear delts.",
+ "Incline DB curl":"Bench at about 45°, arms hang straight down, curl without moving the elbows, slow on the way down.",
+ "Dumbbell curl":"Elbows pinned, turn the pinky up at the top, no swinging, lower slowly.",
+ "Leg press (quad focus)":"Feet low and shoulder-width on the platform, go deep, keep your lower back on the pad.",
+ "Ab crunch machine":"Curl your ribs toward your hips, exhale hard, slow on the way back.",
  "Bench press":"Shoulder blades pinched, feet planted, bar to lower chest, press up and slightly back.",
  "Barbell row":"Hinge to about 45°, flat back, pull the bar to your belly button, squeeze the shoulder blades.",
  "Seated DB shoulder press":"Back on the pad, elbows slightly forward, lower to ear level, press without locking hard.",
@@ -346,17 +357,17 @@ const EX={
  "Seated calf raise":"Deep stretch, pause, squeeze at the top.",
  "Hanging leg raise":"No swinging, curl your pelvis up, lower slowly."};
 const S=(n,sets,lo,hi,note="")=>({n,sets,lo,hi,note});
-const SPLIT={1:{name:"Upper",ex:[S("Bench press",3,6,8),S("Barbell row",3,6,8),S("Seated DB shoulder press",3,8,10),S("Lat pulldown",3,10,12),S("Machine lateral raise",3,12,15,"Last set: drop set"),S("Straight-bar curl",2,10,12),S("Rope pushdown",2,10,12)]},
- 2:{name:"Lower",ex:[S("Back squat",3,6,8),S("Romanian deadlift",3,8,10),S("Leg press",3,10,12),S("Seated leg curl",3,10,12,"Last set: partials to failure"),S("Standing calf raise",3,10,15),S("Cable crunch",3,12,15)]},
+const SPLIT={1:{name:"Upper",ex:[S("Dumbbell bench press",3,6,10),S("Chest-supported machine row",3,8,10),S("Seated DB shoulder press",3,8,10),S("Lat pulldown",3,10,12),S("Machine lateral raise",3,12,15,"Last set: drop set"),S("Dumbbell curl",2,10,12),S("Rope pushdown",2,10,12)]},
+ 2:{name:"Lower",ex:[S("Hack squat",3,6,8),S("Dumbbell RDL",3,8,10),S("Leg press",3,10,12),S("Seated leg curl",3,10,12,"Last set: partials to failure"),S("Standing calf raise machine",3,10,15),S("Cable crunch",3,12,15)]},
  4:{name:"Push",ex:[S("DB shoulder press",3,8,12,"Last set: half reps to failure"),S("Incline DB press",3,8,12),S("Machine chest press",2,10,12),S("Machine lateral raise",3,12,15,"Last set: drop set"),S("Chest-supported front raise",2,12,15),S("Overhead cable triceps ext.",3,10,15)]},
- 5:{name:"Pull",ex:[S("Lat pulldown or pull-ups",3,8,12),S("Chest-supported row",3,8,12),S("Single-arm cable row",2,10,12),S("Reverse fly",3,12,15,"Last set: partials to failure"),S("Straight-bar curl",3,12,15),S("Hammer curl",2,10,12),S("Cable curl",2,12,15,"Last set: to failure")]},
- 6:{name:"Legs",ex:[S("Hack squat",3,8,12),S("Bulgarian split squat",2,8,10,"Each leg"),S("Leg extension",3,12,15,"Last set: drop set"),S("Lying leg curl",3,10,12),S("Seated calf raise",3,12,15),S("Hanging leg raise",3,10,15)]}};
-const LOWER=["Back squat","Romanian deadlift","Leg press","Hack squat","Bulgarian split squat"];
+ 5:{name:"Pull",ex:[S("Lat pulldown",3,8,12),S("Chest-supported DB row",3,8,12),S("Single-arm cable row",2,10,12),S("Reverse fly machine",3,12,15,"Last set: partials to failure"),S("Incline DB curl",3,12,15),S("Hammer curl",2,10,12),S("Cable curl",2,12,15,"Last set: to failure")]},
+ 6:{name:"Legs",ex:[S("Leg press (quad focus)",3,8,12),S("Bulgarian split squat",2,8,10,"Dumbbells, each leg"),S("Leg extension",3,12,15,"Last set: drop set"),S("Lying leg curl",3,10,12),S("Seated calf raise",3,12,15),S("Ab crunch machine",3,12,15)]}};
+const LOWER=["Hack squat","Dumbbell RDL","Leg press","Leg press (quad focus)","Bulgarian split squat"];
 const DAYN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
 const FOCUS={0:["Sunday reset","Plan the week, fill in the scorecard, save a backup, and post your weekly check-in. 30 minutes sets up the next 7 days."],
  1:["Set the tone","Upper day. New week, clean slate: hit every check today and the week follows."],
- 2:["Leg day, no shortcuts","Lower day. Brace hard on squats and own the bottom of every rep."],
+ 2:["Leg day, no shortcuts","Lower day. Brace hard on hack squats and own the bottom of every rep."],
  3:["Recover and get smarter","Rest day. Walk 30 minutes, hit a study block, and stay on your calories. Muscle grows on days like this."],
  4:["Bring up the shoulders","Push day. Shoulders are a weak point: chase the half reps and the drop set."],
  5:["Arms get attention","Pull day. Biceps lag, so no rushing curls: strict reps, squeeze, slow negatives."],
@@ -596,7 +607,7 @@ $("next").onclick=()=>{if(dd(today(),sel)<0){sel=addD(sel,1);renderToday();rende
 $("socNew").onclick=()=>{state.socOff=((state.socOff||0)+1)%SOCIAL.length;renderToday();queue()};
 $("daypick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;trainDow=+b.dataset.d;renderTrain()});
 $("session").addEventListener("change",e=>{const i=e.target.closest("input[data-e]");if(!i)return;const L=log(ymd(today()));L.lifts=L.lifts||{};const a=L.lifts[i.dataset.e]=L.lifts[i.dataset.e]||[];const s=+i.dataset.s;a[s]=a[s]||[null,null];const v=parseFloat(i.value);a[s][+i.dataset.f]=v>0?v:null;queue();
-  if(+i.dataset.f===1&&v>0)startTimer(LOWER.includes(i.dataset.e)||["Bench press","Barbell row"].includes(i.dataset.e)?150:90)});
+  if(+i.dataset.f===1&&v>0)startTimer(LOWER.includes(i.dataset.e)||["Dumbbell bench press","Hack squat"].includes(i.dataset.e)?150:90)});
 $("session").addEventListener("click",e=>{if(e.target.id!=="doneTrain")return;const L=log(ymd(today()));L.c.train=true;save();renderTrain();renderToday();renderProgress();renderWeek();renderExtras();e.target.textContent="Session logged ✓"});
 $("reset").addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b)return;const wk=state.weeks[curWeek()]||(state.weeks[curWeek()]={});wk.reset=wk.reset||{};wk.reset[b.dataset.r]=!wk.reset[b.dataset.r];renderWeek();queue()});
 ["win","fix"].forEach(f=>$(f).addEventListener("input",e=>{(state.weeks[curWeek()]||(state.weeks[curWeek()]={}))[f]=e.target.value.slice(0,400);queue()}));
