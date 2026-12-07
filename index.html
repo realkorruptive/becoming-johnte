@@ -169,6 +169,9 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <div class="mini"><div>Carbs <b id="cNow">0</b> g <span class="mut small">/ ~460</span></div><div>Fat <b id="fNow">0</b> g <span class="mut small">/ ~95</span></div></div>
     <p class="small" id="fTip" style="margin:10px 0 0"></p>
   </div>
+  <div class="card"><h3>Log from Claude</h3><p class="small mut" style="margin:0 0 8px">Send Claude a photo of your plate. Copy the code it gives you, paste it here, check the preview, tap Add.</p>
+    <textarea id="impCode" rows="2" placeholder="Paste code (starts with JT1:)" style="font-size:15px"></textarea>
+    <div id="impPrev" class="small" style="margin-top:8px"></div></div>
   <div id="meals2"></div>
   <div class="row" style="margin-bottom:14px"><button class="btn" id="copyY">Copy yesterday's food</button></div>
   <p class="small mut">Food values are typical averages, and restaurant items are approximate. For anything packaged, check the label and save it as a custom food.</p>
@@ -696,6 +699,23 @@ function renderCheckin(){const c=checkin(),el=$("ckBox");
 $("ckBox").addEventListener("click",e=>{if(e.target.id!=="ckApply")return;const c=checkin();if(!c.due||c.rate==null)return;state.kcal=KCAL()+c.change;
   state.checkins=[...(state.checkins||[]),{d:ymd(today()),rate:c.rate,change:c.change,kcal:state.kcal}];save();renderCheckin();renderFood()});
 
+
+/* ---- LOG FROM CLAUDE ---- */
+let impData=null;
+function decodeImp(t){t=t.trim().replace(/\s+/g,"");const m=t.match(/JT1:([A-Za-z0-9_\-]+)/);if(!m)return null;
+  try{let b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const j=JSON.parse(decodeURIComponent(escape(atob(b))));return j&&Array.isArray(j.i)?j:null}catch(e){return null}}
+function impItems(d){const all=allFoods(),out=[];(d.i||[]).forEach(([k,q])=>{const f=all.find(x=>x.key===k);if(f&&q>0)out.push({key:f.key,n:f.n,s:f.s,q:+q,k:f.k,p:f.p,c:f.c,f:f.f})});
+  (d.c||[]).forEach(([n,sv,k,p,c,f,q])=>{if(n&&k>=0)out.push({key:"x"+Date.now().toString(36),n:String(n).slice(0,60),s:String(sv||"1 serving").slice(0,40),q:+q||1,k:+k||0,p:+p||0,c:+c||0,f:+f||0})});return out}
+function renderImp(){const box=$("impPrev"),v=$("impCode").value;if(!v.trim()){box.innerHTML="";impData=null;return}
+  const d=decodeImp(v);if(!d){box.innerHTML='<span style="color:var(--coral)">That code doesn\'t look right. Copy the whole line starting with JT1:</span>';impData=null;return}
+  const items=impItems(d);impData={m:["b","l","d","s"].includes(d.m)?d.m:defMeal(),items};const mealN=MEALK.find(x=>x[0]===impData.m)[1];
+  const k=items.reduce((s,i)=>s+i.k*i.q,0),p=items.reduce((s,i)=>s+i.p*i.q,0);
+  box.innerHTML=`<b>${esc(mealN)}${d.t?": "+esc(d.t):""}</b><ul style="margin:6px 0;padding-left:18px">${items.map(i=>`<li>${esc(i.n)} × ${i.q}</li>`).join("")}</ul><b>${Math.round(k).toLocaleString()} kcal · ${Math.round(p)} g protein</b>
+  <div class="row" style="margin-top:8px"><button class="btn pri" id="impAdd">Add to ${esc(mealN.toLowerCase())}</button><button class="btn" id="impX">Cancel</button></div>`}
+$("impCode").addEventListener("input",renderImp);
+$("impPrev").addEventListener("click",e=>{if(e.target.id==="impX"){$("impCode").value="";renderImp()}
+  if(e.target.id==="impAdd"&&impData){const L=log(ymd(sel));L.food=L.food||[];impData.items.forEach(i=>L.food.push(Object.assign({},i,{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),m:impData.m})));
+    syncHabits(L);save();$("impCode").value="";impData=null;$("impPrev").innerHTML='<span style="color:var(--ok)">Added ✓</span>';renderFood();renderToday();renderWeek();renderExtras()}});
 /* ---- routing ---- */
 function route(){const v=(location.hash||"#today").slice(1);const ok=["today","train","food","progress","guide","week"].includes(v)?v:"today";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+ok));
