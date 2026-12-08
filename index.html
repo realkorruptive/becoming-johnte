@@ -305,13 +305,90 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 21 · Dec 7</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 22 · Dec 8</p></div>
 </section>
 
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
-.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:48px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:600}
-.tabs a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:flex;gap:6px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;font-weight:700;color:var(--mut)}
+.seg button.on{background:var(--blue);color:#fff}
+.sub{display:none}.sub.on{display:block}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lrow:last-child{border-bottom:0}
+.xbtn{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px;flex:none}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.fl label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.fl select,.fl input[type=date],#v-money select{min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%}
+.err{color:var(--coral);font-size:13px;margin:6px 0 0;min-height:0}
+.big{font-size:44px}
+.warnbox{background:var(--coral-s);border-radius:12px;padding:10px 12px;font-size:15px;margin:10px 0 0}
+.okbox{background:var(--blue-s);border-radius:12px;padding:10px 12px;font-size:15px;margin:10px 0 0}
+.cdcard{padding:12px 0;border-bottom:1px solid var(--line)}.cdcard:last-child{border-bottom:0}
+</style>
+
+<!-- MONEY -->
+<section class="view" id="v-money">
+  <div class="seg" id="mSeg"><button data-s="acct" class="on">Accounts</button><button data-s="credit">Credit</button><button data-s="budget">Budget</button></div>
+  <div class="sub on" data-sub="acct">
+    <div class="card"><div class="mut small">Total across accounts</div><div class="num big" id="mTotal">$0.00</div><div class="small mut" id="mNet"></div></div>
+    <div class="card"><h2>Accounts</h2><p class="small mut" style="margin-top:-4px">Savings, checking and retirement. Update balances at your Sunday reset.</p><div id="acList"></div>
+      <div class="fl"><div style="grid-column:1/-1"><label for="acN">Account name</label><input id="acN" type="text" maxlength="40" placeholder="High-yield savings"></div>
+        <div><label for="acT">Type</label><select id="acT"><option value="save">Savings</option><option value="check">Checking</option><option value="retire">Retirement</option></select></div>
+        <div><label for="acB">Balance</label><input id="acB" type="number" step="0.01" inputmode="decimal" placeholder="500"></div>
+        <div><label for="acG">Goal (optional)</label><input id="acG" type="number" step="0.01" inputmode="decimal" placeholder="1000"></div></div>
+      <p class="err" id="acErr"></p><button class="btn pri" id="acAdd" style="margin-top:6px">Add account</button></div>
+    <div class="card"><h2>Money moves</h2><p class="small mut" style="margin-top:-4px">Your money to-do list. Tap to check off.</p><div id="mvList"></div>
+      <div class="fl"><div style="grid-column:1/-1"><label for="mvN">New move</label><input id="mvN" type="text" maxlength="90" placeholder="Set up a $50 a month auto-transfer"></div><div><label for="mvW">When</label><input id="mvW" type="text" maxlength="20" placeholder="This week"></div></div>
+      <p class="err" id="mvErr"></p><div class="row" style="margin-top:6px"><button class="btn" id="mvAdd">Add move</button><button class="btn" id="mvClear">Clear finished</button></div></div>
+    <div class="card"><details id="impBox"><summary>Import from Claude</summary><p class="small mut">Paste the setup code Claude gives you in chat to fill in accounts, cards, money moves and budget. It only adds money info. Your fitness data isn't touched.</p><textarea id="impM" rows="3" placeholder="Paste setup code"></textarea><p class="err" id="impMErr"></p><button class="btn pri" id="impMGo" style="margin-top:6px">Import</button></details></div>
+  </div>
+  <div class="sub" data-sub="credit">
+    <div class="card"><h2>Credit cards</h2><p class="small mut" style="margin-top:-4px">Keep each card under 30% of its limit, under 10% is best. Pay at least the minimum by every due date.</p>
+      <div class="stats" id="cdStats" style="margin-bottom:6px"></div><div id="cdList"></div>
+      <div class="fl"><div style="grid-column:1/-1"><label for="cdN">Card name</label><input id="cdN" type="text" maxlength="40" placeholder="Rewards Visa"></div>
+        <div><label for="cdB">Balance</label><input id="cdB" type="number" step="0.01" inputmode="decimal"></div><div><label for="cdL">Limit</label><input id="cdL" type="number" step="0.01" inputmode="decimal"></div>
+        <div><label for="cdA">APR %</label><input id="cdA" type="number" step="0.01" inputmode="decimal"></div><div><label for="cdD">Due day</label><input id="cdD" type="number" min="1" max="31" inputmode="numeric"></div></div>
+      <p class="err" id="cdErr"></p><button class="btn pri" id="cdAdd" style="margin-top:6px">Add card</button></div>
+    <div class="card"><h2>Credit score</h2><div class="num big" id="crNow">–</div><div class="mut" id="crBand"></div>
+      <div class="fl"><div><label for="crS">Score</label><input id="crS" type="number" min="300" max="850" inputmode="numeric" placeholder="680"></div><div><label for="crSrc">Source</label><input id="crSrc" type="text" maxlength="30" placeholder="Credit Karma"></div><div><label for="crD">Date</label><input id="crD" type="date"></div></div>
+      <p class="err" id="crErr"></p><button class="btn pri" id="crAdd" style="margin-top:6px">Log score</button><div id="crList" style="margin-top:8px"></div>
+      <ul class="small mut" style="margin:10px 0 0;padding-left:18px"><li>Pay every bill on time. It's the biggest factor.</li><li>Pay balances down and keep old cards open.</li><li>Limit new applications.</li><li>Check your free reports at annualcreditreport.com.</li></ul></div>
+  </div>
+  <div class="sub" data-sub="budget">
+    <div class="card"><h2>Income</h2><div class="fl"><div><label for="bPay">Take-home per paycheck</label><input id="bPay" type="number" step="0.01" inputmode="decimal"></div><div><label for="bFreq">How often</label><select id="bFreq"><option value="wk">Weekly</option><option value="bi">Every 2 weeks</option><option value="semi">Twice a month</option><option value="mo">Monthly</option></select></div><div><label for="bOther">Other income a month</label><input id="bOther" type="number" step="0.01" inputmode="decimal"></div></div><p class="small mut" id="bIncTxt" style="margin:8px 0 0"></p></div>
+    <div class="card"><h2>Each month</h2><div class="stats" id="bStats"></div><div id="bStatus"></div></div>
+    <div class="card"><h2>Bills</h2><p class="small mut" style="margin-top:-4px">Rent, car, phone, insurance, gas, groceries, subscriptions. Card payments are in the plan below.</p><div id="bBills"></div>
+      <div class="fl"><div style="grid-column:1/-1"><label for="bbN">Bill</label><input id="bbN" type="text" maxlength="40" placeholder="Rent"></div><div><label for="bbA">Per month</label><input id="bbA" type="number" step="0.01" inputmode="decimal"></div></div>
+      <p class="err" id="bbErr"></p><button class="btn pri" id="bbAdd" style="margin-top:6px">Add bill</button></div>
+    <div class="card"><h2>Debt payoff plan</h2><p class="small mut" style="margin-top:-4px">Highest interest rate first. Uses your Credit cards; minimums are estimates.</p><label class="small mut" for="bTo">Total to cards each month</label><input id="bTo" type="number" step="1" inputmode="numeric"><div id="bPlan" style="margin-top:12px"></div></div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section class="view" id="v-biz">
+  <div class="seg" id="zSeg"><button data-s="train" class="on">Training</button><button data-s="launch">Launch</button></div>
+  <div class="sub on" data-sub="train">
+    <div class="card"><h2>Sessions</h2><div class="stats" id="zStats"></div>
+      <div class="fl"><div><label for="zD">Date</label><input id="zD" type="date"></div><div><label for="zC">Client</label><input id="zC" type="text" list="zCl" maxlength="40"><datalist id="zCl"></datalist></div><div><label for="zA">Amount</label><input id="zA" type="number" step="0.01" inputmode="decimal" value="70"></div></div>
+      <label class="small mut" style="display:flex;gap:8px;align-items:center;margin-top:10px;min-height:32px"><input type="checkbox" id="zPaid" checked style="width:20px;height:20px"> Paid</label>
+      <p class="err" id="zErr"></p><button class="btn pri" id="zAdd" style="margin-top:6px">Log session</button><div id="zList" style="margin-top:10px"></div></div>
+    <div class="card"><h2>Clients</h2><div id="zClients"></div><div class="fl"><div><label for="zcN">Name</label><input id="zcN" type="text" maxlength="40"></div><div><label for="zcP">Plan</label><input id="zcP" type="text" maxlength="40" placeholder="3x a week, 3-month"></div></div><p class="err" id="zcErr"></p><button class="btn" id="zcAdd" style="margin-top:6px">Add client</button></div>
+    <div class="card"><h2>Your rates</h2><ul class="small" style="margin:0;padding-left:18px"><li>Drop-in: $70 a session</li><li>6-month: $250 / $460 / $630 / $760 a month (1–4x a week)</li><li>3-month: $260 / $480 / $660 / $800 a month (1–4x a week)</li></ul></div>
+  </div>
+  <div class="sub" data-sub="launch">
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Launch</h2><span class="num" id="lPct" style="font-size:36px;color:var(--blue)">0%</span></div><div class="small mut" id="lWeek"></div><div class="prog"><i id="lBar" style="width:0;background:var(--blue)"></i></div></div>
+    <div class="card focus"><h3>Manager's note</h3><p id="lNote" style="margin:4px 0 8px"></p><div id="lNext"></div></div>
+    <div id="lPhases"></div>
+    <div class="card"><h2>Weekly check-in</h2><p class="small mut" style="margin-top:-4px">Every Sunday: what you got done, what's blocking you, your one priority for next week. Bring it to Claude and adjust.</p><label class="small mut" for="lCheck" id="lCheckLbl"></label><textarea id="lCheck" rows="5" maxlength="1500"></textarea></div>
+    <div class="card"><h2>The offer</h2><ul class="small" style="margin:0;padding-left:18px"><li><b>Who:</b> e-commerce and retail brands with a customer support team</li><li><b>What:</b> support reporting they actually use: volume, first response time, resolution time, CSAT, backlog, by channel and agent</li><li><b>Starter build:</b> $1,500–$3,000 one time</li><li><b>Monthly support:</b> $500–$1,000</li><li><b>Warm-up client:</b> one local business at a discount, for a testimonial</li></ul></div>
+    <div class="card"><h2>Ground rules</h2><ul class="small" style="margin:0;padding-left:18px"><li>Confirm your employer's side-work policy before taking a client</li><li>Nothing from your day job: no data, files, report designs or contacts</li><li>No work for your employer's competitors</li><li>No startup costs on credit cards</li><li>Set aside 25–30% of business income for taxes</li></ul></div>
+  </div>
+</section>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:48px;color:var(--mut);text-decoration:none;font-size:10px;font-weight:600;white-space:nowrap}
+.tabs a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs a.on{color:var(--blue)}
 </style>
 </div>
@@ -322,6 +399,8 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
   <a href="#progress" data-v="progress"><svg viewBox="0 0 24 24"><path d="M3 19l6-6 4 4 8-9M15 8h6v6"/></svg>Progress</a>
   <a href="#guide" data-v="guide"><svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v14h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4z"/></svg>Guide</a>
   <a href="#week" data-v="week"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Week</a>
+  <a href="#money" data-v="money"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg>Money</a>
+  <a href="#biz" data-v="biz"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg>Biz</a>
 </nav>
 
 <script>
@@ -544,7 +623,7 @@ function renderWeek(){
   $("miles").innerHTML=MILES.map(([id,t,d])=>`<button class="ms${state.miles[id]?" on":""}" data-m="${id}"><i></i><span><small>${d}</small>${t}</span></button>`).join("");
 }
 
-function renderAll(){renderCheckin();renderFood();renderToday();renderExtras();renderLift();renderTrain();renderProgress();renderGuide();renderWeek()}
+function renderAll(){renderCheckin();renderFood();renderToday();renderExtras();renderLift();renderTrain();renderProgress();renderGuide();renderWeek();renderMoneyAll();renderBiz()}
 
 /* ---- FOOD ---- */
 const FOODS=[["egg","Eggs","1 large",72,6.3,0.4,4.8],["eggw","Egg whites","½ cup",63,13,1,0],["oats","Oats (dry)","½ cup",150,5,27,3],["wmilk","Whole milk","1 cup",150,8,12,8],["milk2","2% milk","1 cup",122,8,12,5],["banana","Banana","1 medium",105,1.3,27,0.4],["whey","Whey protein","1 scoop",120,24,3,1.5],["bumcpb","Bum Itholate protein, Chocolate Peanut Butter (with water)","1 scoop (40 g)",150,28,5,2],["bummilk","Bum Chocolate PB shake with 8 oz whole milk","1 scoop + 1 cup milk",300,36,17,10],["pb","Peanut butter","2 tbsp",190,7,7,16],["chick","Chicken breast (cooked)","4 oz",187,35,0,4],["rice","White rice (cooked)","1 cup",205,4.3,45,0.4],["brice","Brown rice (cooked)","1 cup",218,5,46,1.6],["beef90","Ground beef 90/10 (cooked)","4 oz",245,28,0,14],["turkey","Ground turkey 93/7 (cooked)","4 oz",200,28,0,10],["steak","Sirloin steak (cooked)","4 oz",230,34,0,9],["salmon","Salmon (cooked)","4 oz",236,25,0,14],["shrimp","Shrimp (cooked)","4 oz",112,27,0,1],["tuna","Tuna in water","1 can/pouch",120,26,0,1],["tunapouch","Flavored tuna pouch (StarKist Tuna Creations)","1 pouch (2.6 oz)",90,16,2,1],["tunapouchhg","Tuna pouch, Herb & Garlic or Hickory","1 pouch (2.6 oz)",110,17,1,4],["potato","Potato (baked)","1 medium",161,4.3,37,0.2],["sweet","Sweet potato","1 medium",103,2.3,24,0.2],["pasta","Pasta (cooked)","1 cup",220,8,43,1.3],["bread","Whole wheat bread","1 slice",80,4,14,1],["bagel","Bagel","1 bagel",280,11,55,1.5],["tort","Flour tortilla","1 (8 in)",140,4,24,3.5],["greek","Greek yogurt (nonfat)","1 cup",130,23,8,0.7],["cott","Cottage cheese (2%)","1 cup",183,24,10,5],["gran","Granola","½ cup",300,7,40,12],["cheese","Cheddar cheese","1 oz",115,7,0.4,9.5],["olive","Olive oil","1 tbsp",119,0,0,13.5],["butter","Butter","1 tbsp",102,0,0,11.5],["avo","Avocado","½ fruit",120,1.5,6,11],["almond","Almonds","1 oz (23)",164,6,6,14],["apple","Apple","1 medium",95,0.5,25,0.3],["oj","Orange juice","1 cup",110,2,26,0],["veg","Vegetables","1 cup",50,2,10,0],["broc","Broccoli","1 cup",30,2.5,6,0.3],["beans","Black beans","½ cup",114,7.6,20,0.5],["bacon","Bacon","2 slices",90,6,0,7],["bar","Protein bar","1 bar",200,20,22,7],["honey","Honey","1 tbsp",64,0,17,0],["chip","Chipotle chicken bowl","rice, beans, salsa, cheese",750,50,80,22],["oatbulk","Bulking oatmeal (1 cup oats, 2 cups whole milk, banana, 1 tbsp PB)","1 bowl",800,31,108,30],["oatmilkbig","Oatmeal with whole milk (1 cup oats + 2 cups milk)","1 bowl",600,26,78,22],["oatmilk","Oatmeal with whole milk (½ cup oats + 1 cup milk)","1 bowl",300,13,39,11],["oatwater","Oatmeal with water","½ cup dry oats",150,5,27,3],["scram","Scrambled eggs with butter","3 eggs",250,19,1,18],["pancake","Pancakes","3 medium",270,7,38,10],["syrup","Pancake syrup","2 tbsp",105,0,27,0],["waffle","Frozen waffles","2 waffles",180,4,28,6],["cereal","Cereal (Cheerios type)","1 cup",140,3,29,2],["emuff","English muffin","1 muffin",130,5,26,1],["grits","Grits (cooked)","1 cup",145,3.5,31,0.5],["tsaus","Turkey sausage","2 links",110,10,1,7],["psaus","Pork sausage patties","2 patties",200,9,1,18],["btaco","Breakfast taco (egg + cheese)","1 taco",300,14,24,16],["thigh","Chicken thigh (cooked)","4 oz",240,30,0,13],["rotis","Rotisserie chicken","4 oz",220,28,0,12],["beef80","Ground beef 80/20 (cooked)","4 oz",290,25,0,20],["deli","Turkey deli meat","2 oz",60,10,2,1],["ham","Ham","2 oz",70,10,1,3],["tilapia","Tilapia (cooked)","4 oz",145,30,0,3],["pork","Pork chop (cooked)","4 oz",230,30,0,11],["tenders","Fried chicken tenders","3 pieces",400,25,25,22],["hotdog","Hot dog (beef, no bun)","1",150,5,2,13],["spag","Spaghetti with meat sauce","1½ cups",480,22,73,10],["mac","Mac and cheese (boxed)","1 cup",350,10,47,13],["ramen","Instant ramen (Maruchan / Top Ramen, with seasoning)","1 whole pack",380,8,52,14],["cupnoodle","Cup Noodles","1 cup",290,6,38,12],["quinoa","Quinoa (cooked)","1 cup",222,8,39,3.5],["wbread","White bread","1 slice",75,2,14,1],["bun","Hamburger bun","1 bun",120,4,22,2],["ctort","Corn tortilla","1",55,1.5,11,0.7],["fries","French fries","medium",365,4,48,17],["chips","Potato chips","1 oz",160,2,15,10],["tchips","Tortilla chips","1 oz",140,2,18,7],["string","String cheese","1 stick",80,7,1,6],["skim","Skim milk","1 cup",83,8,12,0],["choc","Chocolate milk","1 cup",210,8,26,8],["icecr","Ice cream","½ cup",140,2.5,16,7],["orange","Orange","1 medium",62,1.2,15,0.2],["grapes","Grapes","1 cup",104,1,27,0],["straw","Strawberries","1 cup",50,1,12,0.5],["blue","Blueberries","1 cup",85,1,21,0.5],["trail","Trail mix","¼ cup",175,5,17,11],["jerky","Beef jerky","1 oz",80,13,3,1],["gbar","Granola bars","2 bars",190,4,29,7],["poptart","Pop-Tart","1 pastry",190,2,34,5],["popcorn","Popcorn","3 cups",100,3,19,1],["peanuts","Peanuts","1 oz",166,7,6,14],["hummus","Hummus","2 tbsp",70,2,4,5],["jelly","Jelly","1 tbsp",50,0,13,0],["mayo","Mayo","1 tbsp",94,0,0,10],["ranch","Ranch","2 tbsp",130,0.5,2,13],["bbq","BBQ sauce","2 tbsp",60,0,15,0],["ketch","Ketchup","1 tbsp",20,0,5,0],["sour","Sour cream","2 tbsp",60,1,1,6],["gator","Gatorade","20 oz",140,0,36,0],["soda","Soda","12 oz can",150,0,39,0],["cfa","Chick-fil-A chicken sandwich","1",420,29,41,17],["cfan","Chick-fil-A nuggets","12 count",380,40,16,17],["cfaf","Chick-fil-A waffle fries","medium",420,5,45,24],["bigmac","McDonald's Big Mac","1",590,25,46,34],["mcdbl","McDonald's McDouble","1",400,22,33,20],["mcfry","McDonald's fries","medium",320,5,43,15],["whata","Whataburger (original)","1",590,29,62,25],["burrito","Chipotle chicken burrito","1",1050,60,120,35],["subway","Subway 6-inch turkey","1",280,18,46,4],["taco","Taco Bell crunchy taco","1",170,8,13,10],["pizza","Pepperoni pizza","1 large slice",300,13,34,12],["orangech","Panda Express orange chicken","1 entrée",490,25,51,23],["friedrice","Panda Express fried rice","1 side",520,11,85,16],["shake","Yogurt PB smoothie (yogurt, 1½ cups milk, 2 tbsp PB, banana)","1 smoothie",650,43,60,29],["pbj","PB sandwich (2 slices bread, 2 tbsp PB)","1 sandwich",350,15,35,17]].map(a=>({key:a[0],n:a[1],s:a[2],k:a[3],p:a[4],c:a[5],f:a[6]}));
@@ -642,7 +721,7 @@ $("mSave").onclick=()=>{const m={};MKEYS.forEach(([k])=>{const v=parseFloat($("m
 $("phDone").onclick=()=>{state.photos=state.photos||{};state.photos[ymd(today())]=true;save();renderExtras();$("phDone").textContent="Logged ✓";setTimeout(()=>$("phDone").textContent="I took my photos today",1500)};
 
 let wipeArm=0;$("wipe").onclick=()=>{if(Date.now()-wipeArm>4000){wipeArm=Date.now();$("wipe").textContent="Tap again to erase everything";setTimeout(()=>$("wipe").textContent="Start fresh",4000);return}
-  state={logs:{},weeks:{},miles:{},intro:false,custom:state.custom||[],recent:state.recent||[],ver:2};save();sel=today();renderAll();$("wipe").textContent="Start fresh";location.hash="#today"};
+  state={logs:{},weeks:{},miles:{},intro:false,custom:state.custom||[],recent:state.recent||[],money:state.money,budget:state.budget,biz:state.biz,launch:state.launch,ver:2};save();sel=today();renderAll();$("wipe").textContent="Start fresh";location.hash="#today"};
 
 /* ---- LIFT PROGRESS ---- */
 let liftPick=null;
@@ -781,11 +860,146 @@ function renderSuggest(){const box=$("sugBox");if(!box)return;const diff=dd(toda
 $("sugBox").addEventListener("click",e=>{const b=e.target.closest("[data-sug]");if(!b)return;const c=sugList[+b.dataset.sug];if(!c)return;
   const L=log(ymd(sel)),m=defMeal();L.food=L.food||[];c.sized.forEach(([f,q])=>L.food.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),m,key:f.key,n:f.n,s:f.s,q,k:f.k,p:f.p,c:f.c,f:f.f}));
   state.recent=[...c.sized.map(([f])=>f.key),...(state.recent||[])].filter((k,i,a)=>a.indexOf(k)===i).slice(0,12);syncHabits(L);save();renderFood();renderToday();renderWeek();renderExtras()});
+/* ---- MONEY + BUSINESS ---- */
+const fm=n=>{n=Number(n||0);return (n<0?"−$":"$")+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})};
+const r2=v=>Math.round(v*100)/100;
+const FREQ={wk:52/12,bi:26/12,semi:2,mo:1},ATYPE={save:"Savings",check:"Checking",retire:"Retirement"};
+const band=s=>s>=800?"Exceptional":s>=740?"Very good":s>=670?"Good":s>=580?"Fair":"Poor";
+const monLbl=n=>{const t=today();return new Date(t.getFullYear(),t.getMonth()+n,1).toLocaleDateString(undefined,{month:"short",year:"numeric"})};
+const defMoney=()=>({accts:[],cards:[],credit:[],moves:[]}),defBudget=()=>({pay:0,freq:"bi",other:0,bills:[],toCards:null}),defBiz=()=>({clients:[],sessions:[]}),defLaunch=()=>({start:"2026-12-08",done:{},checkins:{}});
+function fixMoney(){const M=state.money=state.money&&typeof state.money==="object"?state.money:defMoney();["accts","cards","credit","moves"].forEach(k=>{if(!Array.isArray(M[k]))M[k]=[]});
+  const B=state.budget=state.budget&&Array.isArray(state.budget.bills)?state.budget:defBudget();
+  state.biz=state.biz&&Array.isArray(state.biz.sessions)&&Array.isArray(state.biz.clients)?state.biz:defBiz();
+  state.launch=state.launch&&state.launch.done?state.launch:defLaunch();state.launch.checkins=state.launch.checkins||{}}
+function segInit(id,box){$(id).addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$(box).querySelectorAll(".sub").forEach(s=>s.classList.toggle("on",s.dataset.sub===b.dataset.s));window.scrollTo(0,0)})}
+segInit("mSeg","v-money");segInit("zSeg","v-biz");
+const clrErr=(ids,err)=>ids.forEach(id=>$(id).addEventListener("input",()=>{$(err).textContent=""}));
+
+function renderAccts(){const M=state.money,tot=M.accts.reduce((s,a)=>s+(+a.bal||0),0),debt=M.cards.reduce((s,c)=>s+(+c.bal||0),0);
+  $("mTotal").textContent=fm(tot);$("mNet").textContent=M.cards.length?fm(tot-debt)+" after card balances":"";
+  $("acList").innerHTML=M.accts.length?M.accts.map((a,i)=>{const g=+a.goal>0?Math.min(100,Math.round(a.bal/a.goal*100)):null;
+    return `<div class="cdcard"><div class="row" style="justify-content:space-between"><div><b>${esc(a.name)}</b> <span class="small mut">${ATYPE[a.type]||""}</span></div><button class="xbtn" data-ax="${i}" aria-label="Remove ${esc(a.name)}">Remove</button></div>
+    <div class="fl" style="margin-top:6px"><div><label>Balance</label><input type="number" step="0.01" inputmode="decimal" data-ai="${i}" data-f="bal" value="${(+a.bal).toFixed(2)}" aria-label="${esc(a.name)} balance"></div><div><label>Goal</label><input type="number" step="0.01" inputmode="decimal" data-ai="${i}" data-f="goal" value="${a.goal?(+a.goal).toFixed(2):""}" aria-label="${esc(a.name)} goal"></div></div>
+    ${g!=null?`<div class="row small" style="justify-content:space-between;margin-top:8px"><span>Goal ${fm(a.goal)}</span><span class="mut">${g}%</span></div><div class="prog" style="margin-top:4px"><i style="width:${g}%"></i></div>`:""}</div>`}).join(""):`<p class="mut" style="margin:6px 0 0">No accounts yet.</p>`;
+  $("mvList").innerHTML=M.moves.length?M.moves.map((m,i)=>`<button class="ms${m.done?" on":""}" data-mv="${i}" aria-pressed="${!!m.done}"><i></i><span>${m.when?`<small>${esc(m.when)}</small>`:""}${esc(m.t)}</span></button>`).join(""):`<p class="mut" style="margin:6px 0 0">No money moves yet.</p>`}
+
+function renderCards(){const C=state.money.cards,tb=C.reduce((s,c)=>s+(+c.bal||0),0),tl=C.reduce((s,c)=>s+(+c.lim||0),0),u=tl?tb/tl*100:0,t=today();
+  const ds=C.filter(c=>c.due).map(c=>{let d=new Date(t.getFullYear(),t.getMonth(),c.due);if(d<t)d=new Date(t.getFullYear(),t.getMonth()+1,c.due);return {d,n:c.name}}).sort((a,b)=>a.d-b.d);
+  $("cdStats").innerHTML=`<div><div class="num">${fm(tb)}</div><div class="small mut">total owed</div></div><div><div class="num" style="color:${u>30?"var(--coral)":"var(--ok)"}">${tl?Math.round(u)+"%":"–"}</div><div class="small mut">utilization</div></div><div><div class="num">${fm(tl)}</div><div class="small mut">total limit</div></div><div><div class="num">${ds[0]?ds[0].d.toLocaleDateString(undefined,{month:"short",day:"numeric"}):"–"}</div><div class="small mut">${ds[0]?"next due · "+esc(ds[0].n):"next payment due"}</div></div>`;
+  $("cdList").innerHTML=C.map((c,i)=>{const cu=c.lim?c.bal/c.lim*100:0,col=cu>30?"var(--coral)":"var(--ok)";
+    return `<div class="cdcard"><div class="row" style="justify-content:space-between"><b>${esc(c.name)}</b><button class="xbtn" data-cx="${i}" aria-label="Remove ${esc(c.name)}">Remove</button></div>
+    <div class="fl" style="margin-top:6px"><div><label>Balance</label><input type="number" step="0.01" inputmode="decimal" data-ci="${i}" data-f="bal" value="${(+c.bal).toFixed(2)}" aria-label="${esc(c.name)} balance"></div><div><label>Limit</label><input type="number" step="0.01" inputmode="decimal" data-ci="${i}" data-f="lim" value="${(+c.lim).toFixed(2)}" aria-label="${esc(c.name)} limit"></div><div><label>APR %</label><input type="number" step="0.01" inputmode="decimal" data-ci="${i}" data-f="apr" value="${c.apr??""}" placeholder="add" aria-label="${esc(c.name)} APR"></div><div><label>Due day</label><input type="number" min="1" max="31" data-ci="${i}" data-f="due" value="${c.due||""}" aria-label="${esc(c.name)} due day"></div></div>
+    <div class="row small" style="justify-content:space-between;margin-top:8px"><span>${Math.round(cu)}% used</span><span style="color:${col}">${cu>30?"Over 30%, pay it down":"Healthy"}</span></div><div class="prog" style="margin-top:4px"><i style="width:${Math.min(100,cu)}%;background:${col}"></i></div></div>`}).join("")}
+
+function renderCredit(){const c=state.money.credit,l=c[c.length-1],p=c[c.length-2];
+  $("crNow").textContent=l?l.s:"–";$("crBand").textContent=l?band(l.s)+(p?` · ${l.s-p.s>=0?"+":""}${l.s-p.s} since last check`:""):"Log your first score to start tracking.";
+  $("crList").innerHTML=c.map((x,i)=>({x,i})).reverse().slice(0,8).map(({x,i})=>`<div class="lrow"><span><b>${x.s}</b> <span class="small mut">${parse(x.d).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}${x.src?" · "+esc(x.src):""}</span></span><button class="xbtn" data-crx="${i}">Remove</button></div>`).join("");
+  if(!$("crD").value)$("crD").value=ymd(today())}
+
+function simulate(budget){const cs=state.money.cards.filter(c=>c.bal>0).map(c=>({n:c.name,b:+c.bal,a:+c.apr||0,done:null}));let m=0,ti=0;
+  if(!cs.length)return {months:0,interest:0,cards:[]};
+  while(cs.some(c=>c.b>0.005)&&m<600){m++;let left=budget;
+    cs.forEach(c=>{if(c.b<=0)return;const i=c.b*c.a/1200;c.min=Math.max(25,c.b*0.01+i);c.b+=i;ti+=i});
+    cs.forEach(c=>{if(c.b<=0)return;const p=Math.min(c.b,c.min);c.b-=p;left-=p});
+    if(left<-0.01)return {short:true};
+    cs.slice().sort((x,y)=>y.a-x.a).forEach(c=>{if(c.b<=0||left<=0)return;const p=Math.min(c.b,left);c.b-=p;left-=p});
+    cs.forEach(c=>{if(c.b<=0.005&&c.done==null){c.b=0;c.done=m}})}
+  return {months:m,interest:ti,cards:cs,capped:m>=600}}
+function renderBudget(){const B=state.budget,cards=state.money.cards.filter(c=>c.bal>0);
+  const inc=(+B.pay||0)*(FREQ[B.freq]||FREQ.bi)+(+B.other||0),bills=B.bills.reduce((s,x)=>s+(+x.a||0),0);
+  const mins=cards.reduce((s,c)=>{const i=c.bal*(+c.apr||0)/1200;return s+Math.min(+c.bal+i,Math.max(25,c.bal*0.01+i))},0),left=inc-bills-mins;
+  if(document.activeElement!==$("bPay"))$("bPay").value=B.pay?(+B.pay).toFixed(2):"";$("bFreq").value=B.freq||"bi";if(document.activeElement!==$("bOther"))$("bOther").value=B.other?(+B.other).toFixed(2):"";
+  $("bIncTxt").textContent=inc?`About ${fm(inc)} a month.`:"Enter your take-home pay.";
+  $("bStats").innerHTML=`<div><div class="num">${fm(inc)}</div><div class="small mut">income</div></div><div><div class="num">${fm(bills)}</div><div class="small mut">bills</div></div><div><div class="num">${fm(mins)}</div><div class="small mut">card minimums (est.)</div></div><div><div class="num" style="color:${left<0?"var(--coral)":"var(--ok)"}">${left<0?"−":""}${fm(Math.abs(left))}</div><div class="small mut">left over</div></div>`;
+  $("bStatus").innerHTML=!B.bills.length?`<p class="okbox">Add your monthly bills to see what's left for the cards.</p>`:left<0?`<p class="warnbox">Bills and minimums are ${fm(-left)} more than your income. Call your card companies about hardship plans, or a nonprofit credit counselor, soon.</p>`:`<p class="okbox">${fm(left)} left after bills and minimums. Put as much as you can toward the cards and keep a little for surprises.</p>`;
+  $("bBills").innerHTML=B.bills.map((x,i)=>`<div class="lrow"><span><b>${esc(x.n)}</b> <span class="small mut">${fm(x.a)}</span></span><button class="xbtn" data-bx="${i}" aria-label="Remove ${esc(x.n)}">Remove</button></div>`).join("");
+  const to=B.toCards==null?Math.round(mins+Math.max(0,left)*0.75):+B.toCards;if(document.activeElement!==$("bTo"))$("bTo").value=Math.round(to);
+  if(!cards.length){$("bPlan").innerHTML=`<p class="mut" style="margin:0">Add your cards on the Credit tab to see a payoff plan.</p>`;return}
+  const noApr=cards.filter(c=>!(+c.apr>0)).map(c=>esc(c.name)),sim=simulate(to),base=simulate(Math.ceil(mins));
+  let h=noApr.length?`<p class="warnbox" style="margin:0 0 10px">Add the APR for ${noApr.join(", ")} on the Credit tab so the plan counts its interest.</p>`:"";
+  if(sim.short)h+=`<p class="warnbox" style="margin:0">That's less than the estimated minimums of about ${fm(mins)}. Raise it so nothing goes late.</p>`;
+  else{h+=`<div class="stats"><div><div class="num">${sim.capped?"50+ yrs":monLbl(sim.months)}</div><div class="small mut">debt-free${sim.capped?"":" · "+sim.months+" months"}</div></div><div><div class="num">${fm(sim.interest)}</div><div class="small mut">total interest</div></div></div>`;
+    h+=`<ol style="margin:12px 0 0;padding-left:20px">${sim.cards.slice().sort((x,y)=>(x.done||9999)-(y.done||9999)).map(c=>`<li style="margin:4px 0">${esc(c.n)} <span class="small mut">paid off ${c.done?monLbl(c.done):"later"}</span></li>`).join("")}</ol>`;
+    if(!base.short&&!base.capped&&base.months>sim.months)h+=`<p class="small mut" style="margin:12px 0 0">Paying only minimums: about ${base.months} months and ${fm(base.interest)} in interest. This plan saves about ${fm(base.interest-sim.interest)}.</p>`;
+    else if(base.capped)h+=`<p class="small mut" style="margin:12px 0 0">Paying only minimums would take decades.</p>`}
+  $("bPlan").innerHTML=h}
+function renderMoneyAll(){fixMoney();renderAccts();renderCards();renderCredit();renderBudget()}
+
+/* money events */
+$("acAdd").onclick=()=>{const n=$("acN").value.trim().slice(0,40),b=parseFloat($("acB").value),g=parseFloat($("acG").value);if(!n){$("acErr").textContent="Enter an account name.";return}if(isNaN(b)){$("acErr").textContent="Enter the balance.";return}
+  state.money.accts.push({name:n,type:$("acT").value,bal:r2(b),goal:g>0?r2(g):null});["acN","acB","acG"].forEach(id=>$(id).value="");save();renderMoneyAll()};
+clrErr(["acN","acB"],"acErr");
+$("acList").addEventListener("change",e=>{const t=e.target.closest("[data-ai]");if(!t)return;const a=state.money.accts[+t.dataset.ai],v=parseFloat(t.value);if(!a)return;if(t.dataset.f==="goal")a.goal=v>0?r2(v):null;else if(!isNaN(v))a.bal=r2(v);save();renderMoneyAll()});
+$("acList").addEventListener("click",e=>{const b=e.target.closest("[data-ax]");if(!b)return;state.money.accts.splice(+b.dataset.ax,1);save();renderMoneyAll()});
+$("mvAdd").onclick=()=>{const t=$("mvN").value.trim().slice(0,90);if(!t){$("mvErr").textContent="Enter the money move.";return}state.money.moves.push({t,when:$("mvW").value.trim().slice(0,20),done:false});$("mvN").value="";$("mvW").value="";save();renderAccts()};
+clrErr(["mvN"],"mvErr");
+$("mvList").addEventListener("click",e=>{const b=e.target.closest("[data-mv]");if(!b)return;const m=state.money.moves[+b.dataset.mv];if(m)m.done=!m.done;save();renderAccts()});
+$("mvClear").onclick=()=>{state.money.moves=state.money.moves.filter(m=>!m.done);save();renderAccts()};
+$("cdAdd").onclick=()=>{const n=$("cdN").value.trim().slice(0,40),b=parseFloat($("cdB").value),l=parseFloat($("cdL").value),a=parseFloat($("cdA").value),d=parseInt($("cdD").value,10),er=$("cdErr");
+  if(!n){er.textContent="Enter a card name.";return}if(isNaN(b)||b<0){er.textContent="Enter the balance (0 if paid off).";return}if(isNaN(l)||l<=0){er.textContent="Enter the credit limit.";return}
+  state.money.cards.push({name:n,bal:r2(b),lim:r2(l),apr:a>0?r2(a):null,due:d>=1&&d<=31?d:null});["cdN","cdB","cdL","cdA","cdD"].forEach(id=>$(id).value="");save();renderMoneyAll()};
+clrErr(["cdN","cdB","cdL"],"cdErr");
+$("cdList").addEventListener("change",e=>{const t=e.target.closest("[data-ci]");if(!t)return;const c=state.money.cards[+t.dataset.ci],v=parseFloat(t.value);if(!c)return;
+  if(t.dataset.f==="due")c.due=v>=1&&v<=31?Math.round(v):null;else if(t.dataset.f==="apr")c.apr=v>0?r2(v):null;else if(!isNaN(v)&&v>=0)c[t.dataset.f]=r2(v);save();renderMoneyAll()});
+$("cdList").addEventListener("click",e=>{const b=e.target.closest("[data-cx]");if(!b)return;state.money.cards.splice(+b.dataset.cx,1);save();renderMoneyAll()});
+$("crAdd").onclick=()=>{const s=parseInt($("crS").value,10);if(!(s>=300&&s<=850)){$("crErr").textContent="Enter a score between 300 and 850.";return}
+  state.money.credit.push({d:$("crD").value||ymd(today()),s,src:$("crSrc").value.trim().slice(0,30)});state.money.credit.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);$("crS").value="";save();renderCredit()};
+clrErr(["crS"],"crErr");
+$("crList").addEventListener("click",e=>{const b=e.target.closest("[data-crx]");if(!b)return;state.money.credit.splice(+b.dataset.crx,1);save();renderCredit()});
+["bPay","bOther"].forEach(id=>$(id).addEventListener("change",e=>{const v=parseFloat(e.target.value);state.budget[id==="bPay"?"pay":"other"]=isNaN(v)||v<0?0:r2(v);save();renderBudget()}));
+$("bFreq").addEventListener("change",e=>{state.budget.freq=e.target.value;save();renderBudget()});
+$("bTo").addEventListener("change",e=>{const v=parseFloat(e.target.value);state.budget.toCards=isNaN(v)||v<0?null:Math.round(v);save();renderBudget()});
+$("bbAdd").onclick=()=>{const n=$("bbN").value.trim().slice(0,40),a=parseFloat($("bbA").value);if(!n){$("bbErr").textContent="Enter the bill's name.";return}if(isNaN(a)||a<0){$("bbErr").textContent="Enter the monthly amount.";return}
+  state.budget.bills.push({n,a:r2(a)});$("bbN").value="";$("bbA").value="";save();renderBudget()};
+clrErr(["bbN","bbA"],"bbErr");
+$("bBills").addEventListener("click",e=>{const b=e.target.closest("[data-bx]");if(!b)return;state.budget.bills.splice(+b.dataset.bx,1);save();renderBudget()});
+$("impMGo").onclick=()=>{const er=$("impMErr");let d;try{d=JSON.parse($("impM").value.trim().replace(/[“”]/g,'"'))}catch(x){er.textContent="That code didn't paste correctly. Copy the whole thing and try again.";return}
+  if(!d||typeof d!=="object"){er.textContent="That isn't a setup code.";return}
+  const M=state.money,str=(v,n)=>String(v??"").slice(0,n),nb=v=>{const x=parseFloat(v);return isFinite(x)?r2(x):null};let n=0;
+  (Array.isArray(d.accts)?d.accts:[]).forEach(a=>{const nm=str(a.name,40);if(nm&&!M.accts.some(x=>x.name===nm)){M.accts.push({name:nm,type:ATYPE[a.type]?a.type:"save",bal:nb(a.bal)||0,goal:nb(a.goal)});n++}});
+  (Array.isArray(d.cards)?d.cards:[]).forEach(c=>{const nm=str(c.name,40);if(nm&&!M.cards.some(x=>x.name===nm)){const due=parseInt(c.due,10);M.cards.push({name:nm,bal:nb(c.bal)||0,lim:nb(c.lim)||0,apr:nb(c.apr),due:due>=1&&due<=31?due:null});n++}});
+  (Array.isArray(d.moves)?d.moves:[]).forEach(m=>{const t=str(m.t,90);if(t&&!M.moves.some(x=>x.t===t)){M.moves.push({t,when:str(m.when,20),done:!!m.done});n++}});
+  (Array.isArray(d.credit)?d.credit:[]).forEach(c=>{const s=parseInt(c.s,10);if(s>=300&&s<=850){M.credit.push({d:/^\d{4}-\d\d-\d\d$/.test(c.d)?c.d:ymd(today()),s,src:str(c.src,30)});n++}});
+  if(d.budget&&typeof d.budget==="object"){const B=state.budget,b=d.budget;if(nb(b.pay)>0)B.pay=nb(b.pay);if(FREQ[b.freq])B.freq=b.freq;if(nb(b.other)>=0&&b.other!=null)B.other=nb(b.other);(Array.isArray(b.bills)?b.bills:[]).forEach(x=>{const nm=str(x.n,40);if(nm&&!B.bills.some(y=>y.n===nm)){B.bills.push({n:nm,a:nb(x.a)||0});n++}});n++}
+  save();renderMoneyAll();$("impM").value="";er.style.color="var(--ok)";er.textContent=`Imported ${n} items.`;setTimeout(()=>{er.style.color="";er.textContent=""},4000)};
+
+/* business */
+function renderBiz(){fixMoney();const Z=state.biz,mk=ymd(today()).slice(0,7),sum=a=>a.reduce((s,x)=>s+(+x.a||0),0),mon=Z.sessions.filter(s=>s.d.slice(0,7)===mk);
+  $("zStats").innerHTML=`<div><div class="num">${mon.length}</div><div class="small mut">sessions this month</div></div><div><div class="num">${fm(sum(mon.filter(s=>s.paid)))}</div><div class="small mut">earned this month</div></div><div><div class="num" style="color:${Z.sessions.some(s=>!s.paid)?"var(--coral)":""}">${fm(sum(Z.sessions.filter(s=>!s.paid)))}</div><div class="small mut">unpaid</div></div><div><div class="num">${fm(sum(Z.sessions.filter(s=>s.paid)))}</div><div class="small mut">all-time</div></div>`;
+  $("zList").innerHTML=Z.sessions.map((s,i)=>({s,i})).reverse().slice(0,15).map(({s,i})=>`<div class="lrow"><span><b>${esc(s.c)}</b> <span class="small mut">${parse(s.d).toLocaleDateString(undefined,{month:"short",day:"numeric"})} · ${fm(s.a)}</span></span><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="xbtn" data-zp="${i}" style="${s.paid?"":"border-color:var(--coral);color:var(--coral)"}">${s.paid?"Paid":"Unpaid"}</button><button class="xbtn" data-zx="${i}" aria-label="Remove session">Remove</button></span></div>`).join("");
+  $("zClients").innerHTML=Z.clients.length?Z.clients.map((c,i)=>`<div class="lrow"><span><b>${esc(c.n)}</b> <span class="small mut">${esc(c.p||"")}${c.p?" · ":""}${Z.sessions.filter(s=>s.c===c.n).length} sessions</span></span><button class="xbtn" data-zcx="${i}" aria-label="Remove ${esc(c.n)}">Remove</button></div>`).join(""):`<p class="mut" style="margin:0">No clients yet.</p>`;
+  $("zCl").innerHTML=Z.clients.map(c=>`<option value="${esc(c.n)}"></option>`).join("");if(!$("zD").value)$("zD").value=ymd(today());renderLaunch()}
+$("zAdd").onclick=()=>{const d=$("zD").value||ymd(today()),c=$("zC").value.trim().slice(0,40),a=parseFloat($("zA").value),Z=state.biz;if(!c){$("zErr").textContent="Enter the client's name.";return}if(isNaN(a)||a<0){$("zErr").textContent="Enter the amount.";return}
+  Z.sessions.push({d,c,a:r2(a),paid:$("zPaid").checked});Z.sessions.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);if(!Z.clients.some(x=>x.n.toLowerCase()===c.toLowerCase()))Z.clients.push({n:c,p:""});$("zC").value="";$("zPaid").checked=true;save();renderBiz()};
+clrErr(["zC","zA"],"zErr");
+$("zList").addEventListener("click",e=>{const p=e.target.closest("[data-zp]"),x=e.target.closest("[data-zx]"),S=state.biz.sessions;if(p){const s=S[+p.dataset.zp];if(s)s.paid=!s.paid}else if(x)S.splice(+x.dataset.zx,1);else return;save();renderBiz()});
+$("zcAdd").onclick=()=>{const n=$("zcN").value.trim().slice(0,40),p=$("zcP").value.trim().slice(0,40),Z=state.biz;if(!n){$("zcErr").textContent="Enter the client's name.";return}
+  const ex=Z.clients.find(x=>x.n.toLowerCase()===n.toLowerCase());if(ex)ex.p=p||ex.p;else Z.clients.push({n,p});$("zcN").value="";$("zcP").value="";save();renderBiz()};
+clrErr(["zcN"],"zcErr");
+$("zClients").addEventListener("click",e=>{const b=e.target.closest("[data-zcx]");if(!b)return;state.biz.clients.splice(+b.dataset.zcx,1);save();renderBiz()});
+
+const LPH=[
+ {t:"Phase 1 · Foundation",end:1,items:[["handbook","Read your employer's handbook on side work and conflicts of interest"],["goals","Set weekly hours and a first-year income goal"],["name","Pick a business name and check the .com is free"],["oneline","Write your offer in one sentence"],["email","Set up a free business email"],["linkedin","Update your LinkedIn headline to the offer"]]},
+ {t:"Phase 2 · Build your proof",end:4,items:[["data","Create a sample support dataset (made-up tickets; Claude can generate it)"],["dash","Build the sample support dashboard in Power BI"],["auto","Build one automation demo, like a weekly KPI email"],["video","Record a 2-minute walkthrough video"],["page","Make a one-page site or portfolio page with the video and offer"]]},
+ {t:"Phase 3 · Warm-up client",end:6,items:[["pitchlocal","Offer a discounted build to one local business"],["deliver1","Deliver the project on time"],["testimonial","Get a written testimonial"],["pricing","Lock in pricing for the starter build and monthly support"],["contract","Make a simple agreement and invoice template"]]},
+ {t:"Phase 4 · Outreach",end:10,items:[["list","Build a list of 50 e-commerce brands with support teams"],["msg","Write your outreach message (Claude can help)"],["send10a","Send 10 personalized messages (week 1)"],["send10b","Send 10 more (week 2)"],["send10c","Send 10 more (week 3)"],["post","Post your work on LinkedIn once a week"]]},
+ {t:"Phase 5 · First paid client",end:13,items:[["script","Prepare a discovery call script"],["calls","Hold 3 discovery calls"],["close","Land your first paid client"],["register","Register a DBA or LLC and open a business bank account"],["retainer","Turn the project into a monthly retainer"],["referral","Ask for a referral"]]}];
+const lWeek=()=>Math.max(1,Math.floor(dd(parse(state.launch.start),today())/7)+1);
+function renderLaunch(){const L=state.launch,all=LPH.flatMap(p=>p.items),dn=all.filter(([id])=>L.done[id]).length,pct=Math.round(dn/all.length*100),wk=lWeek();
+  $("lPct").textContent=pct+"%";$("lBar").style.width=pct+"%";$("lWeek").textContent=`Week ${Math.min(wk,13)} of 13 · ${dn} of ${all.length} done`;
+  const cur=LPH.find(p=>p.items.some(([id])=>!L.done[id])),due=LPH.find(p=>wk<=p.end)||LPH[LPH.length-1],next=cur?cur.items.filter(([id])=>!L.done[id]).slice(0,3):[];
+  $("lNote").textContent=!cur?"Every step is done. You've launched. Now it's more clients and retainers. Let's set new targets.":LPH.indexOf(cur)<LPH.indexOf(due)?`Week ${wk}: you should be on ${due.t}, but ${cur.t} isn't finished. Block two focused hours this week for these:`:`On track. This week, focus on ${cur.t}:`;
+  $("lNext").innerHTML=next.map(([id,t])=>`<button class="chk" data-l="${id}" style="color:var(--ink)"><i></i><div><b>${t}</b></div></button>`).join("");
+  $("lPhases").innerHTML=LPH.map(p=>{const d=p.items.filter(([id])=>L.done[id]).length;return `<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>${p.t}</h3><span class="small mut">by week ${p.end} · ${d}/${p.items.length}</span></div>${p.items.map(([id,t])=>`<button class="ms${L.done[id]?" on":""}" data-l="${id}" aria-pressed="${!!L.done[id]}"><i></i><span>${t}</span></button>`).join("")}</div>`}).join("");
+  $("lCheckLbl").textContent="Week "+wk;if(document.activeElement!==$("lCheck"))$("lCheck").value=L.checkins[wk]||""}
+document.querySelector('[data-sub="launch"]').addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;const D=state.launch.done;D[b.dataset.l]=!D[b.dataset.l];save();renderLaunch()});
+$("lCheck").addEventListener("input",e=>{state.launch.checkins[lWeek()]=e.target.value.slice(0,1500);queue()});
+
 /* ---- routing ---- */
-function route(){const v=(location.hash||"#today").slice(1);const ok=["today","train","food","progress","guide","week"].includes(v)?v:"today";
+function route(){const v=(location.hash||"#today").slice(1);const ok=["today","train","food","progress","guide","week","money","biz"].includes(v)?v:"today";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+ok));
   document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===ok));
-  if(ok==="progress"){drawChart();renderLift();renderCheckin()}if(ok==="food")renderFood();window.scrollTo(0,0)}
+  if(ok==="progress"){drawChart();renderLift();renderCheckin()}if(ok==="food")renderFood();if(ok==="money")renderMoneyAll();if(ok==="biz")renderBiz();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
 /* ---- events ---- */
@@ -817,7 +1031,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const p=J
 
 new ResizeObserver(drawChart).observe($("chart"));
 try{const raw=localStorage.getItem("becoming-johnte");if(raw){const p=JSON.parse(raw);if(p&&p.logs)state=Object.assign(state,p)}}catch(e){}
-if(state.ver!==2){state={logs:{},weeks:{},miles:{},intro:false,custom:state.custom||[],recent:state.recent||[],ver:2};save()}
+if(state.ver!==2){state={logs:{},weeks:{},miles:{},intro:false,custom:state.custom||[],recent:state.recent||[],money:state.money,budget:state.budget,biz:state.biz,launch:state.launch,ver:2};save()}
 renderAll();route();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
