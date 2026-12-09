@@ -71,6 +71,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <li><b>Every meal:</b> log it on Food. Protein and calories check themselves off.</li>
     <li><b>Stuck?</b> Guide has your meal plan, form cues and what to focus on each month.</li></ol>
     <button class="btn pri" id="introOk">Got it</button></div>
+  <div class="card gtoday" id="gameToday"></div>
   <div class="card due" id="due" hidden></div>
   <div class="card due" id="ckToday" hidden></div>
   <div class="streaks"><div><span class="num" id="stCur">0</span><span class="small mut">day perfect streak</span></div><div><span class="num" id="stBest">0</span><span class="small mut">best streak</span></div><div><span class="num" id="stWk">0/5</span><span class="small mut">workouts this week</span></div></div>
@@ -254,6 +255,16 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 </style>
 <!-- GUIDE -->
 <section class="view" id="v-guide">
+  <div class="card game" id="gameCard"><h2>Your game</h2><p class="small mut" style="margin:-4px 0 10px">Inspired by Dan Koe's "How to fix your entire life in 1 day." Fill it in from the one-day reset below; it shows at the top of Today.</p>
+    <div class="gf"><label for="gAnti">What's at stake (anti-vision): "I refuse to let my life become…"</label><textarea id="gAnti" rows="2"></textarea></div>
+    <div class="gf"><label for="gVis">How you win (vision): one sentence</label><textarea id="gVis" rows="2"></textarea></div>
+    <div class="gf"><label for="gEnemy">The real enemy (a pattern in you, not a circumstance)</label><input id="gEnemy" type="text" maxlength="120"></div>
+    <div class="gf"><label for="gMission">Mission (1 year)</label><input id="gMission" type="text" maxlength="140"></div>
+    <div class="gf"><label for="gBoss">Boss fight (this month)</label><input id="gBoss" type="text" maxlength="140"></div>
+    <div class="gf"><label for="gRules">Rules (one per line)</label><textarea id="gRules" rows="3" placeholder="Never miss twice&#10;No excuses, only adjustments&#10;Nothing from the day job in the business"></textarea></div>
+    <p class="small mut" style="margin:6px 0 0">Your daily quests are your non-negotiables on Today.</p></div>
+  <div class="card guide" id="resetCard"><h2>One-day reset</h2><p class="small mut" style="margin:-4px 0 6px">Pick a day with some space (a Saturday works). Answer honestly; nobody sees this but you. Answers save as you type. <span id="rsCount"></span></p><div id="rsQ"></div></div>
+
   <div class="card"><h2>Your numbers</h2>
     <div class="stats"><div><div class="num kcalT">3,365</div><div class="small mut">kcal a day (current target)</div></div><div><div class="num">170 g+</div><div class="small mut">protein a day</div></div>
     <div><div class="num">8 h+</div><div class="small mut">sleep</div></div><div><div class="num">100 oz</div><div class="small mut">water</div></div></div>
@@ -305,7 +316,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 25 · Dec 8</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 26 · Dec 8</p></div>
 </section>
 
 <style>
@@ -318,6 +329,10 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 .hook{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:6px;font-size:15px;min-height:44px}
 select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
 #ciSeg button{flex:1 0 auto}
+.gf{margin-top:10px}.gf label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.gtoday{border:2px solid var(--ink);display:grid;gap:8px}.gtoday .gk{display:block;font-size:12px;font-weight:700;color:var(--coral);text-transform:none}
+.gtoday b{font-size:17px}
+#resetCard details{border-top:1px solid var(--line);padding:10px 0}#resetCard details:first-of-type{border-top:0}
 .lrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .lrow:last-child{border-bottom:0}
 .xbtn{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px;flex:none}
@@ -646,7 +661,7 @@ function renderWeek(){
   $("miles").innerHTML=MILES.map(([id,t,d])=>`<button class="ms${state.miles[id]?" on":""}" data-m="${id}"><i></i><span><small>${d}</small>${t}</span></button>`).join("");
 }
 
-function renderAll(){renderCheckin();renderFood();renderToday();renderExtras();renderLift();renderTrain();renderProgress();renderGuide();renderWeek();renderMoneyAll();renderBiz()}
+function renderAll(){renderGame();renderCheckin();renderFood();renderToday();renderExtras();renderLift();renderTrain();renderProgress();renderGuide();renderWeek();renderMoneyAll();renderBiz()}
 
 /* ---- FOOD ---- */
 const FOODS=[["egg","Eggs","1 large",72,6.3,0.4,4.8],["eggw","Egg whites","½ cup",63,13,1,0],["oats","Oats (dry)","½ cup",150,5,27,3],["wmilk","Whole milk","1 cup",150,8,12,8],["milk2","2% milk","1 cup",122,8,12,5],["banana","Banana","1 medium",105,1.3,27,0.4],["whey","Whey protein","1 scoop",120,24,3,1.5],["bumcpb","Bum Itholate protein, Chocolate Peanut Butter (with water)","1 scoop (40 g)",150,28,5,2],["bummilk","Bum Chocolate PB shake with 8 oz whole milk","1 scoop + 1 cup milk",300,36,17,10],["pb","Peanut butter","2 tbsp",190,7,7,16],["chick","Chicken breast (cooked)","4 oz",187,35,0,4],["rice","White rice (cooked)","1 cup",205,4.3,45,0.4],["brice","Brown rice (cooked)","1 cup",218,5,46,1.6],["beef90","Ground beef 90/10 (cooked)","4 oz",245,28,0,14],["turkey","Ground turkey 93/7 (cooked)","4 oz",200,28,0,10],["steak","Sirloin steak (cooked)","4 oz",230,34,0,9],["salmon","Salmon (cooked)","4 oz",236,25,0,14],["shrimp","Shrimp (cooked)","4 oz",112,27,0,1],["tuna","Tuna in water","1 can/pouch",120,26,0,1],["tunapouch","Flavored tuna pouch (StarKist Tuna Creations)","1 pouch (2.6 oz)",90,16,2,1],["tunapouchhg","Tuna pouch, Herb & Garlic or Hickory","1 pouch (2.6 oz)",110,17,1,4],["potato","Potato (baked)","1 medium",161,4.3,37,0.2],["sweet","Sweet potato","1 medium",103,2.3,24,0.2],["pasta","Pasta (cooked)","1 cup",220,8,43,1.3],["bread","Whole wheat bread","1 slice",80,4,14,1],["bagel","Bagel","1 bagel",280,11,55,1.5],["tort","Flour tortilla","1 (8 in)",140,4,24,3.5],["greek","Greek yogurt (nonfat)","1 cup",130,23,8,0.7],["cott","Cottage cheese (2%)","1 cup",183,24,10,5],["gran","Granola","½ cup",300,7,40,12],["cheese","Cheddar cheese","1 oz",115,7,0.4,9.5],["olive","Olive oil","1 tbsp",119,0,0,13.5],["butter","Butter","1 tbsp",102,0,0,11.5],["avo","Avocado","½ fruit",120,1.5,6,11],["almond","Almonds","1 oz (23)",164,6,6,14],["apple","Apple","1 medium",95,0.5,25,0.3],["oj","Orange juice","1 cup",110,2,26,0],["veg","Vegetables","1 cup",50,2,10,0],["broc","Broccoli","1 cup",30,2.5,6,0.3],["beans","Black beans","½ cup",114,7.6,20,0.5],["bacon","Bacon","2 slices",90,6,0,7],["bar","Protein bar","1 bar",200,20,22,7],["honey","Honey","1 tbsp",64,0,17,0],["chip","Chipotle chicken bowl","rice, beans, salsa, cheese",750,50,80,22],["oatbulk","Bulking oatmeal (1 cup oats, 2 cups whole milk, banana, 1 tbsp PB)","1 bowl",800,31,108,30],["oatmilkbig","Oatmeal with whole milk (1 cup oats + 2 cups milk)","1 bowl",600,26,78,22],["oatmilk","Oatmeal with whole milk (½ cup oats + 1 cup milk)","1 bowl",300,13,39,11],["oatwater","Oatmeal with water","½ cup dry oats",150,5,27,3],["scram","Scrambled eggs with butter","3 eggs",250,19,1,18],["pancake","Pancakes","3 medium",270,7,38,10],["syrup","Pancake syrup","2 tbsp",105,0,27,0],["waffle","Frozen waffles","2 waffles",180,4,28,6],["cereal","Cereal (Cheerios type)","1 cup",140,3,29,2],["emuff","English muffin","1 muffin",130,5,26,1],["grits","Grits (cooked)","1 cup",145,3.5,31,0.5],["tsaus","Turkey sausage","2 links",110,10,1,7],["psaus","Pork sausage patties","2 patties",200,9,1,18],["btaco","Breakfast taco (egg + cheese)","1 taco",300,14,24,16],["thigh","Chicken thigh (cooked)","4 oz",240,30,0,13],["rotis","Rotisserie chicken","4 oz",220,28,0,12],["beef80","Ground beef 80/20 (cooked)","4 oz",290,25,0,20],["deli","Turkey deli meat","2 oz",60,10,2,1],["ham","Ham","2 oz",70,10,1,3],["tilapia","Tilapia (cooked)","4 oz",145,30,0,3],["pork","Pork chop (cooked)","4 oz",230,30,0,11],["tenders","Fried chicken tenders","3 pieces",400,25,25,22],["hotdog","Hot dog (beef, no bun)","1",150,5,2,13],["spag","Spaghetti with meat sauce","1½ cups",480,22,73,10],["mac","Mac and cheese (boxed)","1 cup",350,10,47,13],["ramen","Instant ramen (Maruchan / Top Ramen, with seasoning)","1 whole pack",380,8,52,14],["cupnoodle","Cup Noodles","1 cup",290,6,38,12],["quinoa","Quinoa (cooked)","1 cup",222,8,39,3.5],["wbread","White bread","1 slice",75,2,14,1],["bun","Hamburger bun","1 bun",120,4,22,2],["ctort","Corn tortilla","1",55,1.5,11,0.7],["fries","French fries","medium",365,4,48,17],["chips","Potato chips","1 oz",160,2,15,10],["tchips","Tortilla chips","1 oz",140,2,18,7],["string","String cheese","1 stick",80,7,1,6],["skim","Skim milk","1 cup",83,8,12,0],["choc","Chocolate milk","1 cup",210,8,26,8],["icecr","Ice cream","½ cup",140,2.5,16,7],["orange","Orange","1 medium",62,1.2,15,0.2],["grapes","Grapes","1 cup",104,1,27,0],["straw","Strawberries","1 cup",50,1,12,0.5],["blue","Blueberries","1 cup",85,1,21,0.5],["trail","Trail mix","¼ cup",175,5,17,11],["jerky","Beef jerky","1 oz",80,13,3,1],["gbar","Granola bars","2 bars",190,4,29,7],["poptart","Pop-Tart","1 pastry",190,2,34,5],["popcorn","Popcorn","3 cups",100,3,19,1],["peanuts","Peanuts","1 oz",166,7,6,14],["hummus","Hummus","2 tbsp",70,2,4,5],["jelly","Jelly","1 tbsp",50,0,13,0],["mayo","Mayo","1 tbsp",94,0,0,10],["ranch","Ranch","2 tbsp",130,0.5,2,13],["bbq","BBQ sauce","2 tbsp",60,0,15,0],["ketch","Ketchup","1 tbsp",20,0,5,0],["sour","Sour cream","2 tbsp",60,1,1,6],["gator","Gatorade","20 oz",140,0,36,0],["soda","Soda","12 oz can",150,0,39,0],["cfa","Chick-fil-A chicken sandwich","1",420,29,41,17],["jitbsc","Jack in the Box sausage croissant","1 sandwich",560,19,32,39],["jitbhb","Jack in the Box hash brown","1",150,2,17,9],["fcbreast","Fried chicken breast","1 piece",390,39,11,21],["fcthigh","Fried chicken thigh","1 piece",280,19,8,19],["fcleg","Fried chicken drumstick","1 piece",130,12,4,8],["fcwing","Fried chicken wing","1 piece",130,10,3,8],["cfan","Chick-fil-A nuggets","12 count",380,40,16,17],["cfaf","Chick-fil-A waffle fries","medium",420,5,45,24],["bigmac","McDonald's Big Mac","1",590,25,46,34],["mcdbl","McDonald's McDouble","1",400,22,33,20],["mcfry","McDonald's fries","medium",320,5,43,15],["whata","Whataburger (original)","1",590,29,62,25],["burrito","Chipotle chicken burrito","1",1050,60,120,35],["subway","Subway 6-inch turkey","1",280,18,46,4],["taco","Taco Bell crunchy taco","1",170,8,13,10],["pizza","Pepperoni pizza","1 large slice",300,13,34,12],["orangech","Panda Express orange chicken","1 entrée",490,25,51,23],["friedrice","Panda Express fried rice","1 side",520,11,85,16],["shake","Yogurt PB smoothie (yogurt, 1½ cups milk, 2 tbsp PB, banana)","1 smoothie",650,43,60,29],["pbj","PB sandwich (2 slices bread, 2 tbsp PB)","1 sandwich",350,15,35,17]].map(a=>({key:a[0],n:a[1],s:a[2],k:a[3],p:a[4],c:a[5],f:a[6]}));
@@ -1060,6 +1075,37 @@ $("ciSeg").addEventListener("click",e=>{const b=e.target.closest("[data-ci]");if
 $("ciList").addEventListener("click",e=>{const u=e.target.closest("[data-cuse]"),x=e.target.closest("[data-cix]");if(u){$("cpT").value=u.dataset.cuse;if(u.dataset.cf)$("cpF").value=u.dataset.cf;$("cpT").scrollIntoView({block:"center"})}if(x){fixContent().ideas.splice(+x.dataset.cix,1);renderContent();queue()}});
 $("ciAdd").onclick=()=>{const n=$("ciN").value.trim().slice(0,80);if(!n)return;fixContent().ideas.unshift(n);$("ciN").value="";ciCat="Mine";renderContent();queue()};
 $("cHooks").addEventListener("click",async e=>{const b=e.target.closest("[data-hook]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hook);const o=b.textContent;b.textContent="Copied ✓";setTimeout(()=>b.textContent=o,1200)}catch(err){}});
+/* ---- THE GAME + ONE-DAY RESET ---- */
+const RESETQ=[["Morning: look at what you've been tolerating",[
+ "What low-level dissatisfaction have you gotten used to living with?",
+ "What do you keep complaining about but keep putting up with?",
+ "If nothing changes for 5 years, describe an average Tuesday: where you wake up, how your body feels, your work, your money, who's around you.",
+ "Now go 10 years out. What did you miss out on? Who stopped expecting more from you?",
+ "What are you most afraid of becoming? Who is already living that life?"]],
+ ["Morning: what you actually want",[
+ "If you could snap your fingers and be living a different life in 3 years, what does a Tuesday look like?",
+ "What would you have to believe about yourself for that life to feel normal?",
+ "What would that version of you do this week that you aren't doing now?"]],
+ ["During the day: break autopilot (set 3–4 phone alarms)",[
+ "What am I avoiding right now?",
+ "Would the person I'm becoming be doing what I'm doing right now?",
+ "Where did I pick comfort over growth today?",
+ "What am I pretending not to know?"]],
+ ["Evening: put it together",[
+ "What felt most true today about why you've been stuck?",
+ "What's the real enemy: the pattern in you that keeps this going?",
+ "What are the first 3 things you'll do tomorrow, and when? Put them on your calendar."]]];
+function fixGame(){const G=state.game=state.game&&typeof state.game==="object"?state.game:{};if(!G.ans||typeof G.ans!=="object")G.ans={};return G}
+function renderGame(){const G=fixGame();[["gAnti","anti"],["gVis","vis"],["gEnemy","enemy"],["gMission","mission"],["gBoss","boss"],["gRules","rules"]].forEach(([id,k])=>{if(document.activeElement!==$(id))$(id).value=G[k]||""});
+  let qi=0;$("rsQ").innerHTML=RESETQ.map(([h,qs])=>`<details${qi===0?" open":""}><summary>${esc(h)}</summary>${qs.map(q=>{const id=qi++;return `<div class="gf"><label for="rq${id}">${esc(q)}</label><textarea id="rq${id}" data-rq="${id}" rows="3"></textarea></div>`}).join("")}</details>`).join("");
+  document.querySelectorAll("[data-rq]").forEach(t=>t.value=G.ans[t.dataset.rq]||"");
+  const n=Object.values(G.ans).filter(v=>v&&v.trim()).length;$("rsCount").textContent=n?`${n} of ${qi} answered.`:"";
+  renderGameBox()}
+function renderGameBox(){const G=fixGame(),box=$("gameToday");if(!box)return;const has=G.anti||G.vis||G.boss;
+  box.innerHTML=has?`${G.vis?`<div><span class="gk">How I win</span><b>${esc(G.vis)}</b></div>`:""}${G.anti?`<div><span class="gk">What's at stake</span>${esc(G.anti)}</div>`:""}${G.boss?`<div><span class="gk">Boss fight this month</span>${esc(G.boss)}</div>`:""}${G.rules?`<div><span class="gk">Rules</span>${G.rules.split("\n").filter(x=>x.trim()).map(esc).join(" · ")}</div>`:""}`
+    :`<div><span class="gk">Your game</span>Set your vision, what's at stake and this month's boss fight in <a href="#guide">Guide → Your game</a>.</div>`}
+[["gAnti","anti"],["gVis","vis"],["gEnemy","enemy"],["gMission","mission"],["gBoss","boss"],["gRules","rules"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{fixGame()[k]=e.target.value.slice(0,600);queue();renderGameBox()}));
+$("rsQ").addEventListener("input",e=>{const t=e.target.closest("[data-rq]");if(!t)return;fixGame().ans[t.dataset.rq]=t.value.slice(0,3000);queue();const n=Object.values(state.game.ans).filter(v=>v&&v.trim()).length;$("rsCount").textContent=`${n} answered.`});
 /* ---- routing ---- */
 function route(){const v=(location.hash||"#today").slice(1);const ok=["today","train","food","progress","guide","week","money","biz"].includes(v)?v:"today";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+ok));
