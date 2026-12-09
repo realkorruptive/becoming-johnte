@@ -316,7 +316,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 27 · Dec 8</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 28 · Dec 8</p></div>
 </section>
 
 <style>
@@ -401,13 +401,13 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
     <div class="card"><h2>Your rates</h2><ul class="small" style="margin:0;padding-left:18px"><li>Drop-in: $70 a session</li><li>6-month: $250 / $460 / $630 / $760 a month (1–4x a week)</li><li>3-month: $260 / $480 / $660 / $800 a month (1–4x a week)</li></ul></div>
   </div>
     <div class="sub" data-sub="build">
-    <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Build Elevated Physique</h2><span class="num" style="font-size:26px" id="bPct">0%</span></div>
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Build the business</h2><span class="num" style="font-size:26px" id="bPct">0%</span></div>
       <div class="prog"><i id="bBar"></i></div>
-      <p class="small mut" style="margin:8px 0 0">Your coaching business, set up step by step. Tap a task to see why it matters and how to do it. Star up to 3 for this week.</p></div>
+      <p class="small mut" style="margin:8px 0 0">Becoming John'te as a content and digital products business, with training as a side income. Tap a task to see why and how. Star up to 3 for this week.</p></div>
     <div class="card focus"><h3>This week's 3</h3><div id="bWeek"></div></div>
     <div class="card"><h3>Think it through</h3><p class="small mut" style="margin:0 0 6px">Answer these before you spend money or time. Revisit them monthly.</p><div id="bThink"></div></div>
     <div class="card"><h3>Income math</h3>
-      <div class="fl"><div><label for="bGoal">Monthly goal ($)</label><input id="bGoal" type="number" inputmode="numeric" placeholder="2000"></div><div><label for="bOnline">Online price / mo</label><input id="bOnline" type="number" inputmode="numeric" placeholder="200"></div><div><label for="bInp">In-person avg / mo</label><input id="bInp" type="number" inputmode="numeric" placeholder="460"></div></div>
+      <div class="fl"><div><label for="bGoal">Monthly goal ($)</label><input id="bGoal" type="number" inputmode="numeric" placeholder="3000"></div><div><label for="bOnline">Product price ($)</label><input id="bOnline" type="number" inputmode="numeric" placeholder="39"></div><div><label for="bInp">Side training ($/mo)</label><input id="bInp" type="number" inputmode="numeric" placeholder="920"></div></div>
       <div id="bMath" style="margin-top:10px"></div></div>
     <div id="bPhases"></div>
   </div>
@@ -1125,40 +1125,41 @@ $("rsQ").addEventListener("input",e=>{const t=e.target.closest("[data-rq]");if(!
 /* ---- BUILD THE COACHING BUSINESS ---- */
 const BPH=[
  {t:"1 · Foundation",w:"Weeks 1–2",items:[
-  ["policy","Confirm your day job's side-work policy","Read the handbook section on outside work. Personal training is usually fine, but know the rules before you take money."],
-  ["cert","Finish your certification + CPR/AED","Credibility, and insurers usually require it. Block study time on your calendar like a client session."],
-  ["insure","Get trainer liability insurance","Covers you if a client gets hurt. Usually about $150–250 a year through fitness insurers or your certifying body. Most gyms require it."],
-  ["waiver","Client waiver + health questionnaire (PAR-Q)","Every client signs before session one. A free PAR-Q template plus a simple waiver covers the basics."],
-  ["entity","Decide sole proprietor vs LLC, get a free EIN","Start as a sole proprietor if you want simple. An EIN from IRS.gov is free and keeps your SSN off client paperwork. LLC adds liability protection later."],
-  ["bank","Open a separate business bank account","Keeps business money clean for taxes. Many banks offer free business checking."],
-  ["pay","Set up payments + a cancellation policy","Square, Stripe or a business Venmo/Zelle. Write the rule: cancel with less than 24 hours' notice and the session counts."],
-  ["tax","Set aside 25–30% of every payment","Move it to savings the day you get paid. Track income in Biz → Training and spending in Money."]]},
- {t:"2 · Your offer",w:"Weeks 2–3",items:[
-  ["niche","Write who you help in one sentence","Example: \"I help busy professionals and hardgainers build muscle naturally around a 9–5.\""],
-  ["ladder","Set your offer ladder and prices","Free content → lead magnet → 8-week program (~$29–49) → online coaching (~$150–250/mo) → in person (your current rates)."],
-  ["intake","Build an intake form","Free Google Form: goals, training history, injuries, schedule, equipment, food habits. Use it before every consult."],
-  ["program","Make your program templates","Your 5-day split, a 3-day version, and a garage/dumbbell version. Reuse and adjust per client."],
-  ["checkin","Design your weekly client check-in","A short form: weight average, photos, wins, struggles. Reply within 24 hours. Same system as your app."],
-  ["measure","Decide how you'll prove results","Weight trend, photos, measurements, lifts. Track every client the same way from day one."]]},
- {t:"3 · Brand and funnel",w:"Weeks 3–5",items:[
-  ["ig","Fix your Instagram profile","Name field with keywords, a specific bio, category set to Personal trainer, a close-up photo, highlights."],
-  ["link","Point your link to an \"Apply for coaching\" form","Your elevatedphysiquefitness.com link should go straight to the intake form or a booking page."],
-  ["magnet","Make a free lead magnet","A \"Hardgainer Starter Plan\" PDF: your split, a sample day of eating, how to track. Give it in exchange for an email or DM."],
-  ["post4","Post 4x a week for 4 weeks","Use Biz → Content. Consistency beats perfect."],
-  ["dm","Write your DM reply for \"How much?\"","Thank them, ask their goal, invite them to a free 20-minute consult. Don't send prices cold."]]},
- {t:"4 · Systems",w:"Weeks 4–6",items:[
-  ["book","Set up online booking","Calendly's free plan works for consults and sessions."],
-  ["consult","Write your consult script","Their goal → what's stopped them → what they've tried → how you'd help → offer → answer questions. Listen more than you talk."],
-  ["agree","Make a simple coaching agreement","Price, what's included, length, cancellation and refund policy. One page."],
-  ["track","Track every client in the app","Biz → Training for sessions and payments."],
-  ["list","Start an email list","Free tier of Kit or Mailchimp. Your lead magnet feeds it."]]},
- {t:"5 · First clients",w:"Weeks 6–10",items:[
-  ["warm","Tell 20 people you're taking clients","A personal text, not a mass post. Friends, coworkers, gym regulars."],
-  ["beta","Take 3 beta online clients at a discount","In exchange for honest feedback and a testimonial."],
-  ["proof","Collect testimonials and before/afters","Always with written permission."],
-  ["ref","Add a referral perk","For example, a free week or session for each client they refer."],
-  ["review","Review price and capacity monthly","Full schedule or a waitlist means it's time to raise prices."]]}];
-const BTHINK=["Who exactly do I help, and what result do they get in 90 days?","Why me? What in my story or results proves I can help them?","How many hours a week can I really give this next to my job and school?","In person, online or both? Why?","What will I NOT offer? (my boundaries)","What could make this fail, and how do I prevent it?"];
+  ["policy","Confirm your day job's side-work policy","Read the handbook section on outside work and conflicts of interest before you sell anything."],
+  ["entity","Start as a sole proprietor and get a free EIN","Simple to start. An EIN from IRS.gov is free and keeps your SSN off paperwork. Form an LLC later once money is coming in."],
+  ["bank","Open a separate business bank account","All brand income and expenses go through it. Makes taxes easy."],
+  ["store","Pick where you'll sell","Stan Store, Gumroad or Payhip deliver digital products automatically. Start with one; most are free or cheap to begin."],
+  ["tax","Set aside 25–30% of every sale","Move it to savings the day you get paid. Track it in Money."],
+  ["insure","Keep trainer insurance for your side clients","Only needed while you train people in person. Usually $150–250 a year."]]},
+ {t:"2 · Build the audience",w:"Weeks 1–8",items:[
+  ["niche","Write who you help in one sentence","Example: \"I help busy professionals and hardgainers build muscle naturally around a 9–5, using data.\""],
+  ["pillars","Pick 3–4 content pillars","For you: the journey (Becoming John'te), data and tracking, training on a schedule, food and bulking on a budget."],
+  ["post8","Post 4x a week for 8 weeks","Use Biz → Content. The first 8 weeks are about finding what resonates, not going viral."],
+  ["long","Write one longer piece a week","A newsletter or long caption that goes deep on one idea, then cut it into short posts. This is the Dan Koe model."],
+  ["email","Start an email list now","Kit (formerly ConvertKit) is free for small lists. Your email list is the audience you own; social platforms can change overnight."],
+  ["magnet","Make a free lead magnet","A \"Hardgainer Starter Plan\" PDF: your split, a sample day of eating, how to track. Trade it for an email."],
+  ["review","Review your numbers monthly","Which posts got saves, shares and follows? Do more of those."]]},
+ {t:"3 · Your first product",w:"Weeks 6–12",items:[
+  ["ask","Ask your audience what they struggle with","Polls, question stickers and DMs. Their exact words become your product and sales page."],
+  ["pick","Pick one first product","Likely an 8-week \"Hardgainer to Strong\" program: workouts, meal plan, how to track progress. About $29–49."],
+  ["presell","Pre-sell to 10 people before finishing it","If 10 people pay or commit, build it. If not, adjust the offer. This saves you weeks of building the wrong thing."],
+  ["mvp","Build version 1 in 2 weeks","A clean PDF or Notion template is enough. Done beats perfect; improve it with feedback."],
+  ["salespage","Write the sales page","Who it's for, the result, what's inside, your story, testimonials, price, guarantee."],
+  ["launch","Launch: email + 5 posts over a week","Tell the story of why you made it. Show what's inside. Share early results."],
+  ["proof","Collect results and testimonials","Ask every buyer for feedback after 4 weeks, with permission to share."]]},
+ {t:"4 · The product ladder",w:"Months 4–6",items:[
+  ["low","Add a low-price product","A meal plan and grocery guide, about $15–19. An easy first purchase."],
+  ["mid","Add a group program or cohort","8 weeks with weekly check-ins for 10–20 people, about $99–199. More income per hour than 1-on-1."],
+  ["coach","Offer limited 1-on-1 online coaching","3–5 spots at a premium. Scarcity keeps it a side income, not your main job."],
+  ["aff","Add affiliate links you actually use","Gear, apps or supplements you genuinely use. Small, steady income."],
+  ["spons","Pitch brand deals once engagement is real","Usually after about 5–10k engaged followers. Use your monthly numbers as your media kit."]]},
+ {t:"5 · Systems and scale",w:"Months 6+",items:[
+  ["auto","Automate delivery and a welcome email series","New subscribers get 3–5 emails: your story, best tips, your product."],
+  ["batch","Set one batching day a week","Film and write everything for the week in one block."],
+  ["rev","Track revenue by source monthly","Products, coaching, affiliates, sponsors. Double down on what grows."],
+  ["help","Hire an editor when it pays for itself","When editing is the bottleneck and revenue covers it."],
+  ["cap","Cap your side training clients","Pick a max (like 3–5) so training stays a side income and doesn't eat your build time."]]}];
+const BTHINK=["What problem do I solve that people will pay to fix?","What's my unfair advantage? (analyst + former hardgainer + I built my own app)","Who is my first product for, and what result does it give them?","Which platform will I focus on first, and why?","How many hours a week can I give this next to my job and school?","What does success look like in 12 months? (followers, email list, monthly revenue)"];
 function fixBuild(){const B=state.build=state.build&&typeof state.build==="object"?state.build:{};["done","star","ans"].forEach(k=>{if(!B[k]||typeof B[k]!=="object")B[k]={}});return B}
 function renderBuild(){const B=fixBuild(),all=BPH.flatMap(p=>p.items),dn=all.filter(([id])=>B.done[id]).length,pct=Math.round(dn/all.length*100);
   $("bPct").textContent=pct+"%";$("bBar").style.width=pct+"%";
@@ -1169,8 +1170,10 @@ function renderBuild(){const B=fixBuild(),all=BPH.flatMap(p=>p.items),dn=all.fil
   ["bGoal","bOnline","bInp"].forEach(id=>{if(document.activeElement!==$(id))$(id).value=B[id]||""});renderBMath();
   $("bPhases").innerHTML=BPH.map(p=>{const d=p.items.filter(([id])=>B.done[id]).length;return `<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>${esc(p.t)}</h3><span class="small mut">${p.w} · ${d}/${p.items.length}</span></div>`+
     p.items.map(([id,t,how])=>`<div class="btask${B.done[id]?" done":""}"><button class="bchk" data-bd="${id}" aria-pressed="${!!B.done[id]}" aria-label="Mark done"><i></i></button><details><summary>${esc(t)}</summary><p class="small" style="margin:6px 0 0">${esc(how)}</p></details><button class="bstar${B.star[id]?" on":""}" data-bs="${id}" aria-label="Star for this week">★</button></div>`).join("")+`</div>`}).join("")}
-function renderBMath(){const B=fixBuild(),g=+B.bGoal||0,o=+B.bOnline||200,ip=+B.bInp||460;
-  $("bMath").innerHTML=g>0?`<p style="margin:0">To make <b>$${g.toLocaleString()}/month</b>: about <b>${Math.ceil(g/o)} online clients</b>, or <b>${Math.ceil(g/ip)} in-person clients</b>, or a mix like <b>${Math.max(1,Math.floor(g/2/ip))} in person + ${Math.ceil((g-Math.max(1,Math.floor(g/2/ip))*ip)/o)} online</b>.</p><p class="small mut" style="margin:6px 0 0">After setting aside 30% for taxes you'd keep about $${Math.round(g*0.7).toLocaleString()}.</p>`:'<p class="small mut" style="margin:0">Enter a monthly goal to see how many clients it takes.</p>'}
+function renderBMath(){const B=fixBuild(),g=+B.bGoal||0,pr=+B.bOnline||39,tr=+B.bInp||0;
+  if(!(g>0)){$("bMath").innerHTML='<p class="small mut" style="margin:0">Enter a monthly goal to see how many sales and how big an audience it takes.</p>';return}
+  const need=Math.max(0,g-tr),sales=Math.ceil(need/pr),list=Math.ceil(sales/0.02/100)*100;
+  $("bMath").innerHTML=`<p style="margin:0">${tr?`Side training covers <b>$${tr.toLocaleString()}</b>, so products need <b>$${need.toLocaleString()}</b>: `:""}about <b>${sales} sales a month</b> at $${pr}.</p><p class="small" style="margin:6px 0 0">If about 2% of your email list buys each month, that takes an email list of roughly <b>${list.toLocaleString()} people</b>. That's why the email list starts in Phase 2.</p><p class="small mut" style="margin:6px 0 0">Raising the price or adding a $99–199 group program cuts the sales you need. After 30% for taxes you'd keep about $${Math.round(g*0.7).toLocaleString()}.</p>`}
 $("bPhases").addEventListener("click",e=>{const d=e.target.closest("[data-bd]"),s=e.target.closest("[data-bs]"),B=fixBuild();
   if(d){B.done[d.dataset.bd]=!B.done[d.dataset.bd];if(B.done[d.dataset.bd])delete B.star[d.dataset.bd];renderBuild();queue()}
   if(s){const id=s.dataset.bs;if(!B.star[id]&&Object.keys(B.star).filter(k=>B.star[k]&&!B.done[k]).length>=3){s.textContent="Max 3";setTimeout(()=>s.textContent="★",1000);return}B.star[id]=!B.star[id];renderBuild();queue()}});
