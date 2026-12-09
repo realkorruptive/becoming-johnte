@@ -305,7 +305,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 24 · Dec 8</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 25 · Dec 8</p></div>
 </section>
 
 <style>
@@ -813,8 +813,11 @@ function decodeImp(t){t=String(t).replace(/[​-‍﻿ ]/g," ").replace(/[“�
   // simple format:  LOG lunch: pork 1.5, olive 0.5, beans 2
   const sm=t.match(/LOG\s+(breakfast|lunch|dinner|snack|snacks)?\s*:?\s*(.+)/i);
   if(sm){const mm={breakfast:"b",lunch:"l",dinner:"d",snack:"s",snacks:"s"}[(sm[1]||"").toLowerCase()];const i=[];
-    sm[2].split(/[,;\n]+/).forEach(x=>{const m=x.trim().match(/^([a-z0-9]+)\s*[x×*]?\s*([0-9]*\.?[0-9]+)?$/i);if(m)i.push([m[1].toLowerCase(),m[2]?parseFloat(m[2]):1])});
-    return i.length?{m:mm,i}:null}
+    const c=[];sm[2].split(/[,;\n]+/).forEach(x=>{x=x.trim();
+      const cm=x.match(/^(.+?)\s+(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(?:\s*[x×*]\s*(\d*\.?\d+))?$/i);
+      if(cm){c.push([cm[1],"1 serving",+cm[2],+cm[3],+cm[4],+cm[5],cm[6]?parseFloat(cm[6]):1]);return}
+      const m=x.match(/^([a-z0-9]+)\s*[x×*]?\s*([0-9]*\.?[0-9]+)?$/i);if(m)i.push([m[1].toLowerCase(),m[2]?parseFloat(m[2]):1])});
+    return i.length||c.length?{m:mm,i,c}:null}
   const m=t.match(/JT1\s*:\s*([A-Za-z0-9_\-+\/=\s]+)/);if(!m)return null;
   try{let b=m[1].replace(/[^A-Za-z0-9_\-+\/]/g,"").replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const j=JSON.parse(decodeURIComponent(escape(atob(b))));return j&&Array.isArray(j.i)?j:null}catch(e){return null}}
 let impMissing=[];function impItems(d){const all=allFoods(),out=[];impMissing=[];(d.i||[]).forEach(([k,q])=>{const f=all.find(x=>x.key===k);if(!f)impMissing.push(k);if(f&&q>0)out.push({key:f.key,n:f.n,s:f.s,q:+q,k:f.k,p:f.p,c:f.c,f:f.f})});
