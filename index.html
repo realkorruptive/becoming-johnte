@@ -4,11 +4,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="John'te">
-<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5ede3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#140d09" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <title>Becoming John'te</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap">
 <style>
 /* VOICE: a coach in your pocket, direct, specific, encouraging.
    IDEA: the gym whiteboard plus a training log: what to do today, how to do it, and whether it's working.
@@ -18,7 +18,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f6f6f3,#0e1013);--card:light-dark(#fff,#171a1f);--ink:light-dark(#121417,#eef0f2);--mut:light-dark(#5b6270,#9aa2ad);--line:light-dark(#e2e3e0,#262a31);--blue:light-dark(#2448e8,#6f8cff);--blue-s:light-dark(#e6ebff,#1a2350);--coral:light-dark(#e8461f,#ff7650);--coral-s:light-dark(#ffe5dc,#3a1a10);--ok:light-dark(#0f7a52,#3ccf91);--ok-s:light-dark(#dff3ea,#12291f)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-weight:900;line-height:1.05}
+h1,h2,h3,.num{font-family:"Montserrat","Arial Narrow",sans-serif;font-weight:900;line-height:1.05}
 h2{font-size:28px;margin:0 0 8px}h3{font-size:21px;margin:0 0 4px}
 .wrap{max-width:680px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
@@ -130,7 +130,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 <style>
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .macro{margin-top:12px}.macro .lab{display:flex;justify-content:space-between;font-size:14px}
-.macro .lab b{font-family:"Big Shoulders Display",sans-serif;font-size:24px;font-weight:900}
+.macro .lab b{font-family:"Montserrat",sans-serif;font-size:24px;font-weight:900}
 .mbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}.mbar i{display:block;height:100%;background:var(--blue);transition:width .3s}
 .mbar.p i{background:var(--coral)}.mbar.done i{background:var(--ok)}
 .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;font-size:14px}
@@ -249,7 +249,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 .meal:last-child{border:0}.meal b{font-weight:600}.meal .k{text-align:right;color:var(--mut);font-size:14px;white-space:nowrap}
 .meal .d{grid-column:1/-1;font-size:14px;color:var(--mut)}
 .phase{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.phase:last-child{border:0}.phase b{color:var(--coral);font-family:"Big Shoulders Display",sans-serif;font-size:22px;line-height:1}
+.phase:last-child{border:0}.phase b{color:var(--coral);font-family:"Montserrat",sans-serif;font-size:22px;line-height:1}
 .phase.now b{color:var(--blue)}
 .guide details{border-top:1px solid var(--line);padding:12px 0}.guide details:first-of-type{border-top:0}
 .guide ul{margin:8px 0 0;padding-left:20px}.guide li{margin:4px 0}
@@ -352,7 +352,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 32 · Dec 9</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 34 · Dec 9</p></div>
 </section>
 
 <style>
@@ -361,7 +361,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 .seg button.on{background:var(--blue);color:#fff}
 .sub{display:none}.sub.on{display:block}
 .lad{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:start}
-.lad b{font-family:"Big Shoulders Display",sans-serif;font-size:24px;color:var(--mut);line-height:1}.lad.done b{color:var(--ok)}.lad.now b{color:var(--blue)}.lad.now strong{color:var(--blue)}
+.lad b{font-family:"Montserrat",sans-serif;font-size:24px;color:var(--mut);line-height:1}.lad.done b{color:var(--ok)}.lad.now b{color:var(--blue)}.lad.now strong{color:var(--blue)}
 .hook{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:6px;font-size:15px;min-height:44px}
 select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
 #ciSeg button{flex:1 0 auto}
@@ -502,6 +502,55 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
   <a href="#biz" data-v="biz"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg>Biz</a>
 </nav>
 
+<style id="theme">
+/* Elevated Physique brand: cream #F5EDE3, dark brown #3D2314, gold #AB875F, near-black #1A1A1A; Playfair Display + Montserrat */
+:root{--bg:light-dark(#f5ede3,#140d09);--card:light-dark(#fffdf9,#1f1510);--ink:light-dark(#1a1a1a,#f5ede3);--mut:light-dark(#6e6259,#b3a393);--line:light-dark(#e6d9c8,#34261d);
+ --blue:light-dark(#3d2314,#d4b896);--blue-s:light-dark(#efe3d4,#2b1d14);--coral:light-dark(#ab875f,#c9a27a);--coral-s:light-dark(#f3e7d8,#2e2117);--ok:light-dark(#4f7a52,#8dbf8a);--ok-s:light-dark(#e5eedf,#1b2a1b);
+ --soft:light-dark(#f4ebdf,#281b14);--shadow:0 1px 2px rgba(61,35,20,.05),0 10px 30px rgba(61,35,20,.07)}
+body{font-family:"Montserrat",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.12}
+h3,.num{font-family:"Montserrat",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:24px;margin:0 0 10px}h3{font-size:16.5px;margin:0 0 6px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.card{border:1px solid light-dark(transparent,var(--line));border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:light-dark(var(--shadow),none)}
+.top{align-items:center;margin:6px 0 18px}.top h1{font-size:33px}
+.pill{background:linear-gradient(140deg,#c19a6f,#8a6a46);border-radius:20px;padding:10px 14px;box-shadow:0 8px 24px rgba(171,135,95,.3);color:#fff}
+.pill .num{font-size:26px}.pill span{opacity:.9;font-weight:600}
+.focus{background:linear-gradient(140deg,#3d2314,#5c3a22);color:#f5ede3;box-shadow:0 12px 30px rgba(61,35,20,.25)}
+.focus .mut{color:rgba(245,237,227,.75)}.focus h3{color:#e7cfa9}
+.gtoday{border:1px solid var(--coral)!important;background:var(--card)}.gtoday .gk{color:var(--coral)}
+.chk{border:1px solid transparent;background:var(--soft);border-radius:16px;min-height:56px;padding:10px 14px;transition:background .15s,transform .1s}
+.chk:active{transform:scale(.985)}
+.chk i{border-radius:50%;border-width:1.5px;width:24px;height:24px;border-color:var(--coral)}
+.chk.on{background:var(--ok-s);border-color:transparent}
+.btn{border:0;background:var(--soft);border-radius:14px;font-weight:700;min-height:46px;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--blue);color:light-dark(#f5ede3,#1f1510);box-shadow:0 6px 18px rgba(61,35,20,.22)}
+input[type=number],input[type=text],input[type=email],input[type=password],input[type=date],textarea,select.sel{background:var(--soft);border:1px solid transparent;border-radius:14px;padding:10px 12px;transition:border-color .15s,background .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--coral);background:var(--card)}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.seg{background:light-dark(#ece1d3,#281b14);border:0;border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:11px;background:none;color:var(--mut);font-weight:700;min-height:38px}
+.seg button.on{background:var(--card);color:var(--ink);border:0;box-shadow:0 1px 3px rgba(61,35,20,.12)}
+.streaks>div{border:1px solid light-dark(transparent,var(--line));border-radius:20px;box-shadow:light-dark(var(--shadow),none);padding:12px 14px}
+.streaks .num{font-size:26px}
+.xbtn{border:0;background:var(--soft);border-radius:10px;font-weight:600}
+.prog,.mbar{height:8px;border-radius:99px;background:var(--soft)}.prog i,.mbar i{border-radius:99px}
+.mbar i{background:var(--blue)}.mbar.p i{background:var(--coral)}.mbar.done i,.prog i{background:var(--ok)}
+.due{background:var(--coral-s);border:0}
+.tabs{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));max-width:660px;margin:0 auto;border:1px solid var(--line);border-radius:26px;padding:6px;
+ background:light-dark(rgba(255,253,249,.8),rgba(31,21,16,.82));-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 10px 40px rgba(61,35,20,.15)}
+.tabs a{border-radius:18px;font-size:10px;gap:3px;padding:7px 0;transition:background .15s,color .15s}
+.tabs a svg{width:21px;height:21px;stroke-width:1.8}
+.tabs a.on{color:var(--blue);background:var(--blue-s)}
+.sheet .pan{border-radius:26px 26px 0 0}
+.tag{border-radius:99px}
+#login{background:radial-gradient(120% 60% at 50% 0%,var(--coral-s),var(--bg) 70%)}
+#login h1{font-size:36px}
+a{color:var(--coral);font-weight:600;text-underline-offset:3px}:root{accent-color:var(--blue)}.seg button{font-size:13px;padding:0 6px}.tabs a{font-weight:600}
+@media (prefers-reduced-motion:reduce){.chk,.btn{transition:none}}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
