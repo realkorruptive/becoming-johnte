@@ -305,7 +305,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 22 · Dec 8</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 23 · Dec 8</p></div>
 </section>
 
 <style>
@@ -313,6 +313,11 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 .seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;font-weight:700;color:var(--mut)}
 .seg button.on{background:var(--blue);color:#fff}
 .sub{display:none}.sub.on{display:block}
+.lad{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:start}
+.lad b{font-family:"Big Shoulders Display",sans-serif;font-size:24px;color:var(--mut);line-height:1}.lad.done b{color:var(--ok)}.lad.now b{color:var(--blue)}.lad.now strong{color:var(--blue)}
+.hook{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:6px;font-size:15px;min-height:44px}
+select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
+#ciSeg button{flex:1 0 auto}
 .lrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .lrow:last-child{border-bottom:0}
 .xbtn{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px;flex:none}
@@ -366,7 +371,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 
 <!-- BUSINESS -->
 <section class="view" id="v-biz">
-  <div class="seg" id="zSeg"><button data-s="train" class="on">Training</button><button data-s="launch">Launch</button></div>
+  <div class="seg" id="zSeg"><button data-s="train" class="on">Training</button><button data-s="content">Content</button><button data-s="launch">Launch</button></div>
   <div class="sub on" data-sub="train">
     <div class="card"><h2>Sessions</h2><div class="stats" id="zStats"></div>
       <div class="fl"><div><label for="zD">Date</label><input id="zD" type="date"></div><div><label for="zC">Client</label><input id="zC" type="text" list="zCl" maxlength="40"><datalist id="zCl"></datalist></div><div><label for="zA">Amount</label><input id="zA" type="number" step="0.01" inputmode="decimal" value="70"></div></div>
@@ -375,7 +380,25 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <div class="card"><h2>Clients</h2><div id="zClients"></div><div class="fl"><div><label for="zcN">Name</label><input id="zcN" type="text" maxlength="40"></div><div><label for="zcP">Plan</label><input id="zcP" type="text" maxlength="40" placeholder="3x a week, 3-month"></div></div><p class="err" id="zcErr"></p><button class="btn" id="zcAdd" style="margin-top:6px">Add client</button></div>
     <div class="card"><h2>Your rates</h2><ul class="small" style="margin:0;padding-left:18px"><li>Drop-in: $70 a session</li><li>6-month: $250 / $460 / $630 / $760 a month (1–4x a week)</li><li>3-month: $260 / $480 / $660 / $800 a month (1–4x a week)</li></ul></div>
   </div>
-  <div class="sub" data-sub="launch">
+    <div class="sub" data-sub="content">
+    <div class="card"><h2>Grow the page</h2><div class="stats" id="cStats"></div>
+      <p class="small mut" style="margin:10px 0 0">Your angle: the analyst who builds muscle naturally around a 9–5. Show the data, document the work, and step a little further out of your comfort zone each week.</p></div>
+    <div class="card"><h3>This week's posts</h3><p class="small mut" style="margin:0 0 6px" id="cWk"></p><div id="cPlan"></div></div>
+    <div class="card"><h3>Comfort zone ladder</h3><p class="small mut" style="margin:0 0 8px">Do 3 posts at your current level, then move up a rung. Going back down on a rough week is fine.</p><div id="cLadder"></div></div>
+    <div class="card"><h3>Log a post</h3>
+      <div class="fl"><div><label for="cpD">Date</label><input id="cpD" type="date"></div><div><label for="cpP">Platform</label><select id="cpP" class="sel"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>IG Story</option></select></div></div>
+      <div class="fl"><div><label for="cpF">Format</label><select id="cpF" class="sel"></select></div></div>
+      <div style="margin-top:10px"><label for="cpT" class="small mut">Topic</label><input id="cpT" type="text" maxlength="80" placeholder="e.g. What I eat in a day on a 9–5"></div>
+      <p class="err" id="cpErr"></p><button class="btn pri" id="cpAdd" style="margin-top:6px">Log post</button>
+      <div id="cpList" style="margin-top:10px"></div></div>
+    <div class="card"><h3>Audience</h3><p class="small mut" style="margin:0 0 6px">Update once a week at your Sunday reset.</p>
+      <div class="fl"><div><label for="caI">Instagram</label><input id="caI" type="number" inputmode="numeric"></div><div><label for="caT">TikTok</label><input id="caT" type="number" inputmode="numeric"></div><div><label for="caY">YouTube</label><input id="caY" type="number" inputmode="numeric"></div><div><label for="caM">DMs / inquiries</label><input id="caM" type="number" inputmode="numeric"></div></div>
+      <button class="btn" id="caAdd" style="margin-top:10px">Save this week</button><div id="caList" style="margin-top:10px"></div></div>
+    <div class="card"><h3>Idea bank</h3><div class="seg" id="ciSeg" style="flex-wrap:wrap"></div><div id="ciList"></div>
+      <div class="fl"><div><label for="ciN">Your own idea</label><input id="ciN" type="text" maxlength="80" placeholder="Something you noticed this week"></div></div><button class="btn" id="ciAdd" style="margin-top:8px">Save idea</button></div>
+    <div class="card"><h3>Hooks that work</h3><p class="small mut" style="margin:0 0 6px">First line on screen or in the caption. Tap one to copy it.</p><div id="cHooks"></div></div>
+  </div>
+<div class="sub" data-sub="launch">
     <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Launch</h2><span class="num" id="lPct" style="font-size:36px;color:var(--blue)">0%</span></div><div class="small mut" id="lWeek"></div><div class="prog"><i id="lBar" style="width:0;background:var(--blue)"></i></div></div>
     <div class="card focus"><h3>Manager's note</h3><p id="lNote" style="margin:4px 0 8px"></p><div id="lNext"></div></div>
     <div id="lPhases"></div>
@@ -995,11 +1018,50 @@ function renderLaunch(){const L=state.launch,all=LPH.flatMap(p=>p.items),dn=all.
 document.querySelector('[data-sub="launch"]').addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;const D=state.launch.done;D[b.dataset.l]=!D[b.dataset.l];save();renderLaunch()});
 $("lCheck").addEventListener("input",e=>{state.launch.checkins[lWeek()]=e.target.value.slice(0,1500);queue()});
 
+/* ---- CONTENT ---- */
+const CFMT=[["text","Clip with text on screen",1],["carousel","Carousel / data post",1],["vo","Voiceover clip",2],["face","On camera, no talking",3],["talk30","Talking to camera, under 30 s",4],["talk60","Talking to camera, 60 s+",5],["live","Story Q&A or Live",6],["public","Filmed talking in the gym",7],["collab","Collab with another creator",8]];
+const LADDER=[[1,"Text on screen or carousel","Training clip with captions, or a slide post of your numbers"],[2,"Voiceover","Record your voice over clips after the workout"],[3,"Your face, no talking","Posing check-in, reactions, a nod at the end of a set"],[4,"Talk to camera, under 30 s","Retakes allowed. One tip or one update"],[5,"Talk to camera, 60 s+","Weekly check-in in your own words"],[6,"Story Q&A or Live","Answer follower questions in real time"],[7,"Talk on camera in the gym","Film yourself explaining a set with people around"],[8,"Collab","Train with or interview another creator or a client"]];
+const CPLAN=[[0,"Sun","Becoming John'te weekly check-in","Scale average, wins, one lesson","vo"],[2,"Tue","Training clip","One set, one cue on screen","text"],[4,"Thu","Data post","A chart from your app: weight, lifts or food","carousel"],[6,"Sat","Food or lifestyle","What I eat in a day, meal prep, garage session","text"]];
+const IDEAS={Journey:[["Day 1 vs today: where I started at 150 lb","carousel"],["Why I'm bulking to 195 by my birthday","vo"],["My first week of Becoming John'te, honest","vo"],["Hardgainer to coach: the short version","talk30"],["What a 9–5 analyst's training week looks like","text"]],
+ Data:[["I built my own app to track my bulk","vo"],["My weight trend vs my goal line, week by week","carousel"],["How I decide when to add calories","carousel"],["What 3,365 calories looks like in a day","text"],["Every lift I track and why","carousel"]],
+ Training:[["Machine-only upper day: full workout","text"],["The cue that fixed my lateral raises","talk30"],["Garage workout with just dumbbells and a pull-up bar","text"],["FST-7 finisher: what it is and how I use it","vo"],["How I know when to add weight (double progression)","carousel"]],
+ Food:[["What I eat in a day to gain weight on a 9–5","text"],["Bulking oatmeal: 800 calories in one bowl","text"],["Cheap high-protein grocery haul","vo"],["How I hit 170 g protein without protein powder","carousel"],["Fast food that fits a bulk","carousel"]],
+ Mindset:[["Introvert building a fitness page: why I'm doing it anyway","talk30"],["Never miss twice: my rule for bad days","vo"],["My Sunday reset in 30 minutes","text"],["What discipline actually looks like on a tired night","vo"],["What I'd tell myself at 150 lb","talk60"]]};
+const HOOKS=["I'm an analyst, so I tracked every calorie of my bulk. Here's what happened.","Day {n} of becoming the person I said I'd be.","If you're a hardgainer, stop doing this.","What I eat in a day to gain weight with a desk job.","I built my own app to keep myself accountable.","195 lb by my birthday. Here's this week's update.","The one change that finally made me grow.","No gym? Here's my garage version."];
+let ciCat="Journey";
+function fixContent(){const C=state.content=state.content&&typeof state.content==="object"?state.content:{};["posts","aud","ideas"].forEach(k=>{if(!Array.isArray(C[k]))C[k]=[]});if(!C.weeks||typeof C.weeks!=="object")C.weeks={};return C}
+const cWeek=d=>{const x=new Date(d);x.setDate(x.getDate()-x.getDay());return ymd(x)};
+function ladderLevel(C){let lv=1;for(let l=1;l<=8;l++){const n=C.posts.filter(p=>(CFMT.find(f=>f[0]===p.f)||[0,0,1])[2]>=l).length;if(n>=3&&l<8)lv=l+1;else break}return lv}
+function renderContent(){const C=fixContent(),t=today(),wk=cWeek(t),wkPosts=C.posts.filter(p=>cWeek(parse(p.d))===wk),lv=ladderLevel(C),a=C.aud,la=a[a.length-1],pa=a[a.length-2];
+  const tot=x=>x?(+x.i||0)+(+x.t||0)+(+x.y||0):0,ch=la&&pa?tot(la)-tot(pa):null;
+  $("cStats").innerHTML=`<div><div class="num">${wkPosts.length}/4</div><div class="small mut">posts this week</div></div><div><div class="num">${lv}</div><div class="small mut">comfort level (of 8)</div></div><div><div class="num">${la?tot(la).toLocaleString():"–"}</div><div class="small mut">total followers</div></div><div><div class="num">${ch==null?"–":(ch>=0?"+":"")+ch}</div><div class="small mut">since last week</div></div>`;
+  $("cWk").textContent="Week of "+parse(wk).toLocaleDateString(undefined,{month:"short",day:"numeric"})+". Tap a post when it's up.";
+  const W=C.weeks[wk]||{};$("cPlan").innerHTML=CPLAN.map(([d,dn,ti,sub,f],i)=>`<button class="chk${W[i]?" on":""}" data-cw="${i}"><i></i><div><b>${dn}: ${ti}</b><span>${sub} · ${esc((CFMT.find(x=>x[0]===f)||[,""])[1])}</span></div></button>`).join("");
+  $("cLadder").innerHTML=LADDER.map(([l,n,d])=>{const done=C.posts.filter(p=>(CFMT.find(f=>f[0]===p.f)||[0,0,1])[2]===l).length;return `<div class="lad${l===lv?" now":l<lv?" done":""}"><b>${l}</b><div><strong>${n}${l===lv?" · you are here":""}</strong><div class="small mut">${d}${done?` · ${done} posted`:""}</div></div></div>`}).join("");
+  $("cpF").innerHTML=CFMT.map(([k,n,l])=>`<option value="${k}"${l===lv?" selected":""}>${esc(n)}</option>`).join("");
+  $("cpList").innerHTML=C.posts.map((p,i)=>({p,i})).reverse().slice(0,10).map(({p,i})=>`<div class="lrow"><span><b>${esc(p.t||"Post")}</b> <span class="small mut">${parse(p.d).toLocaleDateString(undefined,{month:"short",day:"numeric"})} · ${esc(p.pl)} · ${esc((CFMT.find(x=>x[0]===p.f)||[,""])[1])}</span></span><span class="row" style="gap:6px;flex-wrap:nowrap"><input type="number" inputmode="numeric" data-cv="${i}" value="${p.v??""}" placeholder="views" aria-label="Views" style="width:5.5em;flex:none;min-height:36px;padding:4px 6px;font-size:14px"><button class="xbtn" data-cx="${i}" aria-label="Remove post">×</button></span></div>`).join("")||'<p class="small mut">No posts logged yet. Your first one counts the most.</p>';
+  $("caList").innerHTML=a.slice(-5).reverse().map(x=>`<div class="lrow"><span>${parse(x.d).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span><span class="small">IG ${x.i??"–"} · TT ${x.t??"–"} · YT ${x.y??"–"} · DMs ${x.m??"–"}</span></div>`).join("");
+  const cats=[...Object.keys(IDEAS),"Mine"];$("ciSeg").innerHTML=cats.map(c=>`<button data-ci="${c}" class="${c===ciCat?"on":""}">${c}</button>`).join("");
+  const list=ciCat==="Mine"?C.ideas.map((x,i)=>[x,"",i]):IDEAS[ciCat].filter(([n,f])=>(CFMT.find(x=>x[0]===f)||[0,0,1])[2]<=lv+1);
+  $("ciList").innerHTML=list.length?list.map(([n,f,i])=>`<div class="lrow"><span><b>${esc(n)}</b>${f?` <span class="small mut">${esc((CFMT.find(x=>x[0]===f)||[,""])[1])}</span>`:""}</span><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="xbtn" data-cuse="${esc(n)}" data-cf="${f}">Use</button>${ciCat==="Mine"?`<button class="xbtn" data-cix="${i}" aria-label="Delete idea">×</button>`:""}</span></div>`).join(""):'<p class="small mut">No saved ideas yet.</p>';
+  $("cHooks").innerHTML=HOOKS.map(h=>`<button class="hook" data-hook="${esc(h.replace("{n}",Math.max(1,dd(START,t)+1)))}">${esc(h.replace("{n}",Math.max(1,dd(START,t)+1)))}</button>`).join("");
+  if(!$("cpD").value)$("cpD").value=ymd(t)}
+$("cPlan").addEventListener("click",e=>{const b=e.target.closest("[data-cw]");if(!b)return;const C=fixContent(),wk=cWeek(today());C.weeks[wk]=C.weeks[wk]||{};C.weeks[wk][b.dataset.cw]=!C.weeks[wk][b.dataset.cw];renderContent();queue()});
+$("cpAdd").onclick=()=>{const C=fixContent(),d=$("cpD").value||ymd(today()),t=$("cpT").value.trim().slice(0,80);if(!t){$("cpErr").textContent="Add a topic so you can look back on what worked.";return}$("cpErr").textContent="";
+  C.posts.push({d,pl:$("cpP").value,f:$("cpF").value,t});C.posts.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);const L=log(d);L.c.post=true;$("cpT").value="";renderContent();renderToday();renderWeek();renderExtras();queue()};
+$("cpList").addEventListener("click",e=>{const x=e.target.closest("[data-cx]");if(!x)return;fixContent().posts.splice(+x.dataset.cx,1);renderContent();queue()});
+$("cpList").addEventListener("change",e=>{const v=e.target.closest("[data-cv]");if(!v)return;const p=fixContent().posts[+v.dataset.cv];if(p){const n=parseInt(v.value);if(n>=0)p.v=n;else delete p.v;queue()}});
+$("caAdd").onclick=()=>{const C=fixContent(),g=id=>{const n=parseInt($(id).value);return n>=0?n:undefined},e={d:ymd(today()),i:g("caI"),t:g("caT"),y:g("caY"),m:g("caM")};if([e.i,e.t,e.y,e.m].every(x=>x===undefined))return;
+  const k=C.aud.findIndex(x=>cWeek(parse(x.d))===cWeek(today()));if(k>=0)C.aud[k]=e;else C.aud.push(e);["caI","caT","caY","caM"].forEach(i=>$(i).value="");renderContent();queue()};
+$("ciSeg").addEventListener("click",e=>{const b=e.target.closest("[data-ci]");if(!b)return;ciCat=b.dataset.ci;renderContent()});
+$("ciList").addEventListener("click",e=>{const u=e.target.closest("[data-cuse]"),x=e.target.closest("[data-cix]");if(u){$("cpT").value=u.dataset.cuse;if(u.dataset.cf)$("cpF").value=u.dataset.cf;$("cpT").scrollIntoView({block:"center"})}if(x){fixContent().ideas.splice(+x.dataset.cix,1);renderContent();queue()}});
+$("ciAdd").onclick=()=>{const n=$("ciN").value.trim().slice(0,80);if(!n)return;fixContent().ideas.unshift(n);$("ciN").value="";ciCat="Mine";renderContent();queue()};
+$("cHooks").addEventListener("click",async e=>{const b=e.target.closest("[data-hook]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hook);const o=b.textContent;b.textContent="Copied ✓";setTimeout(()=>b.textContent=o,1200)}catch(err){}});
 /* ---- routing ---- */
 function route(){const v=(location.hash||"#today").slice(1);const ok=["today","train","food","progress","guide","week","money","biz"].includes(v)?v:"today";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+ok));
   document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===ok));
-  if(ok==="progress"){drawChart();renderLift();renderCheckin()}if(ok==="food")renderFood();if(ok==="money")renderMoneyAll();if(ok==="biz")renderBiz();window.scrollTo(0,0)}
+  if(ok==="progress"){drawChart();renderLift();renderCheckin()}if(ok==="food")renderFood();if(ok==="money")renderMoneyAll();if(ok==="biz"){renderBiz();renderContent()}window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
 /* ---- events ---- */
