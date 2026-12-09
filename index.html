@@ -26,7 +26,7 @@ h2{font-size:28px;margin:0 0 8px}h3{font-size:21px;margin:0 0 4px}
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-input[type=number],input[type=text],textarea{min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%}
+input[type=number],input[type=text],input[type=email],input[type=password],textarea{min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%}
 details>summary{cursor:pointer;list-style:none;font-weight:600}details>summary::-webkit-details-marker{display:none}
 details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::after{content:" ▴"}
 .view{display:none}.view.on{display:block}
@@ -346,12 +346,13 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
   <div class="card"><h2>Scorecard</h2><div class="scroll"><table class="sc"><thead><tr><th>Week</th><th>Avg lb</th><th>Train</th><th>Perfect</th><th>Read</th><th>Social</th><th>Posts</th><th>Sleep</th></tr></thead><tbody id="sc"></tbody></table></div>
     <p class="small mut" style="margin:8px 0 0">Targets: 5 workouts · 6 perfect days · 7 reads · 7 social reps · 3 posts.</p></div>
   <div class="card"><h2>Milestones</h2><div id="miles"></div></div>
+  <div class="card"><h2>Account and sync</h2><div id="acct"></div></div>
   <div class="card"><h2>Backup</h2><p class="small mut" style="margin-top:-4px">Your data lives only on this phone. Save a backup at every Sunday reset.</p>
     <div class="row"><button class="btn pri" id="exp">Save backup file</button><label class="btn" for="imp" style="display:inline-flex;align-items:center">Restore</label><input id="imp" type="file" accept="application/json,.json" hidden></div>
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 30 · Dec 9</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 31 · Dec 9</p></div>
 </section>
 
 <style>
@@ -481,6 +482,15 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
 .tabs a.on{color:var(--blue)}
 </style>
 </div>
+<div id="login" hidden><style>
+#login[hidden]{display:none!important}#login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+#login form{width:100%;max-width:380px}#login h1{font-size:40px;margin:0 0 4px}#login label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+#login .btn{width:100%;margin-top:12px}#login .link{background:none;border:0;color:var(--blue);font-weight:600;min-height:44px;width:100%;margin-top:4px}
+</style><form id="lgForm"><h1>Becoming John'te</h1><p class="mut" style="margin:0 0 8px">Sign in to sync your progress across your phone and laptop.</p>
+<label for="lgEmail">Email</label><input id="lgEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off">
+<label for="lgPass">Password</label><input id="lgPass" type="password" autocomplete="current-password" minlength="6">
+<button class="btn pri" id="lgGo" type="submit">Sign in</button><p class="small" id="lgMsg" style="margin:8px 0 0;min-height:1.2em"></p>
+<button class="link" type="button" id="lgSwap">New here? Create an account</button><button class="link" type="button" id="lgForgot">Forgot password</button><button class="link" type="button" id="lgSkip" style="color:var(--mut)">Use without an account (this device only)</button></form></div>
 <nav class="tabs" aria-label="Sections">
   <a href="#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Today</a>
   <a href="#train" data-v="train"><svg viewBox="0 0 24 24"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>Train</a>
@@ -585,7 +595,7 @@ let state={logs:{},weeks:{},miles:{base:true},intro:false};
 let sel=today(),trainDow=null;
 const log=k=>state.logs[k]||(state.logs[k]={c:{}});
 let timer=null;
-function save(){try{localStorage.setItem("becoming-johnte",JSON.stringify(state));$("save").textContent="Saved on this phone · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}catch(e){$("save").textContent="Couldn't save. Storage may be full or blocked."}}
+function save(){try{localStorage.setItem("becoming-johnte",JSON.stringify(state));$("save").textContent="Saved on this phone · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}catch(e){$("save").textContent="Couldn't save. Storage may be full or blocked."};cloudPush()}
 function queue(){clearTimeout(timer);timer=setTimeout(save,300)}
 
 /* ---- TODAY ---- */
@@ -1254,6 +1264,37 @@ function renderAvg(){const box=$("avgBox");if(!box)return;const days=[];for(let 
   const a=k=>days.reduce((s,x)=>s+x[k],0)/days.length,K=a("k"),P=a("p"),Cc=a("c"),F=a("f"),row=(n,v,t,u,min)=>{const ok=v>=t*0.95&&(min||v<=t*1.1);return `<div class="lrow"><span>${n}</span><span><b>${Math.round(v).toLocaleString()}${u}</b> <span class="small mut">/ ${t.toLocaleString()}${u}</span> <span class="small" style="color:${ok?"var(--ok)":"var(--coral)"}">${v<t*0.95?"low":ok?"on target":"high"}</span></span></div>`};
   box.innerHTML=`<h3>7-day average</h3><p class="small mut" style="margin:0 0 4px">Across ${days.length} logged day${days.length===1?"":"s"} (not counting today).</p>`+row("Calories",K,KCAL(),"")+row("Protein",P,170," g",1)+row("Carbs",Cc,460," g")+row("Fat",F,95," g")+
   (F>110?'<p class="small" style="margin:8px 0 0">Fat is running high. Swap some fried food for grilled and add rice or potatoes to keep calories up.</p>':Cc<400?'<p class="small" style="margin:8px 0 0">Carbs are low. Rice, oats, potatoes and fruit fuel training.</p>':"")}
+/* ---- CLOUD SYNC + LOGIN (Firebase) ---- */
+const FB_CONFIG=null; // filled in after the Firebase project is created
+var cloudRef=null,cloudUser=null,lastCloud="",cloudTimer=null;
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function showLogin(on){$("login").hidden=!on;document.body.style.overflow=on?"hidden":""}
+function cloudPush(){if(!cloudRef)return;const s=JSON.stringify(state);if(s===lastCloud)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>{lastCloud=s;
+  cloudRef.set({s,t:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{$("save").textContent="Synced · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}).catch(()=>{$("save").textContent="Saved on this device. Will sync when online."})},800)}
+function renderAcct(){const b=$("acct");if(!b)return;if(!FB_CONFIG){b.innerHTML='<p class="small mut" style="margin:0">Cloud sync isn\'t set up yet. Data is saved on this device only.</p>';return}
+  b.innerHTML=cloudUser?`<p style="margin:0 0 8px">Signed in as <b>${esc(cloudUser.email||"")}</b>. Your data syncs to every device you sign in on.</p><button class="btn" id="signOut">Sign out</button>`:`<p style="margin:0 0 8px">Not signed in. Data is only on this device.</p><button class="btn pri" id="signIn">Sign in to sync</button>`}
+async function cloudInit(){renderAcct();if(!FB_CONFIG)return;
+  try{const v="10.12.5",b="https://www.gstatic.com/firebasejs/"+v+"/";await loadScript(b+"firebase-app-compat.js");await Promise.all([loadScript(b+"firebase-auth-compat.js"),loadScript(b+"firebase-firestore-compat.js")])}catch(e){$("save").textContent="Offline: saved on this device.";return}
+  firebase.initializeApp(FB_CONFIG);const db=firebase.firestore();try{await db.enablePersistence({synchronizeTabs:true})}catch(e){}
+  firebase.auth().onAuthStateChanged(u=>{cloudUser=u;renderAcct();if(!u){cloudRef=null;if(!localStorage.getItem("bj-offline"))showLogin(true);return}
+    showLogin(false);cloudRef=db.collection("users").doc(u.uid);let first=true;
+    cloudRef.onSnapshot(snap=>{if(snap.metadata.hasPendingWrites)return;
+      if(snap.exists&&snap.data().s){const s=snap.data().s;if(s===lastCloud&&!first)return;lastCloud=s;
+        try{const p=JSON.parse(s);if(first&&Object.keys(state.logs||{}).length>Object.keys(p.logs||{}).length&&!confirm2()){cloudPush();first=false;return}state=p;localStorage.setItem("becoming-johnte",s);renderAll();route()}catch(e){}
+        $("save").textContent="Synced"}
+      else if(first)cloudPush();
+      first=false},()=>{$("save").textContent="Couldn't reach cloud. Saved on this device."})})}
+function confirm2(){return false} // when this device has more days logged than the cloud on first sign-in, keep this device's data and upload it
+function authMsg(t,err){$("lgMsg").textContent=t;$("lgMsg").style.color=err?"var(--coral)":"var(--ok)"}
+function authErr(e){const c=(e&&e.code)||"";return c.includes("wrong-password")||c.includes("invalid-credential")?"Email or password is wrong.":c.includes("user-not-found")?"No account with that email. Tap Create account.":c.includes("email-already")?"That email already has an account. Tap Sign in.":c.includes("weak-password")?"Password needs at least 6 characters.":c.includes("invalid-email")?"That email doesn't look right.":c.includes("network")?"No internet connection.":"Something went wrong. Try again."}
+let lgMode="in";
+function setLgMode(m){lgMode=m;$("lgGo").textContent=m==="in"?"Sign in":"Create account";$("lgSwap").textContent=m==="in"?"New here? Create an account":"Have an account? Sign in";$("lgMsg").textContent=""}
+$("lgSwap").onclick=()=>setLgMode(lgMode==="in"?"up":"in");
+$("lgForm").addEventListener("submit",async e=>{e.preventDefault();const em=$("lgEmail").value.trim(),pw=$("lgPass").value;if(!em||!pw){authMsg("Enter your email and password.",1);return}
+  $("lgGo").disabled=true;try{if(lgMode==="in")await firebase.auth().signInWithEmailAndPassword(em,pw);else await firebase.auth().createUserWithEmailAndPassword(em,pw);localStorage.removeItem("bj-offline")}catch(err){authMsg(authErr(err),1)}$("lgGo").disabled=false});
+$("lgForgot").onclick=async()=>{const em=$("lgEmail").value.trim();if(!em){authMsg("Type your email first, then tap Forgot password.",1);return}try{await firebase.auth().sendPasswordResetEmail(em);authMsg("Reset email sent. Check your inbox.")}catch(err){authMsg(authErr(err),1)}};
+$("lgSkip").onclick=()=>{localStorage.setItem("bj-offline","1");showLogin(false)};
+document.addEventListener("click",e=>{if(e.target.id==="signOut"){firebase.auth().signOut();localStorage.setItem("bj-offline","1")}if(e.target.id==="signIn"){localStorage.removeItem("bj-offline");showLogin(true)}});
 /* ---- routing ---- */
 function route(){const v=(location.hash||"#today").slice(1);const ok=["today","train","food","progress","guide","week","money","biz"].includes(v)?v:"today";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+ok));
@@ -1291,7 +1332,7 @@ $("imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const p=J
 new ResizeObserver(drawChart).observe($("chart"));
 try{const raw=localStorage.getItem("becoming-johnte");if(raw){const p=JSON.parse(raw);if(p&&p.logs)state=Object.assign(state,p)}}catch(e){}
 if(state.ver!==2){state={logs:{},weeks:{},miles:{},intro:false,custom:state.custom||[],recent:state.recent||[],money:state.money,budget:state.budget,biz:state.biz,launch:state.launch,ver:2};save()}
-renderAll();route();
+renderAll();route();cloudInit();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
 </script>
