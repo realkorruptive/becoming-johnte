@@ -316,7 +316,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 26 · Dec 8</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 27 · Dec 8</p></div>
 </section>
 
 <style>
@@ -333,6 +333,11 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
 .gtoday{border:2px solid var(--ink);display:grid;gap:8px}.gtoday .gk{display:block;font-size:12px;font-weight:700;color:var(--coral);text-transform:none}
 .gtoday b{font-size:17px}
 #resetCard details{border-top:1px solid var(--line);padding:10px 0}#resetCard details:first-of-type{border-top:0}
+.btask{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.btask details summary{font-weight:600;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px}.btask.done summary{color:var(--mut);text-decoration:line-through}
+.bchk{width:40px;height:40px;border:0;background:none;display:grid;place-items:center}.bchk i{width:24px;height:24px;border-radius:7px;border:2px solid var(--mut);display:grid;place-items:center;font-style:normal;color:#fff}
+.btask.done .bchk i{background:var(--ok);border-color:var(--ok)}.btask.done .bchk i::after{content:"✓"}
+.bstar{width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--line)}.bstar.on{color:var(--coral)}
 .lrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .lrow:last-child{border-bottom:0}
 .xbtn{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 10px;font-size:13px;flex:none}
@@ -386,7 +391,7 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
 
 <!-- BUSINESS -->
 <section class="view" id="v-biz">
-  <div class="seg" id="zSeg"><button data-s="train" class="on">Training</button><button data-s="content">Content</button><button data-s="launch">Launch</button></div>
+  <div class="seg" id="zSeg"><button data-s="train" class="on">Training</button><button data-s="build">Build</button><button data-s="content">Content</button><button data-s="launch">Consulting</button></div>
   <div class="sub on" data-sub="train">
     <div class="card"><h2>Sessions</h2><div class="stats" id="zStats"></div>
       <div class="fl"><div><label for="zD">Date</label><input id="zD" type="date"></div><div><label for="zC">Client</label><input id="zC" type="text" list="zCl" maxlength="40"><datalist id="zCl"></datalist></div><div><label for="zA">Amount</label><input id="zA" type="number" step="0.01" inputmode="decimal" value="70"></div></div>
@@ -395,7 +400,18 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
     <div class="card"><h2>Clients</h2><div id="zClients"></div><div class="fl"><div><label for="zcN">Name</label><input id="zcN" type="text" maxlength="40"></div><div><label for="zcP">Plan</label><input id="zcP" type="text" maxlength="40" placeholder="3x a week, 3-month"></div></div><p class="err" id="zcErr"></p><button class="btn" id="zcAdd" style="margin-top:6px">Add client</button></div>
     <div class="card"><h2>Your rates</h2><ul class="small" style="margin:0;padding-left:18px"><li>Drop-in: $70 a session</li><li>6-month: $250 / $460 / $630 / $760 a month (1–4x a week)</li><li>3-month: $260 / $480 / $660 / $800 a month (1–4x a week)</li></ul></div>
   </div>
-    <div class="sub" data-sub="content">
+    <div class="sub" data-sub="build">
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Build Elevated Physique</h2><span class="num" style="font-size:26px" id="bPct">0%</span></div>
+      <div class="prog"><i id="bBar"></i></div>
+      <p class="small mut" style="margin:8px 0 0">Your coaching business, set up step by step. Tap a task to see why it matters and how to do it. Star up to 3 for this week.</p></div>
+    <div class="card focus"><h3>This week's 3</h3><div id="bWeek"></div></div>
+    <div class="card"><h3>Think it through</h3><p class="small mut" style="margin:0 0 6px">Answer these before you spend money or time. Revisit them monthly.</p><div id="bThink"></div></div>
+    <div class="card"><h3>Income math</h3>
+      <div class="fl"><div><label for="bGoal">Monthly goal ($)</label><input id="bGoal" type="number" inputmode="numeric" placeholder="2000"></div><div><label for="bOnline">Online price / mo</label><input id="bOnline" type="number" inputmode="numeric" placeholder="200"></div><div><label for="bInp">In-person avg / mo</label><input id="bInp" type="number" inputmode="numeric" placeholder="460"></div></div>
+      <div id="bMath" style="margin-top:10px"></div></div>
+    <div id="bPhases"></div>
+  </div>
+  <div class="sub" data-sub="content">
     <div class="card"><h2>Grow the page</h2><div class="stats" id="cStats"></div>
       <p class="small mut" style="margin:10px 0 0">Your angle: the analyst who builds muscle naturally around a 9–5. Show the data, document the work, and step a little further out of your comfort zone each week.</p></div>
     <div class="card"><h3>This week's posts</h3><p class="small mut" style="margin:0 0 6px" id="cWk"></p><div id="cPlan"></div></div>
@@ -1106,11 +1122,66 @@ function renderGameBox(){const G=fixGame(),box=$("gameToday");if(!box)return;con
     :`<div><span class="gk">Your game</span>Set your vision, what's at stake and this month's boss fight in <a href="#guide">Guide → Your game</a>.</div>`}
 [["gAnti","anti"],["gVis","vis"],["gEnemy","enemy"],["gMission","mission"],["gBoss","boss"],["gRules","rules"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{fixGame()[k]=e.target.value.slice(0,600);queue();renderGameBox()}));
 $("rsQ").addEventListener("input",e=>{const t=e.target.closest("[data-rq]");if(!t)return;fixGame().ans[t.dataset.rq]=t.value.slice(0,3000);queue();const n=Object.values(state.game.ans).filter(v=>v&&v.trim()).length;$("rsCount").textContent=`${n} answered.`});
+/* ---- BUILD THE COACHING BUSINESS ---- */
+const BPH=[
+ {t:"1 · Foundation",w:"Weeks 1–2",items:[
+  ["policy","Confirm your day job's side-work policy","Read the handbook section on outside work. Personal training is usually fine, but know the rules before you take money."],
+  ["cert","Finish your certification + CPR/AED","Credibility, and insurers usually require it. Block study time on your calendar like a client session."],
+  ["insure","Get trainer liability insurance","Covers you if a client gets hurt. Usually about $150–250 a year through fitness insurers or your certifying body. Most gyms require it."],
+  ["waiver","Client waiver + health questionnaire (PAR-Q)","Every client signs before session one. A free PAR-Q template plus a simple waiver covers the basics."],
+  ["entity","Decide sole proprietor vs LLC, get a free EIN","Start as a sole proprietor if you want simple. An EIN from IRS.gov is free and keeps your SSN off client paperwork. LLC adds liability protection later."],
+  ["bank","Open a separate business bank account","Keeps business money clean for taxes. Many banks offer free business checking."],
+  ["pay","Set up payments + a cancellation policy","Square, Stripe or a business Venmo/Zelle. Write the rule: cancel with less than 24 hours' notice and the session counts."],
+  ["tax","Set aside 25–30% of every payment","Move it to savings the day you get paid. Track income in Biz → Training and spending in Money."]]},
+ {t:"2 · Your offer",w:"Weeks 2–3",items:[
+  ["niche","Write who you help in one sentence","Example: \"I help busy professionals and hardgainers build muscle naturally around a 9–5.\""],
+  ["ladder","Set your offer ladder and prices","Free content → lead magnet → 8-week program (~$29–49) → online coaching (~$150–250/mo) → in person (your current rates)."],
+  ["intake","Build an intake form","Free Google Form: goals, training history, injuries, schedule, equipment, food habits. Use it before every consult."],
+  ["program","Make your program templates","Your 5-day split, a 3-day version, and a garage/dumbbell version. Reuse and adjust per client."],
+  ["checkin","Design your weekly client check-in","A short form: weight average, photos, wins, struggles. Reply within 24 hours. Same system as your app."],
+  ["measure","Decide how you'll prove results","Weight trend, photos, measurements, lifts. Track every client the same way from day one."]]},
+ {t:"3 · Brand and funnel",w:"Weeks 3–5",items:[
+  ["ig","Fix your Instagram profile","Name field with keywords, a specific bio, category set to Personal trainer, a close-up photo, highlights."],
+  ["link","Point your link to an \"Apply for coaching\" form","Your elevatedphysiquefitness.com link should go straight to the intake form or a booking page."],
+  ["magnet","Make a free lead magnet","A \"Hardgainer Starter Plan\" PDF: your split, a sample day of eating, how to track. Give it in exchange for an email or DM."],
+  ["post4","Post 4x a week for 4 weeks","Use Biz → Content. Consistency beats perfect."],
+  ["dm","Write your DM reply for \"How much?\"","Thank them, ask their goal, invite them to a free 20-minute consult. Don't send prices cold."]]},
+ {t:"4 · Systems",w:"Weeks 4–6",items:[
+  ["book","Set up online booking","Calendly's free plan works for consults and sessions."],
+  ["consult","Write your consult script","Their goal → what's stopped them → what they've tried → how you'd help → offer → answer questions. Listen more than you talk."],
+  ["agree","Make a simple coaching agreement","Price, what's included, length, cancellation and refund policy. One page."],
+  ["track","Track every client in the app","Biz → Training for sessions and payments."],
+  ["list","Start an email list","Free tier of Kit or Mailchimp. Your lead magnet feeds it."]]},
+ {t:"5 · First clients",w:"Weeks 6–10",items:[
+  ["warm","Tell 20 people you're taking clients","A personal text, not a mass post. Friends, coworkers, gym regulars."],
+  ["beta","Take 3 beta online clients at a discount","In exchange for honest feedback and a testimonial."],
+  ["proof","Collect testimonials and before/afters","Always with written permission."],
+  ["ref","Add a referral perk","For example, a free week or session for each client they refer."],
+  ["review","Review price and capacity monthly","Full schedule or a waitlist means it's time to raise prices."]]}];
+const BTHINK=["Who exactly do I help, and what result do they get in 90 days?","Why me? What in my story or results proves I can help them?","How many hours a week can I really give this next to my job and school?","In person, online or both? Why?","What will I NOT offer? (my boundaries)","What could make this fail, and how do I prevent it?"];
+function fixBuild(){const B=state.build=state.build&&typeof state.build==="object"?state.build:{};["done","star","ans"].forEach(k=>{if(!B[k]||typeof B[k]!=="object")B[k]={}});return B}
+function renderBuild(){const B=fixBuild(),all=BPH.flatMap(p=>p.items),dn=all.filter(([id])=>B.done[id]).length,pct=Math.round(dn/all.length*100);
+  $("bPct").textContent=pct+"%";$("bBar").style.width=pct+"%";
+  const stars=all.filter(([id])=>B.star[id]&&!B.done[id]),cur=BPH.find(p=>p.items.some(([id])=>!B.done[id]));
+  $("bWeek").innerHTML=stars.length?stars.map(([id,t])=>`<button class="chk" data-bd="${id}" style="color:var(--ink)"><i></i><div><b>${esc(t)}</b></div></button>`).join(""):`<p style="margin:0">No tasks starred yet. ${cur?`Start with <b>${esc(cur.t)}</b>: star the first 3 below.`:"Everything's done. Time to grow."}</p>`;
+  $("bThink").innerHTML=BTHINK.map((q,i)=>`<div class="gf"><label for="bt${i}">${esc(q)}</label><textarea id="bt${i}" data-bt="${i}" rows="2"></textarea></div>`).join("");
+  document.querySelectorAll("[data-bt]").forEach(t=>t.value=B.ans[t.dataset.bt]||"");
+  ["bGoal","bOnline","bInp"].forEach(id=>{if(document.activeElement!==$(id))$(id).value=B[id]||""});renderBMath();
+  $("bPhases").innerHTML=BPH.map(p=>{const d=p.items.filter(([id])=>B.done[id]).length;return `<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>${esc(p.t)}</h3><span class="small mut">${p.w} · ${d}/${p.items.length}</span></div>`+
+    p.items.map(([id,t,how])=>`<div class="btask${B.done[id]?" done":""}"><button class="bchk" data-bd="${id}" aria-pressed="${!!B.done[id]}" aria-label="Mark done"><i></i></button><details><summary>${esc(t)}</summary><p class="small" style="margin:6px 0 0">${esc(how)}</p></details><button class="bstar${B.star[id]?" on":""}" data-bs="${id}" aria-label="Star for this week">★</button></div>`).join("")+`</div>`}).join("")}
+function renderBMath(){const B=fixBuild(),g=+B.bGoal||0,o=+B.bOnline||200,ip=+B.bInp||460;
+  $("bMath").innerHTML=g>0?`<p style="margin:0">To make <b>$${g.toLocaleString()}/month</b>: about <b>${Math.ceil(g/o)} online clients</b>, or <b>${Math.ceil(g/ip)} in-person clients</b>, or a mix like <b>${Math.max(1,Math.floor(g/2/ip))} in person + ${Math.ceil((g-Math.max(1,Math.floor(g/2/ip))*ip)/o)} online</b>.</p><p class="small mut" style="margin:6px 0 0">After setting aside 30% for taxes you'd keep about $${Math.round(g*0.7).toLocaleString()}.</p>`:'<p class="small mut" style="margin:0">Enter a monthly goal to see how many clients it takes.</p>'}
+$("bPhases").addEventListener("click",e=>{const d=e.target.closest("[data-bd]"),s=e.target.closest("[data-bs]"),B=fixBuild();
+  if(d){B.done[d.dataset.bd]=!B.done[d.dataset.bd];if(B.done[d.dataset.bd])delete B.star[d.dataset.bd];renderBuild();queue()}
+  if(s){const id=s.dataset.bs;if(!B.star[id]&&Object.keys(B.star).filter(k=>B.star[k]&&!B.done[k]).length>=3){s.textContent="Max 3";setTimeout(()=>s.textContent="★",1000);return}B.star[id]=!B.star[id];renderBuild();queue()}});
+$("bWeek").addEventListener("click",e=>{const d=e.target.closest("[data-bd]");if(!d)return;const B=fixBuild();B.done[d.dataset.bd]=true;delete B.star[d.dataset.bd];renderBuild();queue()});
+$("bThink").addEventListener("input",e=>{const t=e.target.closest("[data-bt]");if(!t)return;fixBuild().ans[t.dataset.bt]=t.value.slice(0,1500);queue()});
+["bGoal","bOnline","bInp"].forEach(id=>$(id).addEventListener("input",e=>{const n=parseFloat(e.target.value);fixBuild()[id]=n>0?n:undefined;renderBMath();queue()}));
 /* ---- routing ---- */
 function route(){const v=(location.hash||"#today").slice(1);const ok=["today","train","food","progress","guide","week","money","biz"].includes(v)?v:"today";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+ok));
   document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===ok));
-  if(ok==="progress"){drawChart();renderLift();renderCheckin()}if(ok==="food")renderFood();if(ok==="money")renderMoneyAll();if(ok==="biz"){renderBiz();renderContent()}window.scrollTo(0,0)}
+  if(ok==="progress"){drawChart();renderLift();renderCheckin()}if(ok==="food")renderFood();if(ok==="money")renderMoneyAll();if(ok==="biz"){renderBiz();renderContent();renderBuild()}window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 
 /* ---- events ---- */
