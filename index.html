@@ -173,6 +173,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small" id="fTip" style="margin:10px 0 0"></p>
   </div>
   <div class="card" id="sugBox" hidden></div>
+  <div class="card" id="avgBox"></div>
   <div class="card"><h3>Log from Claude</h3><p class="small mut" style="margin:0 0 8px">Send Claude a photo of your plate. Copy the code it gives you, paste it here, check the preview, tap Add.</p>
     <textarea id="impCode" rows="2" placeholder="Paste the line that starts with LOG" style="font-size:15px" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
     <div id="impPrev" class="small" style="margin-top:8px"></div></div>
@@ -255,6 +256,8 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 </style>
 <!-- GUIDE -->
 <section class="view" id="v-guide">
+  <div class="seg" id="gSeg"><button data-s="plan" class="on">Plan</button><button data-s="style">Style</button><button data-s="care">Self-care</button><button data-s="hobby">Hobbies</button></div>
+  <div class="sub on" data-sub="plan">
   <div class="card game" id="gameCard"><h2>Your game</h2><p class="small mut" style="margin:-4px 0 10px">Inspired by Dan Koe's "How to fix your entire life in 1 day." Fill it in from the one-day reset below; it shows at the top of Today.</p>
     <div class="gf"><label for="gAnti">What's at stake (anti-vision): "I refuse to let my life become…"</label><textarea id="gAnti" rows="2"></textarea></div>
     <div class="gf"><label for="gVis">How you win (vision): one sentence</label><textarea id="gVis" rows="2"></textarea></div>
@@ -292,6 +295,38 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <details><summary>Content: the Becoming John'te series</summary><ul><li><b>Episode 1:</b> RENPHO unboxing, starting weight and scan, baseline poses, your story and why.</li><li><b>Every Sunday:</b> weekly check-in with your scale average, a training highlight and one lesson.</li><li><b>2× a week:</b> a clip from your training.</li><li><b>Every 4 weeks:</b> side-by-side progress reveal.</li><li><b>Mar 31:</b> birthday weigh-in, the 195 reveal.</li></ul></details>
     <details><summary>Recovery and bad days</summary><ul><li>Sore but fine: train, warm up longer.</li><li>Sharp or joint pain: skip that exercise, swap a machine version, and get it checked if it lasts.</li><li>Sick or wiped out: walk, eat, sleep. Missing one session changes nothing.</li><li>Missed a whole week: restart at about 90% of your last weights.</li></ul></details>
   </div>
+  </div>
+  <div class="sub" data-sub="style">
+    <div class="card"><h2>Old money style</h2><p class="small mut" style="margin:-4px 0 8px">Quiet, classic, well-fitted. It looks expensive because it's simple, not because of logos.</p>
+      <ul style="margin:0;padding-left:20px">
+        <li><b>Fit first.</b> A $30 shirt that fits beats a $200 one that doesn't. Get key pieces tailored. You're bulking, so buy for now and re-tailor as you grow.</li>
+        <li><b>Neutral colors:</b> navy, cream, white, camel, grey, olive, brown. Mix 2–3 per outfit.</li>
+        <li><b>Natural fabrics:</b> cotton, oxford cloth, linen, wool, cashmere or merino knits.</li>
+        <li><b>No big logos.</b> Clean, plain pieces.</li>
+        <li><b>Grooming is half the look:</b> fresh haircut, trimmed beard, clean shoes, a simple watch.</li>
+        <li><b>Shop smart:</b> thrift and consignment, Uniqlo, J.Crew Factory and Polo Ralph Lauren outlets.</li></ul></div>
+    <div class="card"><h3>Capsule wardrobe</h3><p class="small mut" style="margin:0 0 6px">Tap what you already own. Buy the rest slowly, one piece at a time. <span id="capCount"></span></p><div id="capList"></div></div>
+    <div class="card"><h3>Outfit formulas</h3><div id="outfits"></div></div>
+    <div class="card"><h3>Photo shot list</h3><p class="small mut" style="margin:0 0 6px">Ideas for posts. Tap one once you've shot it.</p><div id="shots"></div>
+      <details style="margin-top:10px"><summary>How to take better photos</summary><ul class="small" style="padding-left:20px">
+        <li>Shoot at golden hour (the hour after sunrise or before sunset) or in open shade.</li>
+        <li>Use the 2x lens or Portrait mode, not 0.5x. Phone at chest height.</li>
+        <li>Look away from the camera, walk, adjust a cuff or a watch: candid beats posed.</li>
+        <li>Burst mode while walking, then pick the best frame.</li>
+        <li>Clean background: brick, greenery, a quiet street, a café window.</li>
+        <li>Edit lightly in Lightroom: warm, slightly faded, never heavy filters.</li></ul></details></div>
+  </div>
+  <div class="sub" data-sub="care">
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Self-care</h2><span class="small mut" id="careStreak"></span></div>
+      <p class="small mut" style="margin:4px 0 6px" id="careDate"></p><div id="careList"></div></div>
+    <div class="card"><h3>Grooming schedule</h3><div id="groom"></div></div>
+    <div class="card guide"><h3>Skincare basics</h3><ul><li><b>Morning:</b> gentle cleanser, moisturizer, SPF 30+ (the biggest anti-aging step).</li><li><b>Night:</b> cleanser, moisturizer. Add one active later if you want (like a retinol for texture).</li><li><b>Body:</b> lotion after showers, lip balm, deodorant.</li><li><b>Budget picks:</b> CeraVe, Cetaphil, La Roche-Posay, or drugstore SPF. Keep it simple for a month before adding anything.</li></ul></div>
+  </div>
+  <div class="sub" data-sub="hobby">
+    <div class="card"><h2>Self-taught hobbies</h2><p class="small mut" style="margin:-4px 0 8px">Pick up to 3. Do 30-day learning sprints: about 20 minutes a session, 3–4 times a week, with free resources. Every hobby is content too.</p><div id="hobPick"></div></div>
+    <div class="card"><h3>Log a session</h3><div class="fl"><div><label for="hbSel">Hobby</label><select id="hbSel" class="sel"></select></div><div><label for="hbMin">Minutes</label><input id="hbMin" type="number" inputmode="numeric" placeholder="20"></div></div>
+      <div style="margin-top:8px"><label for="hbNote" class="small mut">What did you learn?</label><input id="hbNote" type="text" maxlength="100"></div><button class="btn pri" id="hbAdd" style="margin-top:8px">Log session</button><div id="hbStats" style="margin-top:10px"></div></div>
+  </div>
 </section>
 
 <style>
@@ -316,7 +351,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 29 · Dec 8</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 30 · Dec 9</p></div>
 </section>
 
 <style>
@@ -677,7 +712,7 @@ function renderWeek(){
   $("miles").innerHTML=MILES.map(([id,t,d])=>`<button class="ms${state.miles[id]?" on":""}" data-m="${id}"><i></i><span><small>${d}</small>${t}</span></button>`).join("");
 }
 
-function renderAll(){renderGame();renderCheckin();renderFood();renderToday();renderExtras();renderLift();renderTrain();renderProgress();renderGuide();renderWeek();renderMoneyAll();renderBiz()}
+function renderAll(){renderLife();renderAvg();renderGame();renderCheckin();renderFood();renderToday();renderExtras();renderLift();renderTrain();renderProgress();renderGuide();renderWeek();renderMoneyAll();renderBiz()}
 
 /* ---- FOOD ---- */
 const FOODS=[["egg","Eggs","1 large",72,6.3,0.4,4.8],["eggw","Egg whites","½ cup",63,13,1,0],["oats","Oats (dry)","½ cup",150,5,27,3],["wmilk","Whole milk","1 cup",150,8,12,8],["milk2","2% milk","1 cup",122,8,12,5],["banana","Banana","1 medium",105,1.3,27,0.4],["whey","Whey protein","1 scoop",120,24,3,1.5],["bumcpb","Bum Itholate protein, Chocolate Peanut Butter (with water)","1 scoop (40 g)",150,28,5,2],["bummilk","Bum Chocolate PB shake with 8 oz whole milk","1 scoop + 1 cup milk",300,36,17,10],["pb","Peanut butter","2 tbsp",190,7,7,16],["chick","Chicken breast (cooked)","4 oz",187,35,0,4],["rice","White rice (cooked)","1 cup",205,4.3,45,0.4],["brice","Brown rice (cooked)","1 cup",218,5,46,1.6],["beef90","Ground beef 90/10 (cooked)","4 oz",245,28,0,14],["turkey","Ground turkey 93/7 (cooked)","4 oz",200,28,0,10],["steak","Sirloin steak (cooked)","4 oz",230,34,0,9],["salmon","Salmon (cooked)","4 oz",236,25,0,14],["shrimp","Shrimp (cooked)","4 oz",112,27,0,1],["tuna","Tuna in water","1 can/pouch",120,26,0,1],["tunapouch","Flavored tuna pouch (StarKist Tuna Creations)","1 pouch (2.6 oz)",90,16,2,1],["tunapouchhg","Tuna pouch, Herb & Garlic or Hickory","1 pouch (2.6 oz)",110,17,1,4],["potato","Potato (baked)","1 medium",161,4.3,37,0.2],["sweet","Sweet potato","1 medium",103,2.3,24,0.2],["pasta","Pasta (cooked)","1 cup",220,8,43,1.3],["bread","Whole wheat bread","1 slice",80,4,14,1],["bagel","Bagel","1 bagel",280,11,55,1.5],["tort","Flour tortilla","1 (8 in)",140,4,24,3.5],["greek","Greek yogurt (nonfat)","1 cup",130,23,8,0.7],["cott","Cottage cheese (2%)","1 cup",183,24,10,5],["gran","Granola","½ cup",300,7,40,12],["cheese","Cheddar cheese","1 oz",115,7,0.4,9.5],["olive","Olive oil","1 tbsp",119,0,0,13.5],["butter","Butter","1 tbsp",102,0,0,11.5],["avo","Avocado","½ fruit",120,1.5,6,11],["almond","Almonds","1 oz (23)",164,6,6,14],["apple","Apple","1 medium",95,0.5,25,0.3],["oj","Orange juice","1 cup",110,2,26,0],["veg","Vegetables","1 cup",50,2,10,0],["broc","Broccoli","1 cup",30,2.5,6,0.3],["beans","Black beans","½ cup",114,7.6,20,0.5],["bacon","Bacon","2 slices",90,6,0,7],["bar","Protein bar","1 bar",200,20,22,7],["honey","Honey","1 tbsp",64,0,17,0],["chip","Chipotle chicken bowl","rice, beans, salsa, cheese",750,50,80,22],["oatbulk","Bulking oatmeal (1 cup oats, 2 cups whole milk, banana, 1 tbsp PB)","1 bowl",800,31,108,30],["oatmilkbig","Oatmeal with whole milk (1 cup oats + 2 cups milk)","1 bowl",600,26,78,22],["oatmilk","Oatmeal with whole milk (½ cup oats + 1 cup milk)","1 bowl",300,13,39,11],["oatwater","Oatmeal with water","½ cup dry oats",150,5,27,3],["scram","Scrambled eggs with butter","3 eggs",250,19,1,18],["pancake","Pancakes","3 medium",270,7,38,10],["syrup","Pancake syrup","2 tbsp",105,0,27,0],["waffle","Frozen waffles","2 waffles",180,4,28,6],["cereal","Cereal (Cheerios type)","1 cup",140,3,29,2],["emuff","English muffin","1 muffin",130,5,26,1],["grits","Grits (cooked)","1 cup",145,3.5,31,0.5],["tsaus","Turkey sausage","2 links",110,10,1,7],["psaus","Pork sausage patties","2 patties",200,9,1,18],["btaco","Breakfast taco (egg + cheese)","1 taco",300,14,24,16],["thigh","Chicken thigh (cooked)","4 oz",240,30,0,13],["rotis","Rotisserie chicken","4 oz",220,28,0,12],["beef80","Ground beef 80/20 (cooked)","4 oz",290,25,0,20],["deli","Turkey deli meat","2 oz",60,10,2,1],["ham","Ham","2 oz",70,10,1,3],["tilapia","Tilapia (cooked)","4 oz",145,30,0,3],["pork","Pork chop (cooked)","4 oz",230,30,0,11],["tenders","Fried chicken tenders","3 pieces",400,25,25,22],["hotdog","Hot dog (beef, no bun)","1",150,5,2,13],["spag","Spaghetti with meat sauce","1½ cups",480,22,73,10],["mac","Mac and cheese (boxed)","1 cup",350,10,47,13],["ramen","Instant ramen (Maruchan / Top Ramen, with seasoning)","1 whole pack",380,8,52,14],["cupnoodle","Cup Noodles","1 cup",290,6,38,12],["quinoa","Quinoa (cooked)","1 cup",222,8,39,3.5],["wbread","White bread","1 slice",75,2,14,1],["bun","Hamburger bun","1 bun",120,4,22,2],["ctort","Corn tortilla","1",55,1.5,11,0.7],["fries","French fries","medium",365,4,48,17],["chips","Potato chips","1 oz",160,2,15,10],["tchips","Tortilla chips","1 oz",140,2,18,7],["string","String cheese","1 stick",80,7,1,6],["skim","Skim milk","1 cup",83,8,12,0],["choc","Chocolate milk","1 cup",210,8,26,8],["icecr","Ice cream","½ cup",140,2.5,16,7],["orange","Orange","1 medium",62,1.2,15,0.2],["grapes","Grapes","1 cup",104,1,27,0],["straw","Strawberries","1 cup",50,1,12,0.5],["blue","Blueberries","1 cup",85,1,21,0.5],["trail","Trail mix","¼ cup",175,5,17,11],["jerky","Beef jerky","1 oz",80,13,3,1],["gbar","Granola bars","2 bars",190,4,29,7],["poptart","Pop-Tart","1 pastry",190,2,34,5],["popcorn","Popcorn","3 cups",100,3,19,1],["peanuts","Peanuts","1 oz",166,7,6,14],["hummus","Hummus","2 tbsp",70,2,4,5],["jelly","Jelly","1 tbsp",50,0,13,0],["mayo","Mayo","1 tbsp",94,0,0,10],["ranch","Ranch","2 tbsp",130,0.5,2,13],["bbq","BBQ sauce","2 tbsp",60,0,15,0],["ketch","Ketchup","1 tbsp",20,0,5,0],["sour","Sour cream","2 tbsp",60,1,1,6],["gator","Gatorade","20 oz",140,0,36,0],["soda","Soda","12 oz can",150,0,39,0],["cfa","Chick-fil-A chicken sandwich","1",420,29,41,17],["jitbsc","Jack in the Box sausage croissant","1 sandwich",560,19,32,39],["jitbhb","Jack in the Box hash brown","1",150,2,17,9],["fcbreast","Fried chicken breast","1 piece",390,39,11,21],["fcthigh","Fried chicken thigh","1 piece",280,19,8,19],["fcleg","Fried chicken drumstick","1 piece",130,12,4,8],["fcwing","Fried chicken wing","1 piece",130,10,3,8],["cfan","Chick-fil-A nuggets","12 count",380,40,16,17],["cfaf","Chick-fil-A waffle fries","medium",420,5,45,24],["bigmac","McDonald's Big Mac","1",590,25,46,34],["mcdbl","McDonald's McDouble","1",400,22,33,20],["mcfry","McDonald's fries","medium",320,5,43,15],["whata","Whataburger (original)","1",590,29,62,25],["burrito","Chipotle chicken burrito","1",1050,60,120,35],["subway","Subway 6-inch turkey","1",280,18,46,4],["taco","Taco Bell crunchy taco","1",170,8,13,10],["pizza","Pepperoni pizza","1 large slice",300,13,34,12],["orangech","Panda Express orange chicken","1 entrée",490,25,51,23],["friedrice","Panda Express fried rice","1 side",520,11,85,16],["shake","Yogurt PB smoothie (yogurt, 1½ cups milk, 2 tbsp PB, banana)","1 smoothie",650,43,60,29],["pbj","PB sandwich (2 slices bread, 2 tbsp PB)","1 sandwich",350,15,35,17]].map(a=>({key:a[0],n:a[1],s:a[2],k:a[3],p:a[4],c:a[5],f:a[6]}));
@@ -699,6 +734,7 @@ function renderFood(){
     `${kl>0?r0(kl).toLocaleString()+" kcal":"Calories done"}${pl>0?" and "+r0(pl)+" g protein":""} to go. `+(diff===0&&h>=19&&kl>400?"Closing the gap tonight: a yogurt PB smoothie is about 650 kcal and 43 g protein.":pl>40?"Make protein the center of your next meal.":"");
   $("meals2").innerHTML=MEALK.map(([m,name])=>{const items=(L.food||[]).filter(i=>i.m===m),mt=items.reduce((s,i)=>s+i.k*i.q,0);
     return `<div class="card mealc"><h3>${name}<span>${r0(mt)} kcal</span></h3>`+items.map(i=>`<div class="fi"><div><div class="nm">${esc(i.n)}</div><div class="sv">${i.q} × ${esc(i.s)}</div></div><div class="mc">${r0(i.k*i.q)} kcal<br><span class="mut">${r1(i.p*i.q)} g P</span></div><button data-del="${esc(i.id)}" aria-label="Remove ${esc(i.n)}">×</button></div>`).join("")+(items.length?`<button class="btn" data-save="${m}" style="margin-top:8px;font-size:14px;min-height:38px">Save as a meal</button>`:"")+`<button class="btn addb" data-add="${m}">+ Add to ${name.toLowerCase()}</button></div>`}).join("");
+  renderAvg();
   renderSuggest();
 }
 function defMeal(){const h=new Date().getHours();return h<11?"b":h<15?"l":h<21?"d":"s"}
@@ -929,7 +965,7 @@ function fixMoney(){const M=state.money=state.money&&typeof state.money==="objec
   state.biz=state.biz&&Array.isArray(state.biz.sessions)&&Array.isArray(state.biz.clients)?state.biz:defBiz();
   state.launch=state.launch&&state.launch.done?state.launch:defLaunch();state.launch.checkins=state.launch.checkins||{}}
 function segInit(id,box){$(id).addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$(box).querySelectorAll(".sub").forEach(s=>s.classList.toggle("on",s.dataset.sub===b.dataset.s));window.scrollTo(0,0)})}
-segInit("mSeg","v-money");segInit("zSeg","v-biz");
+segInit("mSeg","v-money");segInit("zSeg","v-biz");segInit("gSeg","v-guide");
 const clrErr=(ids,err)=>ids.forEach(id=>$(id).addEventListener("input",()=>{$(err).textContent=""}));
 
 function renderAccts(){const M=state.money,tot=M.accts.reduce((s,a)=>s+(+a.bal||0),0),debt=M.cards.reduce((s,c)=>s+(+c.bal||0),0);
@@ -1063,6 +1099,7 @@ const IDEAS={Journey:[["Day 1 vs today: where I started at 150 lb","carousel"],[
  Growth:[["I tried the viral 'fix your life in 1 day' exercise","vo"],["The system I use to plan my week in 30 minutes","carousel"],["How I'm working full-time, doing an MBA and bulking","vo"],["Comfort zone ladder: how an introvert is learning to film himself","talk30"],["5 books that changed how I think","carousel"],["My anti-vision: the life I refuse to live","talk60"]],
  Lifestyle:[["A realistic day in my life: 9–5 analyst, gym, side business","text"],["My Sunday reset routine","text"],["Night routine for better sleep (and better gains)","vo"],["What's in my gym bag / desk setup","text"],["Houston spots I eat at that fit a bulk","text"]],
  Money:[["How I budget as a 20-something building a business","carousel"],["Paying off credit cards while bulking on a budget","vo"],["Cheapest high-protein foods, ranked","carousel"],["How I'm starting a business without quitting my job","talk30"],["What I track every week: body, money, business","carousel"]],
+Style:[["Old money capsule wardrobe on a budget","carousel"],["3 outfits, 1 navy blazer","text"],["Thrift haul: old money pieces under $100","vo"],["Getting ready: grooming routine","text"],["Dressing well while bulking (fit tips)","talk30"]],
  Mindset:[["Introvert building a fitness page: why I'm doing it anyway","talk30"],["Never miss twice: my rule for bad days","vo"],["My Sunday reset in 30 minutes","text"],["What discipline actually looks like on a tired night","vo"],["What I'd tell myself at 150 lb","talk60"]]};
 const HOOKS=["I'm an analyst, so I tracked every calorie of my bulk. Here's what happened.","Day {n} of becoming the person I said I'd be.","If you're a hardgainer, stop doing this.","What I eat in a day to gain weight with a desk job.","I built my own app to keep myself accountable.","195 lb by my birthday. Here's this week's update.","The one change that finally made me grow.","No gym? Here's my garage version."];
 let ciCat="Journey";
@@ -1183,6 +1220,40 @@ $("bPhases").addEventListener("click",e=>{const d=e.target.closest("[data-bd]"),
 $("bWeek").addEventListener("click",e=>{const d=e.target.closest("[data-bd]");if(!d)return;const B=fixBuild();B.done[d.dataset.bd]=true;delete B.star[d.dataset.bd];renderBuild();queue()});
 $("bThink").addEventListener("input",e=>{const t=e.target.closest("[data-bt]");if(!t)return;fixBuild().ans[t.dataset.bt]=t.value.slice(0,1500);queue()});
 ["bGoal","bOnline","bInp"].forEach(id=>$(id).addEventListener("input",e=>{const n=parseFloat(e.target.value);fixBuild()[id]=n>0?n:undefined;renderBMath();queue()}));
+/* ---- STYLE, SELF-CARE, HOBBIES ---- */
+const CAPSULE=[["White oxford shirt"],["Light blue oxford shirt"],["Navy or cream polo (knit or piqué)"],["Crewneck sweater (navy, cream or grey)"],["Quarter-zip or cable knit"],["Navy blazer"],["Chinos: khaki and navy"],["Dark wash jeans, straight fit"],["Grey wool or flannel trousers"],["White leather sneakers"],["Brown loafers"],["Brown leather belt"],["Simple watch (leather or steel strap)"],["Overcoat or chore/field jacket"],["Plain white and navy T-shirts (good fabric)"]];
+const OUTFITS=[["Weekend","Cream cable knit + dark jeans + brown loafers + watch"],["Smart casual","Light blue oxford (sleeves rolled) + khaki chinos + white sneakers"],["Date night","Navy polo + grey trousers + brown loafers + belt"],["Office","White oxford + navy blazer + navy chinos + loafers"],["Cold day","Crewneck over oxford collar + chinos + overcoat"],["Summer","Linen shirt + light chinos or shorts + loafers, no socks"]];
+const SHOTS=[["Walking shot on a quiet street (burst mode)"],["Coffee shop: you at a window table with a book"],["Detail shot: watch, cuff and hand on a coffee cup"],["Mirror fit check: full outfit, clean background"],["Seated on steps or a bench, looking away"],["Bookstore or library aisle"],["Park or garden walk (Hermann Park, Discovery Green)"],["Golf range or tennis court"],["Getting ready: buttoning a shirt, adjusting a collar"],["Flat lay of an outfit on the bed"],["Golden hour portrait, 2x lens"],["Gym-to-office contrast: same day, two looks"]];
+const CARE=[["am","Morning skin: cleanse, moisturize, SPF"],["pm","Night skin: cleanse, moisturize"],["outside","10+ minutes outside, no phone"],["journal","5 minutes journaling or gratitude"],["unplug","Screens off 30 minutes before bed"],["groom","Grooming check: nails, beard, hair, fresh clothes"]];
+const GROOM=[["haircut","Haircut",18],["beard","Beard or lineup trim",7],["nails","Nails",7],["sheets","Wash sheets and towels",7],["shoes","Clean shoes",14]];
+const HOBBIES=[["photo","Photography","Learn your phone camera and Lightroom. Free: YouTube tutorials. Feeds your content directly."],["chess","Chess","chess.com or Lichess, free. Puzzles daily, one game a day."],["golf","Golf","Start at a driving range with a lesson video. Fits the old money look."],["tennis","Tennis","Free public courts. Learn the forehand first from YouTube."],["cook","Cooking","Master 5 high-protein meals. Great for your bulk and content."],["read","Reading","10 pages a day. Library app (Libby) is free."],["write","Writing","One short essay a week. Becomes your newsletter."],["piano","Piano or guitar","Free apps and YouTube. 15 minutes a day."],["lang","A language","Duolingo plus a podcast. Spanish is useful in Houston."],["swim","Swimming","Great recovery cardio. Learn efficient freestyle."]];
+function fixLife(){const S=state.life=state.life&&typeof state.life==="object"?state.life:{};["cap","shots","care","groom","hob"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]={}});if(!Array.isArray(S.sessions))S.sessions=[];return S}
+function renderLife(){const S=fixLife(),t=ymd(today()),C=S.care[t]||{};
+  const own=CAPSULE.filter((_,i)=>S.cap[i]).length;$("capCount").textContent=`${own} of ${CAPSULE.length} owned.`;
+  $("capList").innerHTML=CAPSULE.map(([n],i)=>`<button class="chk${S.cap[i]?" on":""}" data-cap="${i}"><i></i><div><b>${esc(n)}</b></div></button>`).join("");
+  $("outfits").innerHTML=OUTFITS.map(([k,v])=>`<div class="lrow"><span><b>${k}</b><br><span class="small mut">${esc(v)}</span></span></div>`).join("");
+  $("shots").innerHTML=SHOTS.map(([n],i)=>`<button class="chk${S.shots[i]?" on":""}" data-shot="${i}"><i></i><div><b>${esc(n)}</b></div></button>`).join("");
+  $("careDate").textContent="Today, "+today().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
+  $("careList").innerHTML=CARE.map(([k,n])=>`<button class="chk${C[k]?" on":""}" data-care="${k}"><i></i><div><b>${esc(n)}</b></div></button>`).join("");
+  let st=0,d=today();if(!(S.care[ymd(d)]&&Object.values(S.care[ymd(d)]).filter(Boolean).length>=4))d=addD(d,-1);while(S.care[ymd(d)]&&Object.values(S.care[ymd(d)]).filter(Boolean).length>=4){st++;d=addD(d,-1)}
+  $("careStreak").textContent=st?`${st}-day streak (4+ a day)`:"Do 4 a day to start a streak";
+  $("groom").innerHTML=GROOM.map(([k,n,every])=>{const last=S.groom[k],left=last?every-dd(parse(last),today()):0;return `<div class="lrow"><span><b>${n}</b><br><span class="small ${left<=0?"":"mut"}" style="${left<=0?"color:var(--coral)":""}">${last?(left<=0?"Due now":"Next in "+left+" day"+(left===1?"":"s")):"Not logged yet"} · every ${every} days</span></span><button class="xbtn" data-groom="${k}">Done today</button></div>`}).join("");
+  const picks=Object.keys(S.hob).filter(k=>S.hob[k]);
+  $("hobPick").innerHTML=HOBBIES.map(([k,n,how])=>`<div class="btask${S.hob[k]?" done hp":""}" style="grid-template-columns:40px minmax(0,1fr)"><button class="bchk" data-hob="${k}" aria-pressed="${!!S.hob[k]}" aria-label="Pick ${esc(n)}"><i></i></button><details><summary>${esc(n)}</summary><p class="small" style="margin:6px 0 0">${esc(how)}</p></details></div>`).join("");
+  $("hbSel").innerHTML=picks.length?picks.map(k=>`<option value="${k}">${esc(HOBBIES.find(h=>h[0]===k)[1])}</option>`).join(""):'<option value="">Pick a hobby above first</option>';
+  const since=ymd(addD(today(),-29));$("hbStats").innerHTML=picks.map(k=>{const ss=S.sessions.filter(x=>x.h===k&&x.d>=since),m=ss.reduce((a,x)=>a+x.m,0),last=S.sessions.filter(x=>x.h===k).slice(-1)[0];return `<div class="lrow"><span><b>${esc(HOBBIES.find(h=>h[0]===k)[1])}</b><br><span class="small mut">${ss.length} session${ss.length===1?"":"s"} · ${m} min in 30 days${last&&last.n?" · last: "+esc(last.n):""}</span></span></div>`}).join("")}
+$("capList").addEventListener("click",e=>{const b=e.target.closest("[data-cap]");if(!b)return;const S=fixLife();S.cap[b.dataset.cap]=!S.cap[b.dataset.cap];renderLife();queue()});
+$("shots").addEventListener("click",e=>{const b=e.target.closest("[data-shot]");if(!b)return;const S=fixLife();S.shots[b.dataset.shot]=!S.shots[b.dataset.shot];renderLife();queue()});
+$("careList").addEventListener("click",e=>{const b=e.target.closest("[data-care]");if(!b)return;const S=fixLife(),t=ymd(today());S.care[t]=S.care[t]||{};S.care[t][b.dataset.care]=!S.care[t][b.dataset.care];renderLife();queue()});
+$("groom").addEventListener("click",e=>{const b=e.target.closest("[data-groom]");if(!b)return;fixLife().groom[b.dataset.groom]=ymd(today());renderLife();queue()});
+$("hobPick").addEventListener("click",e=>{const b=e.target.closest("[data-hob]");if(!b)return;const S=fixLife(),k=b.dataset.hob;if(!S.hob[k]&&Object.values(S.hob).filter(Boolean).length>=3){b.closest(".btask").querySelector("summary").textContent="Max 3 hobbies at a time";setTimeout(renderLife,1200);return}S.hob[k]=!S.hob[k];renderLife();queue()});
+$("hbAdd").onclick=()=>{const S=fixLife(),h=$("hbSel").value,m=parseInt($("hbMin").value)||20;if(!h)return;S.sessions.push({d:ymd(today()),h,m:Math.min(600,m),n:$("hbNote").value.trim().slice(0,100)});$("hbMin").value="";$("hbNote").value="";renderLife();queue()};
+/* ---- AVERAGE MACROS ---- */
+function renderAvg(){const box=$("avgBox");if(!box)return;const days=[];for(let i=1;i<=7;i++){const L=state.logs[ymd(addD(today(),-i))];if(L&&L.food&&L.food.length)days.push(totals(L))}
+  if(!days.length){box.innerHTML='<h3>7-day average</h3><p class="small mut" style="margin:0">Shows once you\'ve logged food on past days.</p>';return}
+  const a=k=>days.reduce((s,x)=>s+x[k],0)/days.length,K=a("k"),P=a("p"),Cc=a("c"),F=a("f"),row=(n,v,t,u,min)=>{const ok=v>=t*0.95&&(min||v<=t*1.1);return `<div class="lrow"><span>${n}</span><span><b>${Math.round(v).toLocaleString()}${u}</b> <span class="small mut">/ ${t.toLocaleString()}${u}</span> <span class="small" style="color:${ok?"var(--ok)":"var(--coral)"}">${v<t*0.95?"low":ok?"on target":"high"}</span></span></div>`};
+  box.innerHTML=`<h3>7-day average</h3><p class="small mut" style="margin:0 0 4px">Across ${days.length} logged day${days.length===1?"":"s"} (not counting today).</p>`+row("Calories",K,KCAL(),"")+row("Protein",P,170," g",1)+row("Carbs",Cc,460," g")+row("Fat",F,95," g")+
+  (F>110?'<p class="small" style="margin:8px 0 0">Fat is running high. Swap some fried food for grilled and add rice or potatoes to keep calories up.</p>':Cc<400?'<p class="small" style="margin:8px 0 0">Carbs are low. Rice, oats, potatoes and fruit fuel training.</p>':"")}
 /* ---- routing ---- */
 function route(){const v=(location.hash||"#today").slice(1);const ok=["today","train","food","progress","guide","week","money","biz"].includes(v)?v:"today";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+ok));
