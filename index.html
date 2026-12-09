@@ -316,7 +316,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 28 · Dec 8</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 29 · Dec 8</p></div>
 </section>
 
 <style>
@@ -413,7 +413,7 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
   </div>
   <div class="sub" data-sub="content">
     <div class="card"><h2>Grow the page</h2><div class="stats" id="cStats"></div>
-      <p class="small mut" style="margin:10px 0 0">Your angle: the analyst who builds muscle naturally around a 9–5. Show the data, document the work, and step a little further out of your comfort zone each week.</p></div>
+      <p class="small mut" style="margin:10px 0 0">Your angle: becoming who you said you\'d be. Fitness is the proof, growth is the method. Share the data, the habits, the money and the mindset, and step a little further out of your comfort zone each week.</p></div>
     <div class="card"><h3>This week's posts</h3><p class="small mut" style="margin:0 0 6px" id="cWk"></p><div id="cPlan"></div></div>
     <div class="card"><h3>Comfort zone ladder</h3><p class="small mut" style="margin:0 0 8px">Do 3 posts at your current level, then move up a rung. Going back down on a rough week is fine.</p><div id="cLadder"></div></div>
     <div class="card"><h3>Log a post</h3>
@@ -1055,11 +1055,14 @@ $("lCheck").addEventListener("input",e=>{state.launch.checkins[lWeek()]=e.target
 /* ---- CONTENT ---- */
 const CFMT=[["text","Clip with text on screen",1],["carousel","Carousel / data post",1],["vo","Voiceover clip",2],["face","On camera, no talking",3],["talk30","Talking to camera, under 30 s",4],["talk60","Talking to camera, 60 s+",5],["live","Story Q&A or Live",6],["public","Filmed talking in the gym",7],["collab","Collab with another creator",8]];
 const LADDER=[[1,"Text on screen or carousel","Training clip with captions, or a slide post of your numbers"],[2,"Voiceover","Record your voice over clips after the workout"],[3,"Your face, no talking","Posing check-in, reactions, a nod at the end of a set"],[4,"Talk to camera, under 30 s","Retakes allowed. One tip or one update"],[5,"Talk to camera, 60 s+","Weekly check-in in your own words"],[6,"Story Q&A or Live","Answer follower questions in real time"],[7,"Talk on camera in the gym","Film yourself explaining a set with people around"],[8,"Collab","Train with or interview another creator or a client"]];
-const CPLAN=[[0,"Sun","Becoming John'te weekly check-in","Scale average, wins, one lesson","vo"],[2,"Tue","Training clip","One set, one cue on screen","text"],[4,"Thu","Data post","A chart from your app: weight, lifts or food","carousel"],[6,"Sat","Food or lifestyle","What I eat in a day, meal prep, garage session","text"]];
+const CPLAN=[[0,"Sun","Becoming John'te weekly check-in","Scale average, wins, one lesson","vo"],[2,"Tue","Training clip","One set, one cue on screen","text"],[4,"Thu","Data post","A chart from your app: weight, lifts or food","carousel"],[6,"Sat","Lifestyle or growth","Day in my life, routines, money, a lesson or a book","text"]];
 const IDEAS={Journey:[["Day 1 vs today: where I started at 150 lb","carousel"],["Why I'm bulking to 195 by my birthday","vo"],["My first week of Becoming John'te, honest","vo"],["Hardgainer to coach: the short version","talk30"],["What a 9–5 analyst's training week looks like","text"]],
  Data:[["I built my own app to track my bulk","vo"],["My weight trend vs my goal line, week by week","carousel"],["How I decide when to add calories","carousel"],["What 3,365 calories looks like in a day","text"],["Every lift I track and why","carousel"]],
  Training:[["Machine-only upper day: full workout","text"],["The cue that fixed my lateral raises","talk30"],["Garage workout with just dumbbells and a pull-up bar","text"],["FST-7 finisher: what it is and how I use it","vo"],["How I know when to add weight (double progression)","carousel"]],
  Food:[["What I eat in a day to gain weight on a 9–5","text"],["Bulking oatmeal: 800 calories in one bowl","text"],["Cheap high-protein grocery haul","vo"],["How I hit 170 g protein without protein powder","carousel"],["Fast food that fits a bulk","carousel"]],
+ Growth:[["I tried the viral 'fix your life in 1 day' exercise","vo"],["The system I use to plan my week in 30 minutes","carousel"],["How I'm working full-time, doing an MBA and bulking","vo"],["Comfort zone ladder: how an introvert is learning to film himself","talk30"],["5 books that changed how I think","carousel"],["My anti-vision: the life I refuse to live","talk60"]],
+ Lifestyle:[["A realistic day in my life: 9–5 analyst, gym, side business","text"],["My Sunday reset routine","text"],["Night routine for better sleep (and better gains)","vo"],["What's in my gym bag / desk setup","text"],["Houston spots I eat at that fit a bulk","text"]],
+ Money:[["How I budget as a 20-something building a business","carousel"],["Paying off credit cards while bulking on a budget","vo"],["Cheapest high-protein foods, ranked","carousel"],["How I'm starting a business without quitting my job","talk30"],["What I track every week: body, money, business","carousel"]],
  Mindset:[["Introvert building a fitness page: why I'm doing it anyway","talk30"],["Never miss twice: my rule for bad days","vo"],["My Sunday reset in 30 minutes","text"],["What discipline actually looks like on a tired night","vo"],["What I'd tell myself at 150 lb","talk60"]]};
 const HOOKS=["I'm an analyst, so I tracked every calorie of my bulk. Here's what happened.","Day {n} of becoming the person I said I'd be.","If you're a hardgainer, stop doing this.","What I eat in a day to gain weight with a desk job.","I built my own app to keep myself accountable.","195 lb by my birthday. Here's this week's update.","The one change that finally made me grow.","No gym? Here's my garage version."];
 let ciCat="Journey";
@@ -1132,8 +1135,8 @@ const BPH=[
   ["tax","Set aside 25–30% of every sale","Move it to savings the day you get paid. Track it in Money."],
   ["insure","Keep trainer insurance for your side clients","Only needed while you train people in person. Usually $150–250 a year."]]},
  {t:"2 · Build the audience",w:"Weeks 1–8",items:[
-  ["niche","Write who you help in one sentence","Example: \"I help busy professionals and hardgainers build muscle naturally around a 9–5, using data.\""],
-  ["pillars","Pick 3–4 content pillars","For you: the journey (Becoming John'te), data and tracking, training on a schedule, food and bulking on a budget."],
+  ["niche","Write who you help in one sentence","Example: \"I help busy 20-somethings become who they said they\'d be: stronger, more disciplined and building something of their own, around a 9–5.\""],
+  ["pillars","Pick 3–4 content pillars","For you: Fitness (training, food, the bulk), Growth (discipline, mindset, being an introvert putting yourself out there), Lifestyle (routines, a day in your life) and Money and career (budgeting, building a business on the side). Every post ties back to \"becoming.\""],
   ["post8","Post 4x a week for 8 weeks","Use Biz → Content. The first 8 weeks are about finding what resonates, not going viral."],
   ["long","Write one longer piece a week","A newsletter or long caption that goes deep on one idea, then cut it into short posts. This is the Dan Koe model."],
   ["email","Start an email list now","Kit (formerly ConvertKit) is free for small lists. Your email list is the audience you own; social platforms can change overnight."],
@@ -1141,7 +1144,7 @@ const BPH=[
   ["review","Review your numbers monthly","Which posts got saves, shares and follows? Do more of those."]]},
  {t:"3 · Your first product",w:"Weeks 6–12",items:[
   ["ask","Ask your audience what they struggle with","Polls, question stickers and DMs. Their exact words become your product and sales page."],
-  ["pick","Pick one first product","Likely an 8-week \"Hardgainer to Strong\" program: workouts, meal plan, how to track progress. About $29–49."],
+  ["pick","Pick one first product","Start where your proof is strongest: an 8-week \"Hardgainer to Strong\" program (~$29–49). Growth products can follow: a weekly reset and goal-setting system (Notion or PDF), or a \"Becoming\" tracker template like the app you built."],
   ["presell","Pre-sell to 10 people before finishing it","If 10 people pay or commit, build it. If not, adjust the offer. This saves you weeks of building the wrong thing."],
   ["mvp","Build version 1 in 2 weeks","A clean PDF or Notion template is enough. Done beats perfect; improve it with feedback."],
   ["salespage","Write the sales page","Who it's for, the result, what's inside, your story, testimonials, price, guarantee."],
