@@ -352,7 +352,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 35 · Dec 9</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 36 · Dec 10</p></div>
 </section>
 
 <style>
@@ -470,8 +470,8 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
     <div class="card focus"><h3>Manager's note</h3><p id="lNote" style="margin:4px 0 8px"></p><div id="lNext"></div></div>
     <div id="lPhases"></div>
     <div class="card"><h2>Weekly check-in</h2><p class="small mut" style="margin-top:-4px">Every Sunday: what you got done, what's blocking you, your one priority for next week. Bring it to Claude and adjust.</p><label class="small mut" for="lCheck" id="lCheckLbl"></label><textarea id="lCheck" rows="5" maxlength="1500"></textarea></div>
-    <div class="card"><h2>The offer</h2><ul class="small" style="margin:0;padding-left:18px"><li><b>Who:</b> e-commerce and retail brands with a customer support team</li><li><b>What:</b> support reporting they actually use: volume, first response time, resolution time, CSAT, backlog, by channel and agent</li><li><b>Starter build:</b> $1,500–$3,000 one time</li><li><b>Monthly support:</b> $500–$1,000</li><li><b>Warm-up client:</b> one local business at a discount, for a testimonial</li></ul></div>
-    <div class="card"><h2>Ground rules</h2><ul class="small" style="margin:0;padding-left:18px"><li>Confirm your employer's side-work policy before taking a client</li><li>Nothing from your day job: no data, files, report designs or contacts</li><li>No work for your employer's competitors</li><li>No startup costs on credit cards</li><li>Set aside 25–30% of business income for taxes</li></ul></div>
+    <div class="card"><h2>The offer</h2><ul class="small" style="margin:0;padding-left:18px"><li><b>Who:</b> local service businesses: home services, med spas, salons, dentists, cleaners</li><li><b>What:</b> a simple website, Google Business Profile, online booking, automatic follow-up and review requests, and a monthly results report</li><li><b>Setup:</b> $300–$500 one time</li><li><b>Monthly:</b> $150–$250 for hosting, updates and automation</li><li><b>First 2 clients:</b> discounted, in exchange for testimonials</li><li><b>Later add-on:</b> branded client apps for trainers and gyms</li></ul></div>
+    <div class="card"><h2>Ground rules</h2><ul class="small" style="margin:0;padding-left:18px"><li>Don't serve your employer's competitors, vendors or customers</li><li>Nothing from your day job: no data, files, report designs or contacts</li><li>No work for your employer's competitors</li><li>No startup costs on credit cards</li><li>Set aside 25–30% of business income for taxes</li></ul></div>
   </div>
 </section>
 
@@ -1132,11 +1132,11 @@ clrErr(["zcN"],"zcErr");
 $("zClients").addEventListener("click",e=>{const b=e.target.closest("[data-zcx]");if(!b)return;state.biz.clients.splice(+b.dataset.zcx,1);save();renderBiz()});
 
 const LPH=[
- {t:"Phase 1 · Foundation",end:1,items:[["handbook","Read your employer's handbook on side work and conflicts of interest"],["goals","Set weekly hours and a first-year income goal"],["name","Pick a business name and check the .com is free"],["oneline","Write your offer in one sentence"],["email","Set up a free business email"],["linkedin","Update your LinkedIn headline to the offer"]]},
- {t:"Phase 2 · Build your proof",end:4,items:[["data","Create a sample support dataset (made-up tickets; Claude can generate it)"],["dash","Build the sample support dashboard in Power BI"],["auto","Build one automation demo, like a weekly KPI email"],["video","Record a 2-minute walkthrough video"],["page","Make a one-page site or portfolio page with the video and offer"]]},
- {t:"Phase 3 · Warm-up client",end:6,items:[["pitchlocal","Offer a discounted build to one local business"],["deliver1","Deliver the project on time"],["testimonial","Get a written testimonial"],["pricing","Lock in pricing for the starter build and monthly support"],["contract","Make a simple agreement and invoice template"]]},
- {t:"Phase 4 · Outreach",end:10,items:[["list","Build a list of 50 e-commerce brands with support teams"],["msg","Write your outreach message (Claude can help)"],["send10a","Send 10 personalized messages (week 1)"],["send10b","Send 10 more (week 2)"],["send10c","Send 10 more (week 3)"],["post","Post your work on LinkedIn once a week"]]},
- {t:"Phase 5 · First paid client",end:13,items:[["script","Prepare a discovery call script"],["calls","Hold 3 discovery calls"],["close","Land your first paid client"],["register","Register a DBA or LLC and open a business bank account"],["retainer","Turn the project into a monthly retainer"],["referral","Ask for a referral"]]}];
+ {t:"Phase 1 · Foundation",end:1,items:[["niche","Pick one niche to start (for example home services, med spas or salons)"],["goals","Set weekly hours and a first-year income goal"],["name","Pick a business name and check the .com is free"],["oneline","Write your offer in one sentence"],["email","Set up a free business email"],["pricing","Set your starter prices: setup fee and monthly plan"]]},
+ {t:"Phase 2 · Build your proof",end:3,items:[["mysite","Build your own business website"],["demo1","Build a demo site for a made-up business in your niche"],["demo2","Build a second demo site"],["auto","Set up a booking and review-request automation demo"],["video","Record a 2-minute demo video"]]},
+ {t:"Phase 3 · First clients",end:6,items:[["warm","Tell 20 people in your network what you do"],["disc","Land 2 discounted clients for testimonials"],["deliver","Deliver both projects on time"],["gbp","Set up or fix their Google Business Profiles"],["testimonial","Collect written testimonials and before/after results"]]},
+ {t:"Phase 4 · Outreach",end:10,items:[["list","Build a list of 50 local businesses with weak websites or few reviews"],["audit","Make your free 2-minute audit video template"],["out1","Contact 10 businesses (week 1)"],["out2","Contact 10 more (week 2)"],["out3","Contact 10 more (week 3)"],["group","Join one local business group (Chamber, BNI, Facebook)"]]},
+ {t:"Phase 5 · Recurring income",end:13,items:[["paid3","Sign 3 paying monthly clients"],["register","Register a DBA or LLC and open a business bank account"],["tax","Set aside 25–30% of income for taxes"],["process","Write an onboarding checklist so each client is faster"],["referral","Start a referral reward: one free month per signup"]]}];
 const lWeek=()=>Math.max(1,Math.floor(dd(parse(state.launch.start),today())/7)+1);
 function renderLaunch(){const L=state.launch,all=LPH.flatMap(p=>p.items),dn=all.filter(([id])=>L.done[id]).length,pct=Math.round(dn/all.length*100),wk=lWeek();
   $("lPct").textContent=pct+"%";$("lBar").style.width=pct+"%";$("lWeek").textContent=`Week ${Math.min(wk,13)} of 13 · ${dn} of ${all.length} done`;
