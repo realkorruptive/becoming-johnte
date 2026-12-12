@@ -352,7 +352,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 36 · Dec 10</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 37 · Dec 11</p></div>
 </section>
 
 <style>
@@ -389,8 +389,23 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
 
 <!-- MONEY -->
 <section class="view" id="v-money">
-  <div class="seg" id="mSeg"><button data-s="acct" class="on">Accounts</button><button data-s="credit">Credit</button><button data-s="budget">Budget</button></div>
-  <div class="sub on" data-sub="acct">
+  <div class="seg" id="mSeg"><button data-s="free" class="on">Plan</button><button data-s="acct">Accounts</button><button data-s="credit">Credit</button><button data-s="budget">Budget</button></div>
+  <div class="sub on" data-sub="free">
+    <div class="card focus"><div class="mut small">The goal</div><h2 style="color:#f5ede3;margin:2px 0 6px">Debt down → my own place</h2>
+      <p style="margin:0" id="frHead"></p><div class="prog" style="background:rgba(255,255,255,.2);margin-top:10px"><i id="frBar"></i></div><p class="small mut" style="margin:6px 0 0" id="frSub"></p></div>
+    <div class="card"><h3>Your numbers</h3>
+      <div class="fl"><div><label for="frPay">Total to cards / month ($)</label><input id="frPay" type="number" inputmode="decimal" placeholder="1095"></div><div><label for="frSave">Saved for move-out ($)</label><input id="frSave" type="number" inputmode="decimal" placeholder="0"></div>
+      <div><label for="frSaveMo">Add to move-out fund / month ($)</label><input id="frSaveMo" type="number" inputmode="decimal" placeholder="200"></div><div><label for="frRent">Rent you're aiming for ($)</label><input id="frRent" type="number" inputmode="decimal" placeholder="1100"></div></div>
+      <div id="frOut" style="margin-top:12px"></div></div>
+    <div class="card"><h3>Eating-out tracker</h3><p class="small mut" style="margin:0 0 6px">Log what you spend on fast food and restaurants. Every dollar under your weekly budget goes to the cards.</p>
+      <div class="fl"><div><label for="foAmt">Spent ($)</label><input id="foAmt" type="number" inputmode="decimal" placeholder="14.50"></div><div><label for="foWhere">Where</label><input id="foWhere" type="text" maxlength="40" placeholder="Chick-fil-A"></div><div><label for="foBud">Weekly budget ($)</label><input id="foBud" type="number" inputmode="decimal" placeholder="60"></div></div>
+      <button class="btn pri" id="foAdd" style="margin-top:10px">Log it</button><div id="foStats" style="margin-top:12px"></div><div id="foList"></div></div>
+    <div class="card"><h3>Extra payments</h3><p class="small mut" style="margin:0 0 6px">Anything above the minimums: food savings, side income, a 3rd paycheck.</p>
+      <div class="fl"><div><label for="xpAmt">Amount ($)</label><input id="xpAmt" type="number" inputmode="decimal"></div><div><label for="xpCard">Card</label><input id="xpCard" type="text" maxlength="30" placeholder="BofA"></div></div>
+      <button class="btn" id="xpAdd" style="margin-top:10px">Log extra payment</button><div id="xpStats" style="margin-top:10px"></div></div>
+    <div id="frPhases"></div>
+  </div>
+  <div class="sub" data-sub="acct">
     <div class="card"><div class="mut small">Total across accounts</div><div class="num big" id="mTotal">$0.00</div><div class="small mut" id="mNet"></div></div>
     <div class="card"><h2>Accounts</h2><p class="small mut" style="margin-top:-4px">Savings, checking and retirement. Update balances at your Sunday reset.</p><div id="acList"></div>
       <div class="fl"><div style="grid-column:1/-1"><label for="acN">Account name</label><input id="acN" type="text" maxlength="40" placeholder="High-yield savings"></div>
@@ -1076,7 +1091,7 @@ function renderBudget(){const B=state.budget,cards=state.money.cards.filter(c=>c
     if(!base.short&&!base.capped&&base.months>sim.months)h+=`<p class="small mut" style="margin:12px 0 0">Paying only minimums: about ${base.months} months and ${fm(base.interest)} in interest. This plan saves about ${fm(base.interest-sim.interest)}.</p>`;
     else if(base.capped)h+=`<p class="small mut" style="margin:12px 0 0">Paying only minimums would take decades.</p>`}
   $("bPlan").innerHTML=h}
-function renderMoneyAll(){fixMoney();renderAccts();renderCards();renderCredit();renderBudget()}
+function renderMoneyAll(){fixMoney();renderAccts();renderCards();renderCredit();renderBudget();renderFree()}
 
 /* money events */
 $("acAdd").onclick=()=>{const n=$("acN").value.trim().slice(0,40),b=parseFloat($("acB").value),g=parseFloat($("acG").value);if(!n){$("acErr").textContent="Enter an account name.";return}if(isNaN(b)){$("acErr").textContent="Enter the balance.";return}
@@ -1346,6 +1361,60 @@ $("lgForm").addEventListener("submit",async e=>{e.preventDefault();const em=$("l
 $("lgForgot").onclick=async()=>{const em=$("lgEmail").value.trim();if(!em){authMsg("Type your email first, then tap Forgot password.",1);return}try{await firebase.auth().sendPasswordResetEmail(em);authMsg("Reset email sent. Check your inbox.")}catch(err){authMsg(authErr(err),1)}};
 $("lgSkip").onclick=()=>{localStorage.setItem("bj-offline","1");showLogin(false)};
 document.addEventListener("click",e=>{if(e.target.id==="signOut"){firebase.auth().signOut();localStorage.setItem("bj-offline","1")}if(e.target.id==="signIn"){localStorage.removeItem("bj-offline");showLogin(true)}});
+/* ---- DEBT-FREE → OWN PLACE ---- */
+const FRPH=[
+ {t:"1 · Stop the bleeding",w:"This week",items:[
+  ["fr_freeze","Stop putting anything on the cards","Use your debit card for everything. Take the cards out of Apple Pay and your browser so it's not automatic. Keep them open: closing them hurts your credit."],
+  ["fr_auto","Autopay the minimum on all 3 cards","One missed payment costs a late fee and can drop your score a lot, which makes renting harder. Set it in each card's app."],
+  ["fr_past","Clear anything past due (BofA)","Past-due amounts get reported to the credit bureaus after 30 days. Pay it first."],
+  ["fr_food","Set a weekly eating-out budget","Start with $60 a week. Log every meal out in the tracker above. Fast food is the easiest place to find $300–500 a month."],
+  ["fr_prep","Meal prep on Sunday","Chicken or beef, rice, eggs, oats, tuna. Cheaper than fast food and better for your bulk (more protein, less fat)."],
+  ["fr_subs","Cancel subscriptions you don't use","Check your bank app for recurring charges. Every $15 counts."]]},
+ {t:"2 · Lower what it costs",w:"This month",items:[
+  ["fr_nfcu","Ask Navy Federal about the Southwest balance","Say: \"I'd like to move my Chase Southwest balance. What balance transfer or debt consolidation loan options do I qualify for?\" Federal credit unions are generally capped at 18% APR."],
+  ["fr_chase","Call Chase for a lower rate","Say: \"I'm paying this down and have autopay on. Can you lower my APR, or do you have a hardship program?\""],
+  ["fr_nfcc","If both say no, try a nonprofit Debt Management Plan","An NFCC member agency (nfcc.org) can often lower card rates a lot for a small monthly fee. Avoid \"debt settlement\" companies."],
+  ["fr_report","Pull your free credit reports","annualcreditreport.com. Check for errors and anything you don't recognize. Landlords will see the same thing."]]},
+ {t:"3 · Attack the balances",w:"Months 1–12",items:[
+  ["fr_bofa","Pay off the BofA card first","It's the smallest. Clearing it is a quick win and frees up its minimum for the next card."],
+  ["fr_sw","Then the Southwest card (highest rate)","Every extra dollar goes here after BofA. At 26.74% it costs the most every month."],
+  ["fr_amex","Then the Navy Federal card","Last because it has the lowest rate."],
+  ["fr_extra","Send every windfall to the cards","3rd-paycheck months, tax refund, raises, bonuses, training clients, selling things you don't use. Log them as extra payments."]]},
+ {t:"4 · Get apartment-ready",w:"As you go",items:[
+  ["fr_util","Get card use under 50%, then 30%","Landlords check your credit. Lower balances raise your score fast. Watch it on the Credit tab."],
+  ["fr_fund","Build a move-out fund","Plan on about 3x your rent: first month, deposit, application fees, utility deposits, basic furniture. Keep it in savings, separate from the emergency fund."],
+  ["fr_rent","Pick a rent you can really afford","Many apartments want income of 3x rent. On about $3,550 a month take-home, aim around $1,000–1,150, utilities included if you can."],
+  ["fr_docs","Get your paperwork ready","Last 2–3 pay stubs, ID, bank statements and references. Ask for your credit score before you apply so there are no surprises."],
+  ["fr_room","Consider a roommate or a room rental first","Splitting a 2-bedroom can get you out sooner and cut rent by $400–600 a month, which goes straight to the cards."]]}];
+function fixFree(){const F=state.free=state.free&&typeof state.free==="object"?state.free:{};if(!F.done||typeof F.done!=="object")F.done={};if(!Array.isArray(F.food))F.food=[];if(!Array.isArray(F.extra))F.extra=[];return F}
+function debtSim(cards,pay,months){cards=cards.map(c=>({b:+c.bal||0,r:(+c.apr||22)/1200,l:+c.lim||0}));const out=[];for(let m=1;m<=months;m++){let p=pay;
+  cards.forEach(c=>{if(c.b>0)c.b+=c.b*c.r});cards.forEach(c=>{if(c.b>0){const x=Math.min(c.b,Math.max(25,c.b*0.01+c.b*c.r),p);c.b-=x;p-=x}});
+  [...cards].sort((a,b)=>a.b-b.b).forEach(c=>{if(c.b>0&&p>0){const x=Math.min(p,c.b);c.b-=x;p-=x}});
+  const bal=cards.reduce((s,c)=>s+Math.max(0,c.b),0),lim=cards.reduce((s,c)=>s+c.l,0);out.push({bal,u:lim?bal/lim:0})}return out}
+function renderFree(){const F=fixFree(),M=state.money||{},cards=(M.cards||[]).filter(c=>+c.bal>0),fmt=n=>"$"+Math.round(n).toLocaleString();
+  const debt=cards.reduce((s,c)=>s+(+c.bal||0),0),lim=cards.reduce((s,c)=>s+(+c.lim||0),0),u=lim?debt/lim:0;
+  ["frPay","frSave","frSaveMo","frRent","foBud"].forEach(id=>{if(document.activeElement!==$(id))$(id).value=F[id]??""});
+  const pay=+F.frPay||1095,save=+F.frSave||0,saveMo=+F.frSaveMo||200,rent=+F.frRent||1100,need=rent*3;
+  if(!cards.length){$("frHead").textContent="Add your credit cards on the Credit tab to see your plan.";$("frSub").textContent="";$("frBar").style.width="0%";$("frOut").innerHTML="";}
+  else{const sim=debtSim(cards,pay,120),free=sim.findIndex(x=>x.bal<1),u50=sim.findIndex(x=>x.u<=0.5),fundM=Math.max(0,Math.ceil((need-save)/Math.max(1,saveMo))),ready=Math.max(u50<0?999:u50+1,fundM),rd=new Date(today().getFullYear(),today().getMonth()+ready,1);
+    const lbl=d=>d.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+    $("frHead").innerHTML=ready<999?`Apartment-ready around <b>${lbl(rd)}</b>`:"Add more to the cards each month to see your move-out date";
+    $("frSub").textContent=`${fmt(debt)} on cards · ${Math.round(u*100)}% of limits used · ${fmt(save)} of ${fmt(need)} move-out fund`;
+    $("frBar").style.width=Math.min(100,save/need*100)+"%";$("frBar").style.background="#e7cfa9";
+    $("frOut").innerHTML=`<div class="lrow"><span>Debt-free</span><b>${free<0?"10+ years":lbl(new Date(today().getFullYear(),today().getMonth()+free+1,1))}</b></div><div class="lrow"><span>Cards under 50% used</span><b>${u50<0?"–":lbl(new Date(today().getFullYear(),today().getMonth()+u50+1,1))}</b></div><div class="lrow"><span>Move-out fund (${fmt(need)}) full</span><b>${fundM===0?"Done ✓":lbl(new Date(today().getFullYear(),today().getMonth()+fundM,1))}</b></div>
+    <p class="small mut" style="margin:8px 0 0">"Apartment-ready" means cards under 50% used (better approval odds) and about 3 months' rent saved. Rent of ${fmt(rent)} needs about ${fmt(rent*3)} a month gross income at most complexes.</p>`}
+  const wk=(()=>{const x=today();x.setDate(x.getDate()-x.getDay());return ymd(x)})(),mo=ymd(today()).slice(0,7),bud=+F.foBud||60;
+  const wkS=F.food.filter(x=>x.d>=wk).reduce((s,x)=>s+x.a,0),moS=F.food.filter(x=>x.d.slice(0,7)===mo).reduce((s,x)=>s+x.a,0);
+  $("foStats").innerHTML=`<div class="stats"><div><div class="num" style="color:${wkS>bud?"var(--coral)":"var(--ok)"}">${fmt(wkS)}</div><div class="small mut">this week of ${fmt(bud)}</div></div><div><div class="num">${fmt(moS)}</div><div class="small mut">this month</div></div></div>${wkS<=bud?`<p class="small" style="margin:8px 0 0">${fmt(bud-wkS)} left this week. Whatever's left on Sunday goes to the cards.</p>`:`<p class="small" style="margin:8px 0 0;color:var(--coral)">${fmt(wkS-bud)} over budget this week. Meal prep for the rest of the week.</p>`}`;
+  $("foList").innerHTML=F.food.slice(-5).reverse().map(x=>`<div class="lrow"><span>${esc(x.w||"Eating out")} <span class="small mut">${parse(x.d).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span></span><b>${fmt(x.a)}</b></div>`).join("");
+  const xMo=F.extra.filter(x=>x.d.slice(0,7)===mo).reduce((s,x)=>s+x.a,0),xAll=F.extra.reduce((s,x)=>s+x.a,0);
+  $("xpStats").innerHTML=`<div class="lrow"><span>This month</span><b>${fmt(xMo)}</b></div><div class="lrow"><span>All time</span><b>${fmt(xAll)}</b></div>`;
+  const all=FRPH.flatMap(p=>p.items),dn=all.filter(([id])=>F.done[id]).length;
+  $("frPhases").innerHTML=`<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>Your steps</h3><span class="small mut">${dn}/${all.length} done</span></div><p class="small mut" style="margin:0">Tap a step to see how. Check it off when it's done.</p></div>`+FRPH.map(p=>`<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>${esc(p.t)}</h3><span class="small mut">${p.w} · ${p.items.filter(([id])=>F.done[id]).length}/${p.items.length}</span></div>`+p.items.map(([id,t,how])=>`<div class="btask${F.done[id]?" done":""}" style="grid-template-columns:40px minmax(0,1fr)"><button class="bchk" data-fr="${id}" aria-pressed="${!!F.done[id]}" aria-label="Mark done"><i></i></button><details><summary>${esc(t)}</summary><p class="small" style="margin:6px 0 0">${esc(how)}</p></details></div>`).join("")+`</div>`).join("")}
+["frPay","frSave","frSaveMo","frRent","foBud"].forEach(id=>$(id).addEventListener("input",e=>{const n=parseFloat(e.target.value);fixFree()[id]=n>=0?n:undefined;renderFree();queue()}));
+$("frPhases").addEventListener("click",e=>{const b=e.target.closest("[data-fr]");if(!b)return;const F=fixFree();F.done[b.dataset.fr]=!F.done[b.dataset.fr];renderFree();queue()});
+$("foAdd").onclick=()=>{const a=parseFloat($("foAmt").value);if(!(a>0))return;fixFree().food.push({d:ymd(today()),a:Math.round(a*100)/100,w:$("foWhere").value.trim().slice(0,40)});$("foAmt").value="";$("foWhere").value="";renderFree();queue()};
+$("xpAdd").onclick=()=>{const a=parseFloat($("xpAmt").value);if(!(a>0))return;fixFree().extra.push({d:ymd(today()),a:Math.round(a*100)/100,c:$("xpCard").value.trim().slice(0,30)});$("xpAmt").value="";$("xpCard").value="";renderFree();queue()};
 /* ---- routing ---- */
 function route(){const v=(location.hash||"#today").slice(1);const ok=["today","train","food","progress","guide","week","money","biz"].includes(v)?v:"today";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+ok));
