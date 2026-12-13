@@ -165,6 +165,8 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 </style>
 <!-- FOOD -->
 <section class="view" id="v-food">
+  <div class="seg" id="fSeg"><button data-s="log" class="on">Log</button><button data-s="prep">Meal prep</button></div>
+  <div class="sub on" data-sub="log">
   <div class="card">
     <div class="fhead"><div><h2 style="margin:0" id="fdTitle">Today</h2><div class="mut small" id="fdDate"></div></div><div class="dnav"><button id="fprev" aria-label="Previous day">‹</button><button id="fnext" aria-label="Next day">›</button></div></div>
     <div class="macro"><div class="lab"><span>Calories</span><span><b id="kNow">0</b> / <span class="kcalT">3,365</span></span></div><div class="mbar" id="kBar"><i></i></div></div>
@@ -179,6 +181,20 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <div id="impPrev" class="small" style="margin-top:8px"></div></div>
   <div id="meals2"></div>
   <div class="row" style="margin-bottom:14px"><button class="btn" id="copyY">Copy yesterday's food</button></div>
+  </div>
+  <div class="sub" data-sub="prep">
+    <div class="card"><h2 style="margin:0">Meal prep</h2><p class="small mut" style="margin:6px 0 0">Every meal on your plan: what to weigh, how to cook it, and easy swaps. Tap <b>Log</b> to add it to the day showing on the Log tab (<span id="prepDay">today</span>). If you change anything, use Copy LOG, edit the numbers and paste it on the Log tab.</p></div>
+    <div class="card"><details><summary><b>Sunday prep (about 1 hour)</b></summary>
+      <ol class="small" style="padding-left:20px">
+        <li><b>Chicken:</b> thaw the pouches sealed in cold water, changing the water every 30 min (1–2 hours). Season with salt, pepper, garlic powder and paprika. Bake at 425°F for 20–25 min, until it reads 165°F inside. Rest 5 min and slice. About 8 oz raw makes 6 oz cooked.</li>
+        <li><b>Rice:</b> rinse 4½ cups dry rice. Rice cooker: fill to its 4½-cup line. Stove: 4½ cups rice + 6¾ cups water, bring to a boil, cover, then simmer on low for 18 min and rest 10 min. Makes about 14 cups cooked. Repeat Wednesday night.</li>
+        <li><b>Ground beef:</b> brown 1½ lb of 90/10 for 8–10 min, drain, add taco seasoning and a splash of water, then simmer 2 min.</li>
+        <li><b>Portion with the scale:</b> put an empty container on, press Tare, add 6 oz chicken (170 g) or beef, press Tare again, then add 11 oz rice (316 g, about 2 cups).</li>
+        <li><b>Storage:</b> cooked meat and rice keep 3–4 days in the fridge. Freeze Thursday-and-later portions and move them to the fridge the night before.</li>
+        <li><b>Next batch:</b> move the next chicken pouch from the freezer to the fridge Wednesday night and cook it Thursday.</li>
+      </ol></details></div>
+    <div id="prepList"></div>
+  </div>
   <p class="small mut">Food values are typical averages, and restaurant items are approximate. For anything packaged, check the label and save it as a custom food.</p>
 </section>
 <div class="sheet" id="sheet" aria-hidden="true"><div class="pan" role="dialog" aria-label="Add food">
@@ -209,6 +225,16 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 .tag{font-size:13px;font-weight:700;border-radius:20px;padding:3px 10px;background:var(--line)}.tag.hot{background:var(--coral);color:#fff}.tag.ok{background:var(--ok-s);color:var(--ok)}
 .mf{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:420px){.mf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mf label{font-size:13px;color:var(--mut)}
+</style>
+<style>
+.prep .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.prep h3{margin:0 0 2px;font-size:17px}
+.prep details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.prep summary{font-weight:700;font-size:14px;color:var(--mut);cursor:pointer}
+.prep h4{margin:10px 0 4px;font-size:14px}
+.prep ul,.prep ol{margin:0;padding-left:20px;font-size:14px}.prep li{margin:3px 0}
+.prep code{display:block;white-space:normal;word-break:break-word;font-size:12px;background:var(--line);padding:8px;border-radius:8px;margin-top:8px}
+.prepGrp{margin:18px 4px 6px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 </style>
 <!-- PROGRESS -->
 <section class="view" id="v-progress">
@@ -354,7 +380,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 38 · Dec 11</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 39 · Dec 13</p></div>
 </section>
 
 <style>
@@ -1043,6 +1069,78 @@ function fixMoney(){const M=state.money=state.money&&typeof state.money==="objec
   state.launch=state.launch&&state.launch.done?state.launch:defLaunch();state.launch.checkins=state.launch.checkins||{}}
 function segInit(id,box){$(id).addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$(box).querySelectorAll(".sub").forEach(s=>s.classList.toggle("on",s.dataset.sub===b.dataset.s));window.scrollTo(0,0)})}
 segInit("mSeg","v-money");segInit("zSeg","v-biz");segInit("gSeg","v-guide");
+/* ---- MEAL PREP ---- */
+const PREP=[
+ {id:"bfoat",m:"b",t:"Eggs + PB honey oats",time:"10 min",
+  ing:["4 large eggs","¾ cup old-fashioned oats (60 g dry)","1½ cups water (355 ml)","1 tbsp peanut butter (16 g)","1 tbsp honey (21 g)","1 medium banana"],
+  steps:["Oats: put the oats, water and a pinch of salt in a large bowl. Microwave on high for 2½–3 min, stir, and rest 1 min.","Eggs: whisk with salt and pepper. Cook on medium-low with a little butter or spray, stirring slowly, 2–3 min. Take them off while they're still a bit wet.","Stir the peanut butter and honey into the oats and slice the banana on top."],
+  swaps:["No banana: an apple, or 1 cup oats instead of ¾","Have milk: cook the oats in whole milk instead of water (+225 kcal, +12 g protein)","Toast instead of oats: 2 slices with 1 tbsp peanut butter"],
+  items:[["Egg",72,6,0,5,4],["Oats with water (½ cup dry)",150,5,27,3,1.5],["Peanut butter tbsp",95,4,4,8,1],["Honey tbsp",64,0,17,0,1],["Banana",105,1,27,0,1]]},
+ {id:"bftaco",m:"b",t:"Breakfast tacos",time:"10 min",
+  ing:["4 large eggs","3 Mission fajita flour tortillas","1 oz shredded cheddar (28 g)","Salsa or hot sauce","1 cup orange juice (8 fl oz)"],
+  steps:["Warm the tortillas in a dry pan, 20–30 sec per side, and wrap them in a paper towel.","Scramble the eggs on medium-low, 2–3 min. Add the cheese at the end so it melts.","Split the eggs across the tortillas and top with salsa."],
+  swaps:["No cheese: skip it (−115 kcal) or add 1 more egg","No OJ: ½ cup oats with honey on the side","More protein: add 2 turkey sausage links (+110 kcal, +10 g)"],
+  items:[["Egg",72,6,0,5,4],["Flour tortilla",140,4,24,4,3],["Cheddar oz",115,7,0,9,1],["Orange juice cup",110,2,26,0,1]]},
+ {id:"lutuna",m:"l",t:"Tuna rice bowl",time:"3 min",
+  ing:["2 StarKist Tuna Creations pouches (2.6 oz each)","2 cups cooked rice (316 g)","1 tbsp mayo (14 g)","Hot sauce"],
+  steps:["Microwave the rice with a splash of water for 90 sec.","Mix in the tuna and mayo, then add hot sauce."],
+  swaps:["No rice: 3 tortillas as tuna wraps (about the same calories)","Herb & Garlic or Hickory pouch: about 110 kcal and 17 g protein each","Hungrier: add a third pouch (+90 kcal, +16 g)"],
+  items:[["Tuna pouch",90,16,2,1,2],["White rice cup",205,4,45,0,2],["Mayo tbsp",94,0,0,10,1]]},
+ {id:"luchick",m:"l",t:"BBQ chicken rice bowl",time:"3 min with prepped chicken",
+  ing:["6 oz cooked chicken breast (170 g, about 8 oz raw)","2 cups cooked rice (316 g)","1 cup broccoli (frozen, about 90 g)","2 tbsp BBQ sauce"],
+  steps:["Microwave the broccoli in a covered bowl for 3–4 min.","Microwave the chicken and rice for 90 sec with a splash of water.","Top with BBQ sauce."],
+  swaps:["Teriyaki or hot sauce instead of BBQ","Chicken tacos: 3 tortillas instead of the rice","No broccoli: any frozen vegetable"],
+  items:[["Chicken breast, 6 oz cooked",260,50,0,6,1],["White rice cup",205,4,45,0,2],["Broccoli cup",30,3,6,0,1],["BBQ sauce 2 tbsp",60,0,15,0,1]]},
+ {id:"snshake",m:"s",t:"Bum shake + PB&J",time:"3 min",
+  ing:["1 scoop Bum Chocolate PB protein","8 oz whole milk (1 cup)","2 slices bread","2 tbsp peanut butter (32 g)","1 tbsp jelly (20 g)"],
+  steps:["Shake the protein with the milk.","Make the PB&J."],
+  swaps:["No milk: shake it with water and add an apple (see the second LOG below)","After training: have this within an hour of the gym"],
+  items:[["Bum shake with whole milk",300,36,17,10,1],["PB sandwich",350,15,35,17,1],["Jelly tbsp",50,0,13,0,1]],
+  alt:"LOG Snack: Bum shake water 150/28/5/2 x1, PB sandwich 350/15/35/17 x1, Jelly 50/0/13/0 x1, Apple 95/1/25/0 x1"},
+ {id:"dichick",m:"d",t:"Chicken plate",time:"5 min with prepped chicken",
+  ing:["6 oz cooked chicken breast (170 g)","2 cups cooked rice (316 g)","1 cup broccoli"],
+  steps:["Reheat the chicken and rice for 90 sec with a splash of water.","Microwave the broccoli 3–4 min and season with salt, pepper and garlic powder."],
+  swaps:["Pork chop instead: 6 oz cooked, pan-seared 4–5 min per side to 145°F (see the second LOG below)","Baked potato instead of rice: 1 large, microwaved 8–10 min"],
+  items:[["Chicken breast, 6 oz cooked",260,50,0,6,1],["White rice cup",205,4,45,0,2],["Broccoli cup",30,3,6,0,1]],
+  alt:"LOG Dinner: Pork chop 4oz 230/30/0/11 x1.5, Rice cup 205/4/45/0 x2, Broccoli 30/3/6/0 x1"},
+ {id:"dibeef",m:"d",t:"Beef and rice bowl",time:"3 min with prepped beef",
+  ing:["6 oz cooked 90/10 ground beef (170 g, about 7½ oz raw)","2 cups cooked rice (316 g)","1 oz shredded cheddar (28 g)","Salsa and hot sauce"],
+  steps:["Reheat the beef and rice for 90 sec.","Top with the cheese and salsa."],
+  swaps:["Taco night: 3 tortillas instead of the rice (about the same calories)","Add ½ cup black beans (+114 kcal, +8 g protein)"],
+  items:[["Ground beef 90/10, 6 oz cooked",367,42,0,21,1],["White rice cup",205,4,45,0,2],["Cheddar oz",115,7,0,9,1]]},
+ {id:"diramen",m:"d",t:"Ramen + eggs (backup)",time:"5 min",
+  ing:["1 pack Maruchan ramen","3 large eggs","Half the seasoning packet","Hot sauce"],
+  steps:["Boil 2 cups water and add the noodles.","After 1 min, crack in the eggs and cook 2 more min without stirring.","Stir in half the seasoning."],
+  swaps:["Add a tuna pouch for +16 g protein","Only a couple of times a week, because of the salt"],
+  items:[["Ramen pack",390,8,54,16,1],["Egg",72,6,0,5,3]]},
+ {id:"night",m:"s",t:"Apple + PB + milk",time:"1 min",
+  ing:["1 apple","2 tbsp peanut butter (32 g)","1 cup whole milk"],
+  steps:["Slice the apple and dip it in the peanut butter."],
+  swaps:["No milk: 2 hard-boiled eggs","No apple: a banana or 2 slices of toast"],
+  items:[["Apple",95,1,25,0,1],["Peanut butter 2 tbsp",190,7,7,16,1],["Whole milk cup",150,8,12,8,1]]}
+];
+const PREPG=[["b","Breakfast"],["l","Lunch"],["s","Snacks"],["d","Dinner"]];
+const prepTot=r=>r.items.reduce((a,i)=>[a[0]+i[1]*i[5],a[1]+i[2]*i[5]],[0,0]);
+const prepLog=r=>"LOG "+MEALK.find(x=>x[0]===r.m)[1].replace("Snacks","Snack")+": "+r.items.map(i=>`${i[0]} ${i[1]}/${i[2]}/${i[3]}/${i[4]} x${i[5]}`).join(", ");
+function renderPrep(){
+  const d=ymd(sel),t=ymd(today());$("prepDay").textContent=d===t?"today":sel.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+  $("prepList").innerHTML=PREPG.map(([m,n])=>`<div class="prepGrp">${n}</div>`+PREP.filter(r=>r.m===m).map(r=>{const [k,p]=prepTot(r);
+    return `<div class="card prep"><div class="ph"><div><h3>${esc(r.t)}</h3><div class="small mut">${Math.round(k)} kcal · ${Math.round(p)} g protein · ${esc(r.time)}</div></div><button class="btn pri" data-plog="${r.id}">Log</button></div>
+    <details><summary>How to make it</summary><h4>Weigh / measure</h4><ul>${r.ing.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <h4>Cook</h4><ol>${r.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+    <h4>Swaps</h4><ul>${r.swaps.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <code>${esc(prepLog(r))}</code>${r.alt?`<code>${esc(r.alt)}</code>`:""}
+    <div class="row" style="margin-top:8px"><button class="btn" data-pcopy="${r.id}">Copy LOG</button>${r.alt?`<button class="btn" data-pcopy="${r.id}" data-alt="1">Copy swap LOG</button>`:""}</div></details></div>`}).join("")).join("");
+}
+$("prepList").addEventListener("click",async e=>{const lb=e.target.closest("[data-plog]"),cb=e.target.closest("[data-pcopy]");
+  if(lb){const r=PREP.find(x=>x.id===lb.dataset.plog);if(!r)return;const L=log(ymd(sel));L.food=L.food||[];
+    r.items.forEach(i=>L.food.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),m:r.m,key:"x"+Date.now().toString(36),n:i[0],s:"1 serving",q:i[5],k:i[1],p:i[2],c:i[3],f:i[4]}));
+    syncHabits(L);save();renderFood();renderToday();renderWeek();renderExtras();lb.textContent="Logged ✓";lb.disabled=true;setTimeout(()=>{lb.textContent="Log";lb.disabled=false},2000)}
+  if(cb){const r=PREP.find(x=>x.id===cb.dataset.pcopy);if(!r)return;const txt=cb.dataset.alt?r.alt:prepLog(r);
+    try{await navigator.clipboard.writeText(txt);const o=cb.textContent;cb.textContent="Copied ✓";setTimeout(()=>cb.textContent=o,1200)}catch(err){}}});
+segInit("fSeg","v-food");$("fSeg").addEventListener("click",e=>{if(e.target.closest('[data-s="prep"]'))renderPrep()});
+renderPrep();
+
 const clrErr=(ids,err)=>ids.forEach(id=>$(id).addEventListener("input",()=>{$(err).textContent=""}));
 
 function renderAccts(){const M=state.money,tot=M.accts.reduce((s,a)=>s+(+a.bal||0),0),debt=M.cards.reduce((s,c)=>s+(+c.bal||0),0);
