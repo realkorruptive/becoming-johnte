@@ -188,7 +188,8 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
       <ol class="small" style="padding-left:20px">
         <li><b>Chicken:</b> thaw the pouches sealed in cold water, changing the water every 30 min (1–2 hours). Season with salt, pepper, garlic powder and paprika. Bake at 425°F for 20–25 min, until it reads 165°F inside. Rest 5 min and slice. About 8 oz raw makes 6 oz cooked.</li>
         <li><b>Rice:</b> rinse 4½ cups dry rice. Rice cooker: fill to its 4½-cup line. Stove: 4½ cups rice + 6¾ cups water, bring to a boil, cover, then simmer on low for 18 min and rest 10 min. Makes about 14 cups cooked. Repeat Wednesday night.</li>
-        <li><b>Ground beef:</b> brown 1½ lb of 90/10 for 8–10 min, drain, add taco seasoning and a splash of water, then simmer 2 min.</li>
+        <li><b>Ground beef:</b> brown 2 lb of 90/10 in a big pan on medium-high for 8–10 min, until no pink is left (160°F). Drain it. Season half with taco seasoning and a splash of water for beef bowls, and use the other half plain for hamburger beans. 2 lb raw makes about 4 portions of 6 oz cooked.</li>
+        <li><b>Your 10 lb beef pack:</b> raw ground beef only keeps 1–2 days in the fridge. The day you buy it, split it into 5 freezer bags of 2 lb each, press them flat, label them with the date and freeze. Flat bags thaw overnight in the fridge. Use them within 3–4 months. Thaw one bag a week.</li>
         <li><b>Portion with the scale:</b> put an empty container on, press Tare, add 6 oz chicken (170 g) or beef, press Tare again, then add 11 oz rice (316 g, about 2 cups).</li>
         <li><b>Storage:</b> cooked meat and rice keep 3–4 days in the fridge. Freeze Thursday-and-later portions and move them to the fridge the night before.</li>
         <li><b>Next batch:</b> move the next chicken pouch from the freezer to the fridge Wednesday night and cook it Thursday.</li>
@@ -380,7 +381,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 39 · Dec 13</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 40 · Dec 13</p></div>
 </section>
 
 <style>
@@ -1089,7 +1090,7 @@ const PREP=[
  {id:"luchick",m:"l",t:"BBQ chicken rice bowl",time:"3 min with prepped chicken",
   ing:["6 oz cooked chicken breast (170 g, about 8 oz raw)","2 cups cooked rice (316 g)","1 cup broccoli (frozen, about 90 g)","2 tbsp BBQ sauce"],
   steps:["Microwave the broccoli in a covered bowl for 3–4 min.","Microwave the chicken and rice for 90 sec with a splash of water.","Top with BBQ sauce."],
-  swaps:["Teriyaki or hot sauce instead of BBQ","Chicken tacos: 3 tortillas instead of the rice","No broccoli: any frozen vegetable"],
+  swaps:["Teriyaki or hot sauce instead of BBQ","Chicken tacos: 3 tortillas instead of the rice","Green beans instead of broccoli: same amount, about the same macros"],
   items:[["Chicken breast, 6 oz cooked",260,50,0,6,1],["White rice cup",205,4,45,0,2],["Broccoli cup",30,3,6,0,1],["BBQ sauce 2 tbsp",60,0,15,0,1]]},
  {id:"snshake",m:"s",t:"Bum shake + PB&J",time:"3 min",
   ing:["1 scoop Bum Chocolate PB protein","8 oz whole milk (1 cup)","2 slices bread","2 tbsp peanut butter (32 g)","1 tbsp jelly (20 g)"],
@@ -1100,7 +1101,7 @@ const PREP=[
  {id:"dichick",m:"d",t:"Chicken plate",time:"5 min with prepped chicken",
   ing:["6 oz cooked chicken breast (170 g)","2 cups cooked rice (316 g)","1 cup broccoli"],
   steps:["Reheat the chicken and rice for 90 sec with a splash of water.","Microwave the broccoli 3–4 min and season with salt, pepper and garlic powder."],
-  swaps:["Pork chop instead: 6 oz cooked, pan-seared 4–5 min per side to 145°F (see the second LOG below)","Baked potato instead of rice: 1 large, microwaved 8–10 min"],
+  swaps:["Pork chop instead: 6 oz cooked, pan-seared 4–5 min per side to 145°F (see the second LOG below)","Baked beans instead of 1 cup rice: 1 cup Bush's beans (more protein, about the same calories)","Green beans instead of broccoli: same amount","Baked potato instead of rice: 1 large, microwaved 8–10 min"],
   items:[["Chicken breast, 6 oz cooked",260,50,0,6,1],["White rice cup",205,4,45,0,2],["Broccoli cup",30,3,6,0,1]],
   alt:"LOG Dinner: Pork chop 4oz 230/30/0/11 x1.5, Rice cup 205/4/45/0 x2, Broccoli 30/3/6/0 x1"},
  {id:"dibeef",m:"d",t:"Beef and rice bowl",time:"3 min with prepped beef",
@@ -1108,6 +1109,11 @@ const PREP=[
   steps:["Reheat the beef and rice for 90 sec.","Top with the cheese and salsa."],
   swaps:["Taco night: 3 tortillas instead of the rice (about the same calories)","Add ½ cup black beans (+114 kcal, +8 g protein)"],
   items:[["Ground beef 90/10, 6 oz cooked",367,42,0,21,1],["White rice cup",205,4,45,0,2],["Cheddar oz",115,7,0,9,1]]},
+ {id:"diham",m:"d",t:"Hamburger baked beans",time:"15 min, makes 4 meals",
+  ing:["Batch: 2 lb raw 90/10 ground beef, 1 small onion (diced), 2 cans Bush's Original baked beans (16.5 oz each), 2 tbsp ketchup, 1 tsp mustard","Each meal: ¼ of the batch (about 6 oz beef + ⅞ cup beans) + 1 cup cooked rice (158 g)"],
+  steps:["Brown the beef and onion in a big pan on medium-high for 8–10 min, breaking it up, until no pink is left. Drain the fat.","Stir in the beans, ketchup and mustard and simmer 5 min.","Split into 4 containers, each with 1 cup rice. Keeps 3–4 days in the fridge."],
+  swaps:["Over 2 slices of toast instead of rice","Hot dog night: 1 hot dog in a bun with a scoop of beans on the side (log it separately)","Keep beans to about 1 cup a day: they're salty"],
+  items:[["Ground beef 90/10, 6 oz cooked",367,42,0,21,1],["Baked beans ½ cup",160,7,30,1.5,1.75],["Onion, ketchup, mustard",25,0,6,0,1],["White rice cup",205,4,45,0,1]]},
  {id:"diramen",m:"d",t:"Ramen + eggs (backup)",time:"5 min",
   ing:["1 pack Maruchan ramen","3 large eggs","Half the seasoning packet","Hot sauce"],
   steps:["Boil 2 cups water and add the noodles.","After 1 min, crack in the eggs and cook 2 more min without stirring.","Stir in half the seasoning."],
