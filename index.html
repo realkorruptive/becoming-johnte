@@ -250,6 +250,10 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 .arc textarea{width:100%;min-height:88px;border-radius:12px;padding:10px;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:inherit;box-sizing:border-box}
 .arc .note{font-size:14px;padding:10px 12px;border-radius:12px;border:1px dashed var(--mut)}
 </style>
+<style>
+.hlink{display:block;margin-top:6px;padding:9px 10px;border-radius:10px;background:var(--line);font-size:14px;color:inherit;text-decoration:none}
+.hlink span{display:inline-block;min-width:88px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+</style>
 <!-- PROGRESS -->
 <section class="view" id="v-progress">
   <div class="card"><h2>Calorie check-in</h2><p class="small mut" style="margin-top:-4px">Every 2 weeks the app reads your weight trend and tells you: add 200, cut 200 or hold. CBum's rule: add calories slowly and see how your body responds.</p>
@@ -365,7 +369,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <div class="card guide"><h3>Skincare basics</h3><ul><li><b>Morning:</b> gentle cleanser, moisturizer, SPF 30+ (the biggest anti-aging step).</li><li><b>Night:</b> cleanser, moisturizer. Add one active later if you want (like a retinol for texture).</li><li><b>Body:</b> lotion after showers, lip balm, deodorant.</li><li><b>Budget picks:</b> CeraVe, Cetaphil, La Roche-Posay, or drugstore SPF. Keep it simple for a month before adding anything.</li></ul></div>
   </div>
   <div class="sub" data-sub="hobby">
-    <div class="card"><h2>Self-taught hobbies</h2><p class="small mut" style="margin:-4px 0 8px">Pick up to 3. Do 30-day learning sprints: about 20 minutes a session, 3–4 times a week, with free resources. Every hobby is content too.</p><div id="hobPick"></div></div>
+    <div class="card"><h2>Self-taught hobbies</h2><p class="small mut" style="margin:-4px 0 8px">Pick up to 3. Do 30-day learning sprints: about 20 minutes a session, 3–4 times a week, with free resources. Every hobby is content too. Tap a hobby for beginner, intermediate and advanced lessons. Most links open YouTube results for that creator's series, so pick the top video from them.</p><div id="hobPick"></div></div>
     <div class="card"><h3>Log a session</h3><div class="fl"><div><label for="hbSel">Hobby</label><select id="hbSel" class="sel"></select></div><div><label for="hbMin">Minutes</label><input id="hbMin" type="number" inputmode="numeric" placeholder="20"></div></div>
       <div style="margin-top:8px"><label for="hbNote" class="small mut">What did you learn?</label><input id="hbNote" type="text" maxlength="100"></div><button class="btn pri" id="hbAdd" style="margin-top:8px">Log session</button><div id="hbStats" style="margin-top:10px"></div></div>
   </div>
@@ -394,7 +398,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 47 · Dec 15</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 48 · Dec 15</p></div>
 </section>
 
 <style>
@@ -1467,6 +1471,20 @@ const OUTFITS=[["Weekend","Cream cable knit + dark jeans + brown loafers + watch
 const SHOTS=[["Walking shot on a quiet street (burst mode)"],["Coffee shop: you at a window table with a book"],["Detail shot: watch, cuff and hand on a coffee cup"],["Mirror fit check: full outfit, clean background"],["Seated on steps or a bench, looking away"],["Bookstore or library aisle"],["Park or garden walk (Hermann Park, Discovery Green)"],["Golf range or tennis court"],["Getting ready: buttoning a shirt, adjusting a collar"],["Flat lay of an outfit on the bed"],["Golden hour portrait, 2x lens"],["Gym-to-office contrast: same day, two looks"]];
 const CARE=[["am","Morning skin: cleanse, moisturize, SPF"],["pm","Night skin: cleanse, moisturize"],["outside","10+ minutes outside, no phone"],["journal","5 minutes journaling or gratitude"],["unplug","Screens off 30 minutes before bed"],["groom","Grooming check: nails, beard, hair, fresh clothes"]];
 const GROOM=[["haircut","Haircut",18],["beard","Beard or lineup trim",7],["nails","Nails",7],["sheets","Wash sheets and towels",7],["shoes","Clean shoes",14]];
+
+const YT=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const HOBLEARN={
+ photo:[["Beginner","Phone photography basics (Tyler Stalman)",YT("Tyler Stalman iPhone photography tips")],["Intermediate","Editing in Lightroom Mobile",YT("Lightroom mobile editing tutorial for beginners")],["Advanced","Composition and storytelling (Sean Tucker)",YT("Sean Tucker photography composition")]],
+ chess:[["Beginner","Lichess Learn: interactive lessons, free","https://lichess.org/learn"],["Intermediate","Chess Fundamentals (John Bartholomew)",YT("John Bartholomew Chess Fundamentals")],["Advanced","Speedrun series (Daniel Naroditsky)",YT("Daniel Naroditsky speedrun")]],
+ golf:[["Beginner","Golf for beginners (Rick Shiels)",YT("Rick Shiels golf for beginners")],["Intermediate","Better ball striking (Danny Maude)",YT("Danny Maude ball striking")],["Advanced","Course management (Me and My Golf)",YT("Me and My Golf course management")]],
+ tennis:[["Beginner","Forehand for beginners (Top Tennis Training)",YT("Top Tennis Training forehand for beginners")],["Intermediate","Serve technique (Essential Tennis)",YT("Essential Tennis serve technique")],["Advanced","Topspin and footwork (Intuitive Tennis)",YT("Intuitive Tennis topspin forehand")]],
+ cook:[["Beginner","Kitchen basics (Basics with Babish)",YT("Basics with Babish kitchen essentials")],["Intermediate","Technique and flavor (Ethan Chlebowski)",YT("Ethan Chlebowski cooking techniques")],["Advanced","Cooking science (J. Kenji López-Alt)",YT("Kenji Lopez-Alt technique")]],
+ read:[["Beginner","How to read more books (Ali Abdaal)",YT("Ali Abdaal how to read more books")],["Intermediate","Taking notes on books",YT("how to take notes on books you read")],["Advanced","How to Read a Book (Mortimer Adler) explained",YT("How to Read a Book Mortimer Adler summary")]],
+ write:[["Beginner","How to start writing online (Dan Koe)",YT("Dan Koe how to start writing online")],["Intermediate","Writing essays (David Perell)",YT("David Perell how to write essays")],["Advanced","Paul Graham's essays: read and study","https://paulgraham.com/articles.html"]],
+ piano:[["Beginner","Guitar: JustinGuitar beginner course, free","https://www.justinguitar.com"],["Intermediate","Piano: chords and songs (Pianote)",YT("Pianote piano chords for beginners")],["Advanced","Music theory you can play (Pianote / JustinGuitar)",YT("music theory for guitar and piano practical")]],
+ lang:[["Beginner","Dreaming Spanish: watch-and-learn, free","https://www.dreamingspanish.com"],["Intermediate","Butterfly Spanish lessons",YT("Butterfly Spanish lessons")],["Advanced","Easy Spanish street interviews",YT("Easy Spanish street interviews")]],
+ swim:[["Beginner","Freestyle for beginners (Effortless Swimming)",YT("Effortless Swimming freestyle for beginners")],["Intermediate","Breathing and technique (Global Triathlon Network)",YT("GTN freestyle swim technique breathing")],["Advanced","Efficient freestyle (Total Immersion)",YT("Total Immersion freestyle")]]
+};
 const HOBBIES=[["photo","Photography","Learn your phone camera and Lightroom. Free: YouTube tutorials. Feeds your content directly."],["chess","Chess","chess.com or Lichess, free. Puzzles daily, one game a day."],["golf","Golf","Start at a driving range with a lesson video. Fits the old money look."],["tennis","Tennis","Free public courts. Learn the forehand first from YouTube."],["cook","Cooking","Master 5 high-protein meals. Great for your bulk and content."],["read","Reading","10 pages a day. Library app (Libby) is free."],["write","Writing","One short essay a week. Becomes your newsletter."],["piano","Piano or guitar","Free apps and YouTube. 15 minutes a day."],["lang","A language","Duolingo plus a podcast. Spanish is useful in Houston."],["swim","Swimming","Great recovery cardio. Learn efficient freestyle."]];
 function fixLife(){const S=state.life=state.life&&typeof state.life==="object"?state.life:{};["cap","shots","care","groom","hob"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]={}});if(!Array.isArray(S.sessions))S.sessions=[];return S}
 function renderLife(){const S=fixLife(),t=ymd(today()),C=S.care[t]||{};
@@ -1480,7 +1498,7 @@ function renderLife(){const S=fixLife(),t=ymd(today()),C=S.care[t]||{};
   $("careStreak").textContent=st?`${st}-day streak (4+ a day)`:"Do 4 a day to start a streak";
   $("groom").innerHTML=GROOM.map(([k,n,every])=>{const last=S.groom[k],left=last?every-dd(parse(last),today()):0;return `<div class="lrow"><span><b>${n}</b><br><span class="small ${left<=0?"":"mut"}" style="${left<=0?"color:var(--coral)":""}">${last?(left<=0?"Due now":"Next in "+left+" day"+(left===1?"":"s")):"Not logged yet"} · every ${every} days</span></span><button class="xbtn" data-groom="${k}">Done today</button></div>`}).join("");
   const picks=Object.keys(S.hob).filter(k=>S.hob[k]);
-  $("hobPick").innerHTML=HOBBIES.map(([k,n,how])=>`<div class="btask${S.hob[k]?" done hp":""}" style="grid-template-columns:40px minmax(0,1fr)"><button class="bchk" data-hob="${k}" aria-pressed="${!!S.hob[k]}" aria-label="Pick ${esc(n)}"><i></i></button><details><summary>${esc(n)}</summary><p class="small" style="margin:6px 0 0">${esc(how)}</p></details></div>`).join("");
+  $("hobPick").innerHTML=HOBBIES.map(([k,n,how])=>`<div class="btask${S.hob[k]?" done hp":""}" style="grid-template-columns:40px minmax(0,1fr)"><button class="bchk" data-hob="${k}" aria-pressed="${!!S.hob[k]}" aria-label="Pick ${esc(n)}"><i></i></button><details><summary>${esc(n)}</summary><p class="small" style="margin:6px 0 0">${esc(how)}</p>${(HOBLEARN[k]||[]).map(([lv,t,u])=>`<a class="hlink" href="${esc(u)}" target="_blank" rel="noopener"><span>${lv}</span>${esc(t)} ↗</a>`).join("")}</details></div>`).join("");
   $("hbSel").innerHTML=picks.length?picks.map(k=>`<option value="${k}">${esc(HOBBIES.find(h=>h[0]===k)[1])}</option>`).join(""):'<option value="">Pick a hobby above first</option>';
   const since=ymd(addD(today(),-29));$("hbStats").innerHTML=picks.map(k=>{const ss=S.sessions.filter(x=>x.h===k&&x.d>=since),m=ss.reduce((a,x)=>a+x.m,0),last=S.sessions.filter(x=>x.h===k).slice(-1)[0];return `<div class="lrow"><span><b>${esc(HOBBIES.find(h=>h[0]===k)[1])}</b><br><span class="small mut">${ss.length} session${ss.length===1?"":"s"} · ${m} min in 30 days${last&&last.n?" · last: "+esc(last.n):""}</span></span></div>`}).join("")}
 $("capList").addEventListener("click",e=>{const b=e.target.closest("[data-cap]");if(!b)return;const S=fixLife();S.cap[b.dataset.cap]=!S.cap[b.dataset.cap];renderLife();queue()});
