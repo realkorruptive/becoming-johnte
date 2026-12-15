@@ -73,6 +73,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <button class="btn pri" id="introOk">Got it</button></div>
   <div class="card gtoday" id="gameToday"></div>
   <div class="card arc" id="arcCard"></div>
+  <div class="card" id="crCard"></div>
   <div class="card due" id="due" hidden></div>
   <div class="card due" id="ckToday" hidden></div>
   <div class="streaks"><div><span class="num" id="stCur">0</span><span class="small mut">day perfect streak</span></div><div><span class="num" id="stBest">0</span><span class="small mut">best streak</span></div><div><span class="num" id="stWk">0/5</span><span class="small mut">workouts this week</span></div></div>
@@ -398,7 +399,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 48 · Dec 15</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 49 · Dec 15</p></div>
 </section>
 
 <style>
@@ -488,7 +489,7 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
 
 <!-- BUSINESS -->
 <section class="view" id="v-biz">
-  <div class="seg" id="zSeg"><button data-s="train" class="on">Training</button><button data-s="build">Build</button><button data-s="content">Content</button><button data-s="launch">Consulting</button></div>
+  <div class="seg" id="zSeg"><button data-s="train" class="on">Training</button><button data-s="build">Build</button><button data-s="content">Content</button><button data-s="launch">Consult</button><button data-s="career">Career</button></div>
   <div class="sub on" data-sub="train">
     <div class="card"><h2>Sessions</h2><div class="stats" id="zStats"></div>
       <div class="fl"><div><label for="zD">Date</label><input id="zD" type="date"></div><div><label for="zC">Client</label><input id="zC" type="text" list="zCl" maxlength="40"><datalist id="zCl"></datalist></div><div><label for="zA">Amount</label><input id="zA" type="number" step="0.01" inputmode="decimal" value="70"></div></div>
@@ -533,6 +534,29 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
     <div class="card"><h2>Weekly check-in</h2><p class="small mut" style="margin-top:-4px">Every Sunday: what you got done, what's blocking you, your one priority for next week. Bring it to Claude and adjust.</p><label class="small mut" for="lCheck" id="lCheckLbl"></label><textarea id="lCheck" rows="5" maxlength="1500"></textarea></div>
     <div class="card"><h2>The offer</h2><ul class="small" style="margin:0;padding-left:18px"><li><b>Who:</b> local service businesses: home services, med spas, salons, dentists, cleaners</li><li><b>What:</b> a simple website, Google Business Profile, online booking, automatic follow-up and review requests, and a monthly results report</li><li><b>Setup:</b> $300–$500 one time</li><li><b>Monthly:</b> $150–$250 for hosting, updates and automation</li><li><b>First 2 clients:</b> discounted, in exchange for testimonials</li><li><b>Later add-on:</b> branded client apps for trainers and gyms</li></ul></div>
     <div class="card"><h2>Ground rules</h2><ul class="small" style="margin:0;padding-left:18px"><li>Don't serve your employer's competitors, vendors or customers</li><li>Nothing from your day job: no data, files, report designs or contacts</li><li>No work for your employer's competitors</li><li>No startup costs on credit cards</li><li>Set aside 25–30% of business income for taxes</li></ul></div>
+  </div>
+  <div class="sub" data-sub="career">
+    <div class="card arc"><div><span class="ak" id="crHead">Analyst career</span><h3>BI team by June 14, 2027</h3><div class="small mut" id="crSub"></div></div>
+      <div id="crToday"></div></div>
+    <div class="card"><h2>This week</h2><div id="crWeek"></div></div>
+    <div class="card"><details><summary><b>The 8-step method</b> (use it on every problem)</summary><ol class="small" style="padding-left:20px;margin:8px 0 0">
+      <li><b>Define it:</b> what exactly is asked, who needs it, what decision they'll make. Restate it in one sentence.</li>
+      <li><b>Get the facts:</b> what you know for sure vs. what you're assuming. Look at the data before guessing.</li>
+      <li><b>Break it down:</b> split it into small questions you can check one at a time.</li>
+      <li><b>List possible causes:</b> write 2–4 before picking one.</li>
+      <li><b>Test each one:</b> prove or rule out with data, quickest check first.</li>
+      <li><b>Decide and act:</b> pick what the evidence supports and say how sure you are.</li>
+      <li><b>Explain it:</b> what happened, why, what to do next, in 3 sentences.</li>
+      <li><b>Prevent it:</b> what check, definition or automation stops it happening again.</li></ol>
+      <p class="small" style="margin:8px 0 0"><b>Stuck 20 minutes?</b> Write down what you tried and what you'd try next, then ask for help with that list.</p></details></div>
+    <div class="card"><details><summary><b>When two numbers don't match</b></summary><ol class="small" style="padding-left:20px;margin:8px 0 0">
+      <li><b>Definition:</b> are both counting the same thing?</li><li><b>Date range:</b> same days, same time zone?</li>
+      <li><b>Filters:</b> slicers, page filters, the measure's own CALCULATE filters.</li><li><b>Grain:</b> what is one row? Contacts vs. conversations vs. customers vs. messages.</li></ol>
+      <p class="small" style="margin:8px 0 0">Check any number yourself in DAX query view: <code>EVALUATE SUMMARIZECOLUMNS('Date'[Date], "Value", [Your Measure])</code></p></details></div>
+    <div class="card arc"><h2 style="margin:0">Skills</h2><p class="small mut" style="margin:-4px 0 6px">Tick one only when you can do it without help. Every 4 weeks, review and move on.</p><div id="crSkills"></div></div>
+    <div class="card"><h2>Wins list</h2><p class="small mut" style="margin:-4px 0 6px">Problem → what you did → result. This is what you show the BI team.</p>
+      <input id="crWp" type="text" placeholder="Problem (e.g. 30 abandons vs 1 in Gladly)"><input id="crWd" type="text" placeholder="What I did" style="margin-top:6px"><input id="crWr" type="text" placeholder="Result" style="margin-top:6px">
+      <button class="btn pri" id="crWadd" style="margin-top:8px">Add win</button><div id="crWins" style="margin-top:8px"></div></div>
   </div>
 </section>
 
@@ -726,6 +750,7 @@ function renderToday(){
   const tl=dd(t,GOAL_D);$("hdrLeft").textContent=Math.max(0,tl);
   $("hdrDay").textContent=dd(START,t)>=0?"Day "+(dd(START,t)+1):"";
   if(typeof renderArc==="function"&&$("arcCard"))try{renderArc()}catch(e){}
+  if(typeof renderCareer==="function")try{renderCareer()}catch(e){}
 }
 
 /* ---- TRAIN ---- */
@@ -1089,6 +1114,35 @@ function fixMoney(){const M=state.money=state.money&&typeof state.money==="objec
   state.launch=state.launch&&state.launch.done?state.launch:defLaunch();state.launch.checkins=state.launch.checkins||{}}
 function segInit(id,box){$(id).addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$(box).querySelectorAll(".sub").forEach(s=>s.classList.toggle("on",s.dataset.sub===b.dataset.s));window.scrollTo(0,0)})}
 segInit("mSeg","v-money");segInit("zSeg","v-biz");segInit("gSeg","v-guide");
+/* ---- CAREER COACH ---- */
+const CR_START=parse("2026-12-14"),CR_GOAL=parse("2027-06-14");
+const CR_SKILLS=["Problem solving: the 8-step method on every work issue","Number reconciliation: definition, dates, filters, grain","Power BI: star schema, relationships, filter context, CALCULATE, DAX query view","SQL: SELECT, WHERE, GROUP BY, JOINs, window functions","Power Query (M): clean, merge and de-duplicate source files","Data quality: refresh and file-arrival checks, gap detection, a written checklist","Communication: 3-sentence findings, written definitions","Career: wins list, know what the BI team wants, show them your work"];
+const CR_W1={"2026-12-14":["Lesson","Filter context and grain (covered with Claude). Re-read the 'numbers don't match' checklist below."],
+ "2026-12-15":["Drill","FedEx: Marcus scheduled 8 hrs in Assembled, 6.5 hrs tracked in Gladly. Was he idle 1.5 hrs? Answer with the 8 steps and send it to Claude for a grade."],
+ "2026-12-16":["Hands-on","In DAX query view run EVALUATE SUMMARIZECOLUMNS('Date'[Date], \"Abandons\", [Abandons]). Pick one day, compare to the Gladly export, write what one row means in each."],
+ "2026-12-17":["Hands-on","Trace one report number to its source: visual → measure → table → Power Query step → source file. Write the path down."],
+ "2026-12-18":["Quiz + write-up","Ask Claude for your 5-question quiz. Write up one real problem you solved this week with the 8 steps. Add one item to your wins list."]};
+function crTask(d){const k=ymd(d);if(CR_W1[k])return CR_W1[k];const w=d.getDay(),wk=Math.floor(dd(CR_START,d)/7)+1,sk=crSkill();
+  if(w===0||w===6)return null;if(wk%4===0&&w===5)return["Review","4-week review with Claude: can you do \""+sk.split(":")[0]+"\" without help? If yes, tick it and move on."];
+  return w===1?["Lesson","15–20 min lesson on "+sk.split(":")[0]+". Ask Claude for this week's lesson."]:w===2?["Drill","Ask Claude for a realistic work problem. Answer with the 8 steps and get graded."]:w===5?["Quiz + write-up","5-question quiz from Claude, write up one problem you solved with the method, add a win."]:["Hands-on","One practice task on "+sk.split(":")[0]+" using your real data (Gladly, Power BI, Assembled). Ask Claude for today's task."]}
+function crSkill(){const c=state.career||{};const i=CR_SKILLS.findIndex((x,j)=>!(c.skills||{})[j]);return CR_SKILLS[i<0?CR_SKILLS.length-1:i]}
+function crStreak(){const c=state.career||{},dn=c.done||{};let d=today(),n=0;if(!dn[ymd(d)])d=addD(d,-1);for(let i=0;i<400;i++){const w=d.getDay();if(w!==0&&w!==6){if(dn[ymd(d)])n++;else break}d=addD(d,-1)}return n}
+function renderCareer(){state.career=state.career||{done:{},skills:{},wins:[]};const c=state.career,t=today(),wk=Math.max(1,Math.floor(dd(CR_START,t)/7)+1),left=Math.max(0,dd(t,CR_GOAL)),tk=crTask(t),dn=!!c.done[ymd(t)],st=crStreak();
+  const box=tk?`<button class="nr${dn?" ok":""}" data-cr="done"><i>${dn?"✓":""}</i><b>${tk[0]}: ${esc(tk[1])}</b></button>`:`<div class="small mut">Weekend: rest, or catch up on a missed task.</div>`;
+  if($("crHead")){$("crHead").textContent=`Career · Week ${wk} · ${left} days left`;$("crSub").textContent=`Streak: ${st} work day${st===1?"":"s"} · Now building: ${crSkill().split(":")[0]}`;$("crToday").innerHTML=box;
+    let h="";for(let i=0;i<5;i++){const d=addD(addD(CR_START,(wk-1)*7),i),x=crTask(d);if(!x)continue;const ok=!!c.done[ymd(d)];h+=`<div class="lrow"><span><b>${d.toLocaleDateString(undefined,{weekday:"short"})} · ${x[0]}</b><br><span class="small mut">${esc(x[1])}</span></span><span>${ok?"✓":""}</span></div>`}$("crWeek").innerHTML=h;
+    $("crSkills").innerHTML=CR_SKILLS.map((x,j)=>`<button class="nr${c.skills[j]?" ok":""}" data-crs="${j}" style="margin-top:6px"><i>${c.skills[j]?"✓":""}</i><b style="font-weight:600">${j+1}. ${esc(x)}</b></button>`).join("");
+    $("crWins").innerHTML=(c.wins||[]).slice().reverse().map((w,j)=>`<div class="lrow"><span><b>${esc(w.p)}</b><br><span class="small">${esc(w.d)} → ${esc(w.r)}</span><br><span class="small mut">${w.t}</span></span><button class="btn" data-crw="${c.wins.length-1-j}" aria-label="Delete win">✕</button></div>`).join("")||'<p class="small mut">No wins yet. Friday is the day to add one.</p>'}
+  if($("crCard"))$("crCard").innerHTML=`<div class="arc" style="border:0;padding:0"><div><span class="ak">Career · ${st}-day streak</span></div>${box}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cr],[data-crs],[data-crw]");if(!b)return;state.career=state.career||{done:{},skills:{},wins:[]};const c=state.career;
+  if(b.dataset.cr==="done"){const k=ymd(today());c.done[k]=!c.done[k]}
+  else if(b.dataset.crs!=null){const j=+b.dataset.crs;c.skills[j]=!c.skills[j]}
+  else if(b.dataset.crw!=null){if(!confirm("Delete this win?"))return;c.wins.splice(+b.dataset.crw,1)}
+  queue();renderCareer()});
+$("crWadd").addEventListener("click",()=>{const p=$("crWp").value.trim(),d=$("crWd").value.trim(),r=$("crWr").value.trim();if(!p)return;state.career=state.career||{done:{},skills:{},wins:[]};
+  state.career.wins.push({p,d,r,t:ymd(today())});$("crWp").value=$("crWd").value=$("crWr").value="";queue();renderCareer()});
+renderCareer();
+
 /* ---- WINTER ARC ---- */
 function renderArc(){
   if(document.activeElement&&document.activeElement.id==="arcSelf")return;
