@@ -72,6 +72,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <li><b>Stuck?</b> Guide has your meal plan, form cues and what to focus on each month.</li></ol>
     <button class="btn pri" id="introOk">Got it</button></div>
   <div class="card gtoday" id="gameToday"></div>
+  <div class="card arc" id="arcCard"></div>
   <div class="card due" id="due" hidden></div>
   <div class="card due" id="ckToday" hidden></div>
   <div class="streaks"><div><span class="num" id="stCur">0</span><span class="small mut">day perfect streak</span></div><div><span class="num" id="stBest">0</span><span class="small mut">best streak</span></div><div><span class="num" id="stWk">0/5</span><span class="small mut">workouts this week</span></div></div>
@@ -237,6 +238,18 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
 .prep code{display:block;white-space:normal;word-break:break-word;font-size:12px;background:var(--line);padding:8px;border-radius:8px;margin-top:8px}
 .prepGrp{margin:18px 4px 6px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 </style>
+<style>
+.arc{border:1px solid var(--line);display:grid;gap:10px}
+.arc .ak{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.arc h3{margin:2px 0 0;font-size:19px}
+.arc .nn{display:grid;gap:6px}
+.arc .nr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--line);font-size:14px;border:0;text-align:left;width:100%;color:inherit;font:inherit}
+.arc .nr i{width:22px;height:22px;border-radius:50%;border:2px solid var(--mut);flex:none;display:grid;place-items:center;font-style:normal;font-size:13px}
+.arc .nr.ok i{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.arc .nr b{flex:1}.arc .nr span{font-size:13px;color:var(--mut)}
+.arc textarea{width:100%;min-height:88px;border-radius:12px;padding:10px;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:inherit;box-sizing:border-box}
+.arc .note{font-size:14px;padding:10px 12px;border-radius:12px;border:1px dashed var(--mut)}
+</style>
 <!-- PROGRESS -->
 <section class="view" id="v-progress">
   <div class="card"><h2>Calorie check-in</h2><p class="small mut" style="margin-top:-4px">Every 2 weeks the app reads your weight trend and tells you: add 200, cut 200 or hold. CBum's rule: add calories slowly and see how your body responds.</p>
@@ -381,7 +394,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 44 · Dec 14</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 45 · Dec 15</p></div>
 </section>
 
 <style>
@@ -708,6 +721,7 @@ function renderToday(){
   const si=(Math.abs(dd(START,sel))+(state.socOff||0))%SOCIAL.length;$("social").textContent=SOCIAL[si];
   const tl=dd(t,GOAL_D);$("hdrLeft").textContent=Math.max(0,tl);
   $("hdrDay").textContent=dd(START,t)>=0?"Day "+(dd(START,t)+1):"";
+  if(typeof renderArc==="function"&&$("arcCard"))try{renderArc()}catch(e){}
 }
 
 /* ---- TRAIN ---- */
@@ -1071,6 +1085,30 @@ function fixMoney(){const M=state.money=state.money&&typeof state.money==="objec
   state.launch=state.launch&&state.launch.done?state.launch:defLaunch();state.launch.checkins=state.launch.checkins||{}}
 function segInit(id,box){$(id).addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$(box).querySelectorAll(".sub").forEach(s=>s.classList.toggle("on",s.dataset.sub===b.dataset.s));window.scrollTo(0,0)})}
 segInit("mSeg","v-money");segInit("zSeg","v-biz");segInit("gSeg","v-guide");
+/* ---- WINTER ARC ---- */
+function renderArc(){
+  if(document.activeElement&&document.activeElement.id==="arcSelf")return;
+  const k=ymd(sel),L=state.logs[k]||{c:{}},t=today(),wkN=Math.floor(dd(START,t)/7)+1,left=Math.max(0,dd(t,GOAL_D));
+  const wk=Object.keys(state.logs).filter(x=>x<=ymd(t)&&state.logs[x].w>0).sort(),lw=wk.length?+state.logs[wk[wk.length-1]].w:null;
+  const need=lw?Math.max(0,WG-lw):null,perWk=need!=null&&left>0?need/(left/7):null;
+  const p=Math.round(totals(L).p),tr=weekStats(curWeek()).tr,lg=!!(L.c&&L.c.arclog);
+  const row=(ok,id,txt,sub)=>`<button class="nr${ok?" ok":""}"${id?` data-arc="${id}"`:""}><i>${ok?"✓":""}</i><b>${txt}</b><span>${sub}</span></button>`;
+  const xm=t>=parse("2026-12-14")&&t<=parse("2027-01-02");
+  const self=(state.arc&&state.arc.self)||"";
+  $("arcCard").innerHTML=`<div><span class="ak">Winter Arc · Week ${Math.max(1,Math.min(17,wkN))} · ${left} days left</span><h3>175 → 195 lb by March 31</h3>
+  <div class="small mut">${lw?`Now ${lw} lb · ${need.toFixed(1)} lb to go${perWk!=null?` · about ${perWk.toFixed(1)} lb a week`:""}.`:"Log your Sunday weigh-in to track the goal."} Everything else runs at its minimum. The bulk comes first.</div></div>
+  <div><span class="ak">Non-negotiables${dd(t,sel)?" · "+sel.toLocaleDateString(undefined,{weekday:"short"}):""}</span><div class="nn" style="margin-top:6px">
+  ${row(p>=170,"","170 g+ protein",p+" / 170 g")}
+  ${row(tr>=4,"","Train 4+ days this week",tr+" / 4")}
+  ${row(lg,"log","Logged everything today",lg?"Done":"Tap when you're done")}</div></div>
+  ${xm?`<div class="note"><b>Christmas plan:</b> Dec 25 is a planned feast, not falling off. Eat, enjoy your family, then train on Dec 26. New Year's Eve is the same deal.</div>`:""}
+  <div class="small mut"><b>Missed one?</b> It's a setback, not who you are. Next meal, next workout. Never miss twice.</div>
+  <details${self?"":" open"}><summary class="small" style="font-weight:700">Future me: who is John'te on March 31?</summary>
+  <textarea id="arcSelf" placeholder="How does he eat, train, spend, sleep and show up online? Write it once, read it daily, do one thing he'd do.">${esc(self)}</textarea></details>`;
+}
+$("arcCard").addEventListener("click",e=>{const b=e.target.closest('[data-arc="log"]');if(!b)return;const L=log(ymd(sel));L.c.arclog=!L.c.arclog;queue();renderArc()});
+$("arcCard").addEventListener("input",e=>{if(e.target.id!=="arcSelf")return;state.arc=state.arc||{};state.arc.self=e.target.value;queue()});
+
 /* ---- MEAL PREP ---- */
 const PREP=[
  {id:"cchick",m:"c",lm:["l","d"],t:"Chicken container",time:"2 min to reheat",
@@ -1114,6 +1152,11 @@ const PREP=[
   swaps:["No milk: shake it with water and add an apple (see the second LOG below)","After training: have this within an hour of the gym"],
   items:[["Bum shake with whole milk",300,36,17,10,1],["PB sandwich",350,15,35,17,1],["Jelly tbsp",50,0,13,0,1]],
   alt:"LOG Snack: Bum shake water 150/28/5/2 x1, PB sandwich 350/15/35/17 x1, Jelly 50/0/13/0 x1, Apple 95/1/25/0 x1"},
+ {id:"bumbanana",m:"s",t:"Bum shake + banana + PB (2% milk)",time:"3 min",
+  ing:["1 scoop Bum Chocolate PB protein","8 oz 2% milk (1 cup)","1 medium banana","1 tbsp peanut butter (16 g)","A few ice cubes (optional)"],
+  steps:["Blend everything for 30–45 sec until smooth.","No blender: shake the protein with the milk, then eat the banana with the peanut butter on it."],
+  swaps:["2 tbsp peanut butter: +95 kcal, +4 g protein","Whole milk instead of 2%: +28 kcal","Danish Creamery chocolate milk instead: +128 kcal"],
+  items:[["Bum protein scoop",150,28,5,2,1],["2% milk cup",122,8,12,5,1],["Banana",105,1,27,0,1],["Peanut butter tbsp",95,4,4,8,1]]},
  {id:"dichick",m:"d",t:"Chicken plate",time:"5 min with prepped chicken",
   ing:["6 oz cooked chicken breast (170 g)","2 cups cooked rice (316 g)","1 cup broccoli"],
   steps:["Reheat the chicken and rice for 90 sec with a splash of water.","Microwave the broccoli 3–4 min and season with salt, pepper and garlic powder."],
