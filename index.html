@@ -399,7 +399,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 56 · Dec 16</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 57 · Dec 16</p></div>
 </section>
 
 <style>
@@ -1580,11 +1580,17 @@ $("groom").addEventListener("click",e=>{const b=e.target.closest("[data-groom]")
 $("hobPick").addEventListener("click",e=>{const b=e.target.closest("[data-hob]");if(!b)return;const S=fixLife(),k=b.dataset.hob;if(!S.hob[k]&&Object.values(S.hob).filter(Boolean).length>=3){b.closest(".btask").querySelector("summary").textContent="Max 3 hobbies at a time";setTimeout(renderLife,1200);return}S.hob[k]=!S.hob[k];renderLife();queue()});
 $("hbAdd").onclick=()=>{const S=fixLife(),h=$("hbSel").value,m=parseInt($("hbMin").value)||20;if(!h)return;S.sessions.push({d:ymd(today()),h,m:Math.min(600,m),n:$("hbNote").value.trim().slice(0,100)});$("hbMin").value="";$("hbNote").value="";renderLife();queue()};
 /* ---- AVERAGE MACROS ---- */
-function renderAvg(){const box=$("avgBox");if(!box)return;const days=[];for(let i=1;i<=7;i++){const L=state.logs[ymd(addD(today(),-i))];if(L&&L.food&&L.food.length)days.push(totals(L))}
-  if(!days.length){box.innerHTML='<h3>7-day average</h3><p class="small mut" style="margin:0">Shows once you\'ve logged food on past days.</p>';return}
+var avgMode="week";
+function renderAvg(){const box=$("avgBox");if(!box)return;const t=today(),mon=addD(t,-((t.getDay()+6)%7)),wk=avgMode==="week";
+  const keys=[];if(wk){for(let d=mon;dd(d,t)>0;d=addD(d,1))keys.push(ymd(d))}else for(let i=1;i<=7;i++)keys.push(ymd(addD(t,-i)));
+  const days=keys.map(k=>state.logs[k]).filter(L=>L&&L.food&&L.food.length).map(totals);
+  const tabs=`<div class="seg" style="margin:0 0 8px"><button data-avg="week" class="${wk?"on":""}">This week</button><button data-avg="7" class="${wk?"":"on"}">Last 7 days</button></div>`;
+  const title=wk?"This week's average":"7-day average",span=wk?`Mon ${mon.toLocaleDateString(undefined,{month:"short",day:"numeric"})} to yesterday`:"the last 7 days";
+  if(!days.length){box.innerHTML=`<h3>${title}</h3>`+tabs+`<p class="small mut" style="margin:0">${wk?"Shows from Tuesday, once Monday is logged. Today isn't counted until it's over.":"Shows once you've logged food on past days."}</p>`;return}
   const a=k=>days.reduce((s,x)=>s+x[k],0)/days.length,K=a("k"),P=a("p"),Cc=a("c"),F=a("f"),row=(n,v,t,u,min)=>{const ok=v>=t*0.95&&(min||v<=t*1.1);return `<div class="lrow"><span>${n}</span><span><b>${Math.round(v).toLocaleString()}${u}</b> <span class="small mut">/ ${t.toLocaleString()}${u}</span> <span class="small" style="color:${ok?"var(--ok)":"var(--coral)"}">${v<t*0.95?"low":ok?"on target":"high"}</span></span></div>`};
-  box.innerHTML=`<h3>7-day average</h3><p class="small mut" style="margin:0 0 4px">Across ${days.length} logged day${days.length===1?"":"s"} (not counting today).</p>`+row("Calories",K,KCAL(),"")+row("Protein",P,170," g",1)+row("Carbs",Cc,460," g")+row("Fat",F,95," g")+
+  box.innerHTML=`<h3>${title}</h3>`+tabs+`<p class="small mut" style="margin:0 0 4px">Across ${days.length} logged day${days.length===1?"":"s"}, ${span} (today isn't counted until it's over).</p>`+row("Calories",K,KCAL(),"")+row("Protein",P,170," g",1)+row("Carbs",Cc,460," g")+row("Fat",F,95," g")+
   (F>110?'<p class="small" style="margin:8px 0 0">Fat is running high. Swap some fried food for grilled and add rice or potatoes to keep calories up.</p>':Cc<400?'<p class="small" style="margin:8px 0 0">Carbs are low. Rice, oats, potatoes and fruit fuel training.</p>':"")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-avg]");if(!b)return;avgMode=b.dataset.avg;renderAvg()});
 /* ---- CLOUD SYNC + LOGIN (Firebase) ---- */
 const FB_CONFIG={apiKey:"AIzaSyANpyIZyAyh5zIfhheNrCFaBVdAy6DVCwQ",authDomain:"becoming-johnte.firebaseapp.com",projectId:"becoming-johnte",storageBucket:"becoming-johnte.firebasestorage.app",messagingSenderId:"260044071384",appId:"1:260044071384:web:02c79ed9a6c387d6df52ad"};
 var cloudRef=null,cloudUser=null,lastCloud="",cloudTimer=null;
