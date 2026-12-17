@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3d2314">
+<title>SQL Lab · Becoming John'te</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F5EDE3;--brown:#3D2314;--gold:#AB875F;--ink:#1A1A1A;--card:#fff;--line:#eadfce;--mut:#7a6a5c;--ok:#2f7d4f;--bad:#b4442f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:15px;line-height:1.45;padding:0 0 60px}
+header{background:var(--brown);color:var(--cream);padding:calc(env(safe-area-inset-top) + 14px) 16px 16px;position:sticky;top:0;z-index:5}
+header a{color:var(--gold);text-decoration:none;font-size:13px;font-weight:700}
+header h1{font-family:"Playfair Display",serif;margin:4px 0 2px;font-size:24px}
+.bar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:12px;opacity:.85;margin-top:6px}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(61,35,20,.08)}
+.k{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+h2{font-family:"Playfair Display",serif;margin:4px 0 8px;font-size:21px}
+code,textarea,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code{background:var(--line);padding:1px 5px;border-radius:5px;font-size:13px}
+pre{background:#2a1a10;color:#f5ede3;padding:10px;border-radius:10px;overflow:auto;font-size:13px;margin:8px 0}
+.task{border-left:4px solid var(--gold);padding:8px 10px;background:#fbf6ef;border-radius:8px;font-weight:600}
+textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:12px;padding:10px;font-size:14px;background:#fffdf9;color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;background:var(--line);color:var(--brown)}
+button.pri{background:var(--brown);color:var(--cream)}
+button:disabled{opacity:.5}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:600}
+.fb.ok{background:#e6f3ea;color:var(--ok)}.fb.bad{background:#f8e7e2;color:var(--bad)}.fb.info{background:#f3ede4;color:var(--mut)}
+.tbl{overflow:auto;max-height:320px;margin-top:8px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#f3ede4;position:sticky;top:0}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:8px}
+.qs button{padding:8px 0;font-size:13px}
+.qs button.done{background:var(--gold);color:#fff}
+.qs button.cur{outline:3px solid var(--brown)}
+details summary{cursor:pointer;font-weight:700;color:var(--mut);font-size:14px}
+.schema{font-size:13px}.schema b{color:var(--brown)}
+.small{font-size:13px}.mut{color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <a href="./#biz">← Back to the app</a>
+  <h1>SQL Lab</h1>
+  <div class="small">Learn SQL on a contact-center database like yours. 18 quests.</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span id="lvl">Rookie</span><span id="xp">0 XP</span></div>
+</header>
+<main>
+  <div class="card" id="loading">Loading the SQL engine…</div>
+  <div id="app" hidden>
+    <div class="card">
+      <span class="k" id="qNum">Quest 1</span>
+      <h2 id="qTitle"></h2>
+      <div id="qLearn"></div>
+      <p class="task" id="qTask"></p>
+      <textarea id="sql" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Write your query here"></textarea>
+      <div class="row">
+        <button class="pri" id="run">Run</button>
+        <button id="hint">Hint</button>
+        <button id="ans">Show answer</button>
+        <button id="next" hidden>Next quest →</button>
+      </div>
+      <div id="fb"></div>
+      <div id="out"></div>
+    </div>
+    <div class="card">
+      <span class="k">All quests</span>
+      <div class="qs" id="qs"></div>
+    </div>
+    <div class="card schema">
+      <details><summary>Tables in this database</summary><div id="schema"></div></details>
+    </div>
+    <div class="card">
+      <span class="k">Sandbox</span>
+      <p class="small mut" style="margin:4px 0 0">Try anything here. Nothing is graded and you can't break the data, it reloads fresh each visit.</p>
+      <textarea id="sbx" spellcheck="false" autocapitalize="off" autocorrect="off">SELECT * FROM conversations LIMIT 10;</textarea>
+      <div class="row"><button class="pri" id="sbxRun">Run</button></div>
+      <div id="sbxOut"></div>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- seeded data that looks like TCS ---------- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function buildDB(SQL){
+  const r=rng(2026),pick=a=>a[Math.floor(r()*a.length)],db=new SQL.Database();
+  db.run(`CREATE TABLE agents(agent_id TEXT PRIMARY KEY,name TEXT,team TEXT,site TEXT,hire_date TEXT);
+  CREATE TABLE conversations(conv_id TEXT PRIMARY KEY,agent_id TEXT,channel TEXT,queue TEXT,status TEXT,conv_date TEXT,handle_min REAL);
+  CREATE TABLE chat_events(event_id INTEGER PRIMARY KEY,conv_id TEXT,event TEXT,status TEXT,event_time TEXT);
+  CREATE TABLE schedules(agent_id TEXT,work_date TEXT,scheduled_hrs REAL,lunch_hrs REAL,meeting_hrs REAL);
+  CREATE TABLE tracked(agent_id TEXT,work_date TEXT,tracked_hrs REAL);`);
+  const A=[["A01","Marcus Lee","Digital","Houston"],["A02","Tasha Green","Digital","Houston"],["A03","Diego Ruiz","Phone","Remote"],["A04","Kim Nguyen","Phone","Houston"],["A05","Jordan Price","Digital","FedEx"],["A06","Aaliyah Brooks","Phone","FedEx"],["A07","Sam Patel","Digital","Remote"],["A08","Chris Moore","Phone","Houston"],["A09","Dana White","Email","Remote"],["A10","Eli Carter","Digital","FedEx"],["A11","Nia Johnson","Phone","Houston"],["A12","Omar Haddad","Digital","Remote"]];
+  const ins=db.prepare("INSERT INTO agents VALUES (?,?,?,?,?)");A.forEach((a,i)=>ins.run([...a,i>=10?"2026-12-14":"2025-0"+(1+i%9)+"-15"]));ins.free();
+  const days=["2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13"];
+  const qc=db.prepare("INSERT INTO conversations VALUES (?,?,?,?,?,?,?)"),qe=db.prepare("INSERT INTO chat_events(conv_id,event,status,event_time) VALUES (?,?,?,?)");
+  let n=1001;
+  for(let i=0;i<360;i++){
+    const ag=A[Math.floor(r()*10)],x=r(),ch=x<.46?"Chat":x<.8?"Phone":"Email";
+    const q=ch==="Email"?"Email Support":pick(["Orders","Returns","Rentals","Alterations"]);
+    const y=r(),st=ch!=="Email"&&y<.09?"Abandoned":y<.16?"Transferred":"Resolved";
+    const hm=Math.round((st==="Abandoned"?1+r()*4:3+r()*24)*10)/10,d=pick(days),id="C"+n++;
+    qc.run([id,ag[0],ch,q,st,d,hm]);
+    if(ch==="Chat"){const k=st==="Abandoned"&&n%5===0?30:2+Math.floor(r()*6);
+      for(let e=0;e<k;e++)qe.run([id,e===0?"start":e===k-1?(st==="Abandoned"?"abandon":"close"):pick(["message","message","message","transfer_note"]),st,d+" "+String(9+e%8).padStart(2,"0")+":"+String(Math.floor(r()*60)).padStart(2,"0")])}
+  }
+  qc.free();qe.free();
+  const qs=db.prepare("INSERT INTO schedules VALUES (?,?,?,?,?)"),qt=db.prepare("INSERT INTO tracked VALUES (?,?,?)");
+  const gaps={"A04|2026-12-09":1.25,"A07|2026-12-08":0.9,"A10|2026-12-11":1.5};
+  A.slice(0,10).forEach(a=>days.slice(0,5).forEach(d=>{
+    let meet=r()<.3?1:0,lunch=.5;if(a[0]==="A01"&&d==="2026-12-10")meet=1;
+    const g=gaps[a[0]+"|"+d]||(r()<.3?Math.round(r()*3)/10:0);
+    qs.run([a[0],d,8,lunch,meet]);qt.run([a[0],d,Math.round((8-lunch-meet-g)*100)/100]);
+  }));qs.free();qt.free();
+  return db;
+}
+
+/* ---------- quests ---------- */
+const Q=[
+ {t:"Look at a table",l:`<p><code>SELECT</code> picks columns, <code>FROM</code> picks the table. <code>*</code> means every column.</p><pre>SELECT * FROM agents;</pre>`,task:"Show every column and row of the agents table.",h:"Start with SELECT * then FROM and the table name.",a:"SELECT * FROM agents;"},
+ {t:"Pick columns",l:`<p>List the columns you want, separated by commas.</p><pre>SELECT name, site FROM agents;</pre>`,task:"Show only the name and team of every agent.",h:"SELECT name, team FROM ...",a:"SELECT name, team FROM agents;"},
+ {t:"Filter with WHERE",l:`<p><code>WHERE</code> keeps only rows that match. Text goes in single quotes.</p><pre>SELECT * FROM agents WHERE site = 'FedEx';</pre>`,task:"Show all conversations where the channel is Chat.",h:"FROM conversations WHERE channel = 'Chat'",a:"SELECT * FROM conversations WHERE channel = 'Chat';"},
+ {t:"AND / OR",l:`<p>Combine conditions with <code>AND</code> (both true) or <code>OR</code> (either true).</p><pre>SELECT * FROM conversations
+WHERE channel = 'Phone' AND status = 'Transferred';</pre>`,task:"Show Chat conversations that were Abandoned.",h:"Two conditions joined with AND: channel and status.",a:"SELECT * FROM conversations WHERE channel = 'Chat' AND status = 'Abandoned';"},
+ {t:"Dates",l:`<p>Dates here are text like <code>'2026-12-10'</code>, so you can compare them with = or BETWEEN.</p><pre>SELECT * FROM conversations
+WHERE conv_date BETWEEN '2026-12-07' AND '2026-12-09';</pre>`,task:"Show Abandoned conversations (any channel) on 2026-12-10.",h:"WHERE status = 'Abandoned' AND conv_date = '2026-12-10'",a:"SELECT * FROM conversations WHERE status = 'Abandoned' AND conv_date = '2026-12-10';"},
+ {t:"Sort and limit",l:`<p><code>ORDER BY</code> sorts (add <code>DESC</code> for biggest first). <code>LIMIT</code> keeps the top few.</p><pre>SELECT * FROM agents ORDER BY hire_date LIMIT 3;</pre>`,task:"Show the 5 conversations with the longest handle_min, longest first.",h:"ORDER BY handle_min DESC LIMIT 5",a:"SELECT * FROM conversations ORDER BY handle_min DESC LIMIT 5;",ord:1},
+ {t:"Count rows",l:`<p><code>COUNT(*)</code> counts rows. You can name the result with <code>AS</code>.</p><pre>SELECT COUNT(*) AS agents FROM agents;</pre>`,task:"How many conversations are there in total?",h:"SELECT COUNT(*) FROM conversations",a:"SELECT COUNT(*) AS total FROM conversations;"},
+ {t:"GROUP BY",l:`<p><code>GROUP BY</code> splits rows into groups and runs the count (or sum, avg) per group. This is a Power BI table visual in SQL.</p><pre>SELECT site, COUNT(*) AS agents
+FROM agents GROUP BY site;</pre>`,task:"Count conversations per channel.",h:"SELECT channel, COUNT(*) ... GROUP BY channel",a:"SELECT channel, COUNT(*) AS n FROM conversations GROUP BY channel;"},
+ {t:"Averages",l:`<p><code>AVG()</code>, <code>SUM()</code>, <code>MIN()</code>, <code>MAX()</code> work like COUNT. <code>ROUND(x,1)</code> rounds to 1 decimal.</p><pre>SELECT queue, MAX(handle_min) FROM conversations GROUP BY queue;</pre>`,task:"Show the average handle_min per channel, rounded to 1 decimal.",h:"ROUND(AVG(handle_min),1) with GROUP BY channel",a:"SELECT channel, ROUND(AVG(handle_min),1) AS avg_min FROM conversations GROUP BY channel;"},
+ {t:"HAVING",l:`<p><code>WHERE</code> filters rows before grouping. <code>HAVING</code> filters groups after counting.</p><pre>SELECT queue, COUNT(*) AS n FROM conversations
+GROUP BY queue HAVING COUNT(*) > 50;</pre>`,task:"Show channels with more than 100 conversations, and their count.",h:"GROUP BY channel HAVING COUNT(*) > 100",a:"SELECT channel, COUNT(*) AS n FROM conversations GROUP BY channel HAVING COUNT(*) > 100;"},
+ {t:"Grain: your 30 vs 1",l:`<p><b>chat_events</b> has one row per <i>event</i> (start, messages, abandon), and every row of an abandoned chat carries status 'Abandoned'. So <code>COUNT(*)</code> counts events, not chats. That is how one chat becomes "30 abandons".</p><pre>-- Wrong: counts event rows
+SELECT COUNT(*) FROM chat_events WHERE status = 'Abandoned';</pre><p><code>COUNT(DISTINCT col)</code> counts unique values.</p>`,task:"Count abandoned chats the right way: unique conversations in chat_events with status Abandoned.",h:"COUNT(DISTINCT conv_id)",a:"SELECT COUNT(DISTINCT conv_id) AS abandoned_chats FROM chat_events WHERE status = 'Abandoned';"},
+ {t:"JOIN",l:`<p><code>JOIN</code> connects two tables on a matching key, like a relationship in Power BI. Short names (aliases) save typing.</p><pre>SELECT c.conv_id, a.site
+FROM conversations c
+JOIN agents a ON a.agent_id = c.agent_id;</pre>`,task:"Show each conversation's conv_id with the agent's name.",h:"JOIN agents a ON a.agent_id = c.agent_id, then SELECT c.conv_id, a.name",a:"SELECT c.conv_id, a.name FROM conversations c JOIN agents a ON a.agent_id = c.agent_id;"},
+ {t:"JOIN + GROUP BY",l:`<p>Join first, then group. This is how you build an agent leaderboard.</p>`,task:"Count conversations per agent name.",h:"JOIN agents, then GROUP BY a.name with COUNT(*)",a:"SELECT a.name, COUNT(*) AS n FROM conversations c JOIN agents a ON a.agent_id = c.agent_id GROUP BY a.name;"},
+ {t:"LEFT JOIN",l:`<p><code>LEFT JOIN</code> keeps every row from the left table, even with no match. Missing matches come back as NULL, which you test with <code>IS NULL</code>.</p>`,task:"Find agents who have no conversations at all (show their names).",h:"FROM agents a LEFT JOIN conversations c ON ... WHERE c.conv_id IS NULL",a:"SELECT a.name FROM agents a LEFT JOIN conversations c ON c.agent_id = a.agent_id WHERE c.conv_id IS NULL;"},
+ {t:"The Marcus problem",l:`<p><b>schedules</b> has scheduled, lunch and meeting hours. <b>tracked</b> has Gladly-style tracked hours. Join on <i>both</i> agent_id and work_date. The real gap is scheduled − lunch − meetings − tracked.</p>`,task:"Show agent_id, work_date and the real gap (rounded to 2 decimals) for every agent-day where that gap is more than 0.5 hours.",h:"JOIN tracked t ON t.agent_id = s.agent_id AND t.work_date = s.work_date, then WHERE (s.scheduled_hrs - s.lunch_hrs - s.meeting_hrs - t.tracked_hrs) > 0.5",a:"SELECT s.agent_id, s.work_date, ROUND(s.scheduled_hrs - s.lunch_hrs - s.meeting_hrs - t.tracked_hrs, 2) AS gap\nFROM schedules s JOIN tracked t ON t.agent_id = s.agent_id AND t.work_date = s.work_date\nWHERE s.scheduled_hrs - s.lunch_hrs - s.meeting_hrs - t.tracked_hrs > 0.5;"},
+ {t:"CASE WHEN",l:`<p><code>CASE WHEN … THEN … ELSE … END</code> makes a new label column, like a calculated column.</p><pre>SELECT conv_id,
+  CASE WHEN status = 'Resolved' THEN 'Good' ELSE 'Check' END AS flag
+FROM conversations;</pre>`,task:"Label conversations 'Long' when handle_min is 15 or more, else 'Normal', and count how many are in each label.",h:"SELECT CASE WHEN handle_min >= 15 THEN 'Long' ELSE 'Normal' END AS bucket, COUNT(*) ... GROUP BY bucket",a:"SELECT CASE WHEN handle_min >= 15 THEN 'Long' ELSE 'Normal' END AS bucket, COUNT(*) AS n FROM conversations GROUP BY bucket;"},
+ {t:"CTE (WITH)",l:`<p><code>WITH name AS (query)</code> saves a step so you can query it again. Good for "average of daily totals".</p><pre>WITH per_agent AS (
+  SELECT agent_id, COUNT(*) AS n FROM conversations GROUP BY agent_id)
+SELECT MAX(n) FROM per_agent;</pre>`,task:"Find the average number of conversations per day (count per conv_date first, then average), rounded to 1 decimal.",h:"WITH daily AS (SELECT conv_date, COUNT(*) AS n ... GROUP BY conv_date) SELECT ROUND(AVG(n),1) FROM daily",a:"WITH daily AS (SELECT conv_date, COUNT(*) AS n FROM conversations GROUP BY conv_date)\nSELECT ROUND(AVG(n),1) AS avg_per_day FROM daily;"},
+ {t:"Window function: RANK",l:`<p>Window functions calculate across rows without collapsing them. <code>RANK() OVER (ORDER BY x DESC)</code> ranks rows, like RANKX in DAX.</p><pre>SELECT name, hire_date,
+  RANK() OVER (ORDER BY hire_date) AS seniority
+FROM agents;</pre>`,task:"Show each agent's name, their conversation count, and their rank (1 = most conversations).",h:"GROUP BY a.name with COUNT(*), then RANK() OVER (ORDER BY COUNT(*) DESC)",a:"SELECT a.name, COUNT(*) AS n, RANK() OVER (ORDER BY COUNT(*) DESC) AS rk\nFROM conversations c JOIN agents a ON a.agent_id = c.agent_id GROUP BY a.name;"}
+];
+
+/* ---------- engine ---------- */
+let db,cur=0,prog={done:[]};
+try{prog=JSON.parse(localStorage.getItem("bj-sql"))||prog}catch(e){}
+const saveProg=()=>{try{localStorage.setItem("bj-sql",JSON.stringify(prog))}catch(e){}};
+const LV=[[0,"Rookie"],[40,"Query Cadet"],[90,"Join Jockey"],[140,"CTE Captain"],[180,"Window Wizard"]];
+function norm(v){return typeof v==="number"?(Math.round(v*10)/10).toFixed(1):v===null?"NULL":String(v)}
+function runQ(sql){const res=db.exec(sql);return res.length?res[res.length-1]:{columns:[],values:[]}}
+function table(r){if(!r.columns.length)return'<p class="small mut">No rows returned.</p>';const v=r.values.slice(0,100);
+  return `<div class="tbl"><table><tr>${r.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${v.map(x=>`<tr>${x.map(y=>`<td>${y===null?'<span class="mut">NULL</span>':esc(y)}</td>`).join("")}</tr>`).join("")}</table></div><p class="small mut">${r.values.length} row${r.values.length===1?"":"s"}${r.values.length>100?" (showing 100)":""}</p>`}
+function same(a,b,ord){if(a.columns.length!==b.columns.length)return"cols";if(a.values.length!==b.values.length)return"rows";
+  const s=x=>x.values.map(r=>r.map(norm).join("¦"));let A=s(a),B=s(b);if(!ord){A=A.slice().sort();B=B.slice().sort()}
+  return A.every((x,i)=>x===B[i])?"ok":"vals"}
+function render(){const q=Q[cur];$("qNum").textContent=`Quest ${cur+1} of ${Q.length}`;$("qTitle").textContent=q.t;$("qLearn").innerHTML=q.l;$("qTask").textContent=q.task;
+  $("sql").value=(prog.code||{})[cur]||"";$("fb").innerHTML="";$("out").innerHTML="";$("next").hidden=!prog.done.includes(cur);
+  const xp=prog.done.length*10;$("xp").textContent=xp+" XP";$("lvl").textContent=LV.filter(x=>xp>=x[0]).pop()[1];$("bar").style.width=(prog.done.length/Q.length*100)+"%";
+  $("qs").innerHTML=Q.map((x,i)=>`<button data-q="${i}" class="${prog.done.includes(i)?"done":""} ${i===cur?"cur":""}" title="${esc(x.t)}">${i+1}</button>`).join("")}
+function fb(cls,msg){$("fb").innerHTML=`<div class="fb ${cls}">${msg}</div>`}
+$("run").onclick=()=>{const sql=$("sql").value.trim();if(!sql)return fb("info","Write a query first.");prog.code=prog.code||{};prog.code[cur]=sql;saveProg();
+  let r;try{r=runQ(sql)}catch(e){$("out").innerHTML="";return fb("bad","SQL error: "+esc(e.message)+". Check spelling, commas and quotes.")}
+  $("out").innerHTML=table(r);const exp=runQ(Q[cur].a),m=same(r,exp,Q[cur].ord);
+  if(m==="ok"){const first=!prog.done.includes(cur);if(first){prog.done.push(cur);saveProg()}const all=prog.done.length===Q.length;render();$("out").innerHTML=table(r);
+    fb("ok",(first?"Correct! +10 XP":"Correct again!")+(all?" That's every quest. You know SQL from SELECT to window functions.":""));$("next").hidden=cur>=Q.length-1}
+  else fb("bad",m==="cols"?`Close. Expected ${exp.columns.length} column${exp.columns.length===1?"":"s"}, you returned ${r.columns.length}.`:m==="rows"?`Close. Expected ${exp.values.length} row${exp.values.length===1?"":"s"}, you returned ${r.values.length}. Check your filter.`:"Right shape, different values. Check your conditions or math.")};
+$("hint").onclick=()=>fb("info","Hint: "+esc(Q[cur].h));
+$("ans").onclick=()=>{fb("info","Answer (type it yourself to lock it in):<pre>"+esc(Q[cur].a)+"</pre>")};
+$("next").onclick=()=>{if(cur<Q.length-1){cur++;render();window.scrollTo({top:0,behavior:"smooth"})}};
+$("qs").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;cur=+b.dataset.q;render();window.scrollTo({top:0,behavior:"smooth"})};
+$("sbxRun").onclick=()=>{try{$("sbxOut").innerHTML=table(runQ($("sbx").value))}catch(e){$("sbxOut").innerHTML=`<div class="fb bad">SQL error: ${esc(e.message)}</div>`}};
+$("sql").addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")$("run").click()});
+
+initSqlJs({locateFile:f=>"https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/"+f}).then(SQL=>{
+  db=buildDB(SQL);
+  $("schema").innerHTML=["agents","conversations","chat_events","schedules","tracked"].map(t=>{const c=runQ(`PRAGMA table_info(${t})`).values.map(v=>v[1]).join(", "),n=runQ(`SELECT COUNT(*) FROM ${t}`).values[0][0];return `<p><b>${t}</b> (${n} rows): ${esc(c)}</p>`}).join("")+'<p class="mut">Dates are text like 2026-12-10. Data is made up but shaped like Gladly and Assembled.</p>';
+  const firstOpen=Q.findIndex((x,i)=>!prog.done.includes(i));cur=firstOpen<0?0:firstOpen;
+  $("loading").hidden=true;$("app").hidden=false;render();
+}).catch(e=>{$("loading").innerHTML="Couldn't load the SQL engine. Check your connection and refresh. ("+esc(e.message||e)+")"});
+</script>
+</body>
+</html>

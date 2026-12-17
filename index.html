@@ -399,7 +399,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 60 · Dec 17</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 61 · Dec 17</p></div>
 </section>
 
 <style>
@@ -553,6 +553,7 @@ select.sel{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line
       <li><b>Definition:</b> are both counting the same thing?</li><li><b>Date range:</b> same days, same time zone?</li>
       <li><b>Filters:</b> slicers, page filters, the measure's own CALCULATE filters.</li><li><b>Grain:</b> what is one row? Contacts vs. conversations vs. customers vs. messages.</li></ol>
       <p class="small" style="margin:8px 0 0">Check any number yourself in DAX query view: <code>EVALUATE SUMMARIZECOLUMNS('Date'[Date], "Value", [Your Measure])</code></p></details></div>
+    <div class="card"><h2 style="margin:0 0 4px">SQL Lab</h2><p class="small mut" style="margin:0 0 8px">Learn SQL by playing: 18 quests on a contact-center database shaped like Gladly and Assembled, from SELECT to window functions. Includes your 30-vs-1 abandons and the Marcus hours problem.</p><a class="btn pri" href="sql.html" style="display:inline-block;text-decoration:none">Open SQL Lab</a></div>
     <div class="card arc"><h2 style="margin:0">Skills</h2><p class="small mut" style="margin:-4px 0 6px">Tick one only when you can do it without help. Every 4 weeks, review and move on.</p><div id="crSkills"></div></div>
     <div class="card"><h2>Wins list</h2><p class="small mut" style="margin:-4px 0 6px">Problem → what you did → result. This is what you show the BI team.</p>
       <input id="crWp" type="text" placeholder="Problem (e.g. 30 abandons vs 1 in Gladly)"><input id="crWd" type="text" placeholder="What I did" style="margin-top:6px"><input id="crWr" type="text" placeholder="Result" style="margin-top:6px">
