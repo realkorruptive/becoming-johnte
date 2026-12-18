@@ -399,7 +399,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 62 · Dec 17</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 63 · Dec 17</p></div>
 </section>
 
 <style>
@@ -1187,6 +1187,7 @@ const PREP=[
  {id:"chobani",m:"q",t:"Chobani 20g protein drink",time:"1 bottle (10 fl oz): Mixed Berry Vanilla or Strawberries & Cream",ing:[],steps:[],swaps:[],items:[["Chobani 20g protein drink",170,20,14,3,1]]},
  {id:"oj",m:"q",t:"Orange juice",time:"1 cup (8 fl oz)",ing:[],steps:[],swaps:[],items:[["Orange juice cup",110,2,26,0,1]]},
  {id:"tcbacon",m:"q",t:"Taco Cabana bacon & egg taco",time:"1 taco",ing:[],steps:[],swaps:[],items:[["Taco Cabana bacon & egg taco",240,10,20,13,1]]},
+ {id:"domslice",m:"q",t:"Domino's medium pizza slice",time:"1 slice, meat and veggies",ing:[],steps:[],swaps:[],items:[["Domino's medium meat & veggie slice",275,12,26,14,1]]},
  {id:"chocmilk",m:"q",t:"Chocolate milk (Danish Creamery)",time:"1 cup (8 fl oz), 5% extra rich",ing:[],steps:[],swaps:[],items:[["Danish Creamery chocolate milk cup",250,9,26,13,1]]},
  {id:"cookie",m:"q",t:"Chocolate chip cookie",time:"1 medium (about 1 oz)",ing:[],steps:[],swaps:[],items:[["Chocolate chip cookie",140,2,19,7,1]]},
  {id:"bfoat",m:"b",t:"Eggs + PB honey oats",time:"10 min",
@@ -1267,6 +1268,11 @@ const PREP=[
   steps:["Boil the noodles 3 min and drain most of the water.","Slice the chicken, stir it in and heat 1 min.","Add half the seasoning packet, plus hot sauce or a drizzle of Kinder's if you like."],
   swaps:["Add 2 eggs in the last 2 min: +144 kcal, +12 g protein","3 oz chicken instead of 6: −145 kcal, −25 g protein"],
   items:[["Ramen pack",390,8,54,16,1],["Chicken 6 oz cooked",290,50,0,10,1]]},
+ {id:"dominos4",m:"d",lm:["l","d"],t:"Domino's medium pizza, 4 slices",time:"Takeout",
+  ing:["4 slices of a medium hand-tossed pizza with meat and veggies (1/8 pizza each)"],
+  steps:["Eat it, then log it. For a different number of slices, use the Domino's slice quick add once per slice."],
+  swaps:["Large pizza: each slice is about 380 kcal, so 4 slices ≈ 1,520 kcal","Balance the day: chicken and rice for your other meals, since pizza is high in fat"],
+  items:[["Domino's medium meat & veggie slice",275,12,26,14,4]]},
  {id:"diramen",m:"d",t:"Ramen + eggs (backup)",time:"5 min",
   ing:["1 pack Maruchan ramen","3 large eggs","Half the seasoning packet","Hot sauce"],
   steps:["Boil 2 cups water and add the noodles.","After 1 min, crack in the eggs and cook 2 more min without stirring.","Stir in half the seasoning."],
