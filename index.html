@@ -443,7 +443,7 @@ details>summary::after{content:" ▾";color:var(--mut)}details[open]>summary::af
     <p class="small mut" id="bkMsg" style="margin:8px 0 0"></p>
     <button class="btn" id="wipe" style="margin-top:12px;color:var(--coral)">Start fresh</button></div>
   <p class="small mut" id="save" style="text-align:center">Saved on this phone</p>
-  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 68 · Dec 18</p></div>
+  <div style="text-align:center;margin-top:6px"><button class="btn" id="updApp">Update app</button><p class="small mut" style="margin:6px 0 0">Version 69 · Dec 19</p></div>
 </section>
 
 <style>
@@ -1229,6 +1229,7 @@ const PREP=[
  {id:"apple",m:"q",t:"Apple",time:"1 medium",ing:[],steps:[],swaps:[],items:[["Apple",95,1,25,0,1]]},
  {id:"kinders",m:"q",t:"Kinder's BBQ sauce",time:"2 tbsp (34 g)",ing:[],steps:[],swaps:[],items:[["Kinder's BBQ sauce 2 tbsp",60,0,14,0,1]]},
  {id:"chobani",m:"q",t:"Chobani 20g protein drink",time:"1 bottle (10 fl oz): Mixed Berry Vanilla or Strawberries & Cream",ing:[],steps:[],swaps:[],items:[["Chobani 20g protein drink",170,20,14,3,1]]},
+ {id:"feastmilk",m:"q",t:"Feastables protein chocolate milk",time:"1 bottle (14 fl oz)",ing:[],steps:[],swaps:[],items:[["Feastables protein chocolate milk 14 oz",410,23,44,16,1]]},
  {id:"oj",m:"q",t:"Orange juice",time:"1 cup (8 fl oz)",ing:[],steps:[],swaps:[],items:[["Orange juice cup",110,2,26,0,1]]},
  {id:"tcbacon",m:"q",t:"Taco Cabana bacon & egg taco",time:"1 taco",ing:[],steps:[],swaps:[],items:[["Taco Cabana bacon & egg taco",240,10,20,13,1]]},
  {id:"domslice",m:"q",t:"Domino's medium pizza slice",time:"1 slice, meat and veggies",ing:[],steps:[],swaps:[],items:[["Domino's medium meat & veggie slice",275,12,26,14,1]]},
@@ -1245,6 +1246,11 @@ const PREP=[
   steps:["Oats: oats, water and salt in a large bowl. Microwave on high 2½–3 min, stir, rest 1 min.","Eggs: scramble on medium-low with spray, 2–3 min."],
   swaps:["Add 1 tbsp honey: +64 kcal","Add a banana: +105 kcal (Banana quick add)","Cook the oats in 2% milk: about +180 kcal, +12 g protein"],
   items:[["Egg",72,6,0,5,4],["Oats with water (½ cup dry)",150,5,27,3,1.5]]},
+ {id:"bffeast",m:"b",t:"Eggs + oats + Feastables protein milk",time:"8 min",
+  ing:["4 large eggs","¾ cup old-fashioned oats (60 g dry) cooked in 1½ cups water","1 Feastables chocolate protein milk (14 fl oz bottle)"],
+  steps:["Oats: oats, water and a pinch of salt in a large bowl. Microwave 2½–3 min, stir, rest 1 min.","Eggs: fry or scramble on medium-low with spray, 2–3 min, and lay them on the oats.","Drink the Feastables milk with it."],
+  swaps:["Danish chocolate milk instead: 250/9/26/13 (less protein)","Chobani 20g drink instead: 170/20/14/3"],
+  items:[["Egg",72,6,0,5,4],["Oats with water (½ cup dry)",150,5,27,3,1.5],["Feastables protein chocolate milk 14 oz",410,23,44,16,1]]},
  {id:"bfchick",m:"b",t:"Eggs + chicken + oats",time:"8 min with prepped chicken",
   ing:["3 large eggs","5 oz cooked chicken breast (142 g)","¾ cup oats (60 g dry) cooked in 1½ cups water"],
   steps:["Oats: microwave with the water and a pinch of salt 2½–3 min in a large bowl.","Chop the chicken and warm it in the pan 1 min, then pour in the whisked eggs and scramble together 2–3 min."],
